@@ -1,6 +1,7 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { LucideAngularModule, ArrowUp, ArrowDown, Star, Mail, MapPin, Calendar, Paperclip, ExternalLink, Download, Eye, X, AlertTriangle, FileText } from 'lucide-angular';
 import { EventData } from '../../models/event-data';
 import { EventDisplayData } from '../../models/event-display-data';
 import { UserDataService } from '../../../account/services/user-data-service';
@@ -25,11 +26,24 @@ interface AttachmentState {
 @Component({
   selector: 'app-event',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, LucideAngularModule],
   templateUrl: './event.html',
   styleUrls: ['./event.css'],
 })
-export class EventComponent implements OnInit, OnDestroy {
+export class EventComponent implements OnInit, OnChanges, OnDestroy {
+  readonly ArrowUpIcon = ArrowUp;
+  readonly ArrowDownIcon = ArrowDown;
+  readonly StarIcon = Star;
+  readonly MailIcon = Mail;
+  readonly MapPinIcon = MapPin;
+  readonly CalendarIcon = Calendar;
+  readonly PaperclipIcon = Paperclip;
+  readonly ExternalLinkIcon = ExternalLink;
+  readonly DownloadIcon = Download;
+  readonly EyeIcon = Eye;
+  readonly CloseIcon = X;
+  readonly AlertTriangleIcon = AlertTriangle;
+  readonly FileTextIcon = FileText;
 
   isModalOpen = false;
   maxVisibleAttachments = 5;
@@ -125,8 +139,29 @@ export class EventComponent implements OnInit, OnDestroy {
     if (this.eventId) {
       await this.loadEvent(this.eventId);
     } else if (this.displayData) {
-      this.initAttachments();
+      this.syncFromDisplayData();
     }
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['displayData'] && this.displayData) {
+      this.syncFromDisplayData();
+    }
+  }
+
+  private syncFromDisplayData() {
+    if (!this.displayData?.event) return;
+    const event = this.displayData.event;
+    if (event.voteType === 'UPVOTE') {
+      this.userVoteState = 'upvote';
+    } else if (event.voteType === 'DOWNVOTE') {
+      this.userVoteState = 'downvote';
+    } else {
+      this.userVoteState = 'none';
+    }
+    this.isStarred = event.isStarred || false;
+    this.initAttachments();
+    this.initMap();
   }
 
   async loadEvent(id: number) {

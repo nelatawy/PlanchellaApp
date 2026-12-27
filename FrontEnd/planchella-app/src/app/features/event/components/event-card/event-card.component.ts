@@ -1,5 +1,6 @@
 import { Component, ElementRef, EventEmitter, HostBinding, Input, OnInit, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { SafeUrl } from '@angular/platform-browser';
+import { LucideAngularModule, ArrowUp, ArrowDown, Star, MapPin, ExternalLink } from 'lucide-angular';
 import { ProfilePic } from '../../../../shared/components/profile-pic/profile-pic';
 import { SlicePipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -14,11 +15,16 @@ import { EventAttachment } from '../../models/event-attachment';
 @Component({
   selector: 'app-event-card',
   standalone: true,
-  imports: [ProfilePic, SlicePipe],
+  imports: [ProfilePic, SlicePipe, LucideAngularModule],
   templateUrl: './event-card.component.html',
   styleUrls: ['./event-card.component.css'],
 })
 export class EventCard implements OnInit, OnChanges {
+  readonly ArrowUpIcon = ArrowUp;
+  readonly ArrowDownIcon = ArrowDown;
+  readonly StarIcon = Star;
+  readonly MapPinIcon = MapPin;
+  readonly ExternalLinkIcon = ExternalLink;
 
   @HostBinding('class') get hostClasses() {
     return this.displayData?.event.eventSize || 'small';

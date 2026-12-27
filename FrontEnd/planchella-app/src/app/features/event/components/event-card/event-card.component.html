@@ -1,84 +1,65 @@
 @if (displayData) {
-<div #card class="card" (pointermove)="onPointerMove($event)" (pointerleave)="onLeave()"
-  (pointerenter)="onPointerEnter()" (click)="navigateToDetails()">
+<article #card class="card" (click)="navigateToDetails()">
   <div class="event-bar" [class]="displayData.event.eventType">
-    {{displayData.event.eventType}}
-    <p class="remaining-time">{{getExpirationTime()}}</p>
+    <span>{{ displayData.event.eventType }}</span>
+    <span class="remaining-time">{{ getExpirationTime() }}</span>
   </div>
 
-  <div class="top-bar">
+  <div class="card-top">
     <div class="title-group">
-      <p class="card-title">{{displayData.event.title}}</p>
+      <h3 class="card-title">{{ displayData.event.title }}</h3>
       <div class="meta-info">
-        <p class="creation-date">{{getFormattedDate()}}</p>
+        <span class="creation-date">{{ getFormattedDate() }}</span>
         @if (displayData.event.hasLocation) {
-        <i class="fa-solid fa-location-dot location-icon" title="This event has a location"></i>
+        <lucide-icon [img]="MapPinIcon" [size]="14" class="location-icon" title="This event has a location"></lucide-icon>
         }
       </div>
     </div>
     <app-profile-pic [hover_text]="displayData.author.name" [pic_href]="displayData.author.picUrl"
-      [userId]="displayData.author.id"></app-profile-pic>
+      [userId]="displayData.author.id" (click)="$event.stopPropagation()"></app-profile-pic>
   </div>
 
-  <div class="content card-body">
+  <div class="content">
     @if (displayData.event.eventSize !== EventSize.SMALL && cardImageUrl) {
     <div class="image-container">
       <img [src]="cardImageUrl" alt="event-preview">
     </div>
     }
     @if (displayData.event.eventSize == EventSize.SMALL) {
-    <div class="description">{{displayData.event.description | slice : 0 : 50}}</div>
+    <p class="description">{{ displayData.event.description | slice : 0 : 80 }}</p>
     }
     @if (displayData.event.eventSize == EventSize.MID) {
-    <div class="description">{{displayData.event.description | slice : 0 : 70 }}</div>
+    <p class="description">{{ displayData.event.description | slice : 0 : 120 }}</p>
     }
     @if (displayData.event.eventSize == EventSize.LARGE) {
-    <div class="description">{{displayData.event.description | slice : 0 : 150}}</div>
+    <p class="description">{{ displayData.event.description | slice : 0 : 200 }}</p>
     }
   </div>
 
   <div class="bottom-bar">
     <div class="action-group">
-      <button class="btn btn-lg upvote-btn" [class.active]="userVoteState === 'upvote'"
+      <button type="button" class="action-btn upvote-btn" [class.active]="userVoteState === 'upvote'"
         (click)="upvote(); $event.stopPropagation()">
-        <i class="fa-solid fa-arrow-up"></i>
+        <lucide-icon [img]="ArrowUpIcon" [size]="15"></lucide-icon>
         <span class="count">{{ upVote }}</span>
       </button>
-      <button class="btn btn-lg downvote-btn" [class.active]="userVoteState === 'downvote'"
+      <button type="button" class="action-btn downvote-btn" [class.active]="userVoteState === 'downvote'"
         (click)="downvote(); $event.stopPropagation()">
-        <i class="fa-solid fa-arrow-down"></i>
+        <lucide-icon [img]="ArrowDownIcon" [size]="15"></lucide-icon>
         <span class="count">{{ downVote }}</span>
       </button>
-      <button class="btn btn-lg star-btn" [class.active]="star" (click)="toggleStar(); $event.stopPropagation()">
-        <i [class.fa-solid]="star" [class.fa-regular]="!star" class="fa-star"></i>
+      <button type="button" class="action-btn star-btn" [class.active]="star"
+        (click)="toggleStar(); $event.stopPropagation()" aria-label="Star event">
+        <lucide-icon [img]="StarIcon" [size]="15"></lucide-icon>
       </button>
     </div>
 
     @if (displayData.event.customUrl) {
     <a [href]="displayData.event.customUrl" target="_blank" class="external-link" (click)="$event.stopPropagation()"
-      title="Open external link">
-      <i [class]="getExternalLinkIcon()"></i>
+      title="Open external link" aria-label="Open external link">
+      <lucide-icon [img]="ExternalLinkIcon" [size]="15"></lucide-icon>
     </a>
     }
   </div>
-
-</div>
+</article>
 }
-
-<!--<script>-->
-<!--  const card = document.querySelector('.card');-->
-<!--  const rect = card.getBoundingClientRect();-->
-<!--  card.addEventListener('pointermove', ()=> {-->
-<!--    const x = e.client - rect.left;-->
-<!--    const y = e.client - rect.top;-->
-
-<!--    const center_x = rect.width / 2;-->
-<!--    const center_y = rect.height / 2;-->
-
-<!--    const norm_x = (x - center_x)/ center_x;-->
-<!--    const norm_y = (y - center_y)/ center_y;-->
-<!--    // To be in range [-1,1]-->
-
-<!--    card.style.transform = `rotateX(${norm_x * 8}deg) rotateY(${norm_y * 4}deg)`;-->
-<!--  });-->
-<!--</script>-->
