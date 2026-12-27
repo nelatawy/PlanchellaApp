@@ -65,21 +65,23 @@
   font-size: var(--font-size-xl);
   padding: var(--padding-lg);
   border-radius: var(--circular-radius);
-  background: var(--gradient-primary);
-  color: white;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  /* Faster! */
-  box-shadow: var(--shadow-xl), 0 0 0 0 rgba(126, 48, 225, 0.5);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  transition:
+    background-color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+  box-shadow: var(--surface-shadow);
   border: none;
   cursor: pointer;
   z-index: 30;
 }
 
 .new_event:hover {
-  transform: scale(1.08) translateY(-4px);
-  box-shadow: var(--shadow-xl), var(--shadow-glow);
-  animation: pulsing 0.8s ease-in-out infinite;
-  /* Much faster! */
+  background-color: var(--accent-primary-hover);
+}
+
+.new_event:active {
+  transform: scale(var(--press-scale));
 }
 
 .overlay {
@@ -134,10 +136,11 @@
 .event-details-container {
   width: min(1200px, 95%);
   max-height: 90vh;
-  background: var(--bg-white);
-  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
   overflow-y: auto;
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--surface-shadow);
   position: relative;
   z-index: 2001;
   transform: scale(0.95);

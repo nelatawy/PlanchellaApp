@@ -1,7 +1,8 @@
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
-import { LucideAngularModule, ArrowUp, ArrowDown, Star, Mail, MapPin, Calendar, Paperclip, ExternalLink, Download, Eye, X, AlertTriangle, FileText } from 'lucide-angular';
+import { LucideAngularModule, ArrowUp, ArrowDown, Star, Mail, MapPin, Calendar, Paperclip, ExternalLink, Download, Eye, X, AlertTriangle, FileText, Info } from 'lucide-angular';
+import { ProfilePic } from '../../../../shared/components/profile-pic/profile-pic';
 import { EventData } from '../../models/event-data';
 import { EventDisplayData } from '../../models/event-display-data';
 import { UserDataService } from '../../../account/services/user-data-service';
@@ -26,7 +27,7 @@ interface AttachmentState {
 @Component({
   selector: 'app-event',
   standalone: true,
-  imports: [CommonModule, RouterLink, LucideAngularModule],
+  imports: [CommonModule, RouterLink, LucideAngularModule, ProfilePic],
   templateUrl: './event.html',
   styleUrls: ['./event.css'],
 })
@@ -44,6 +45,7 @@ export class EventComponent implements OnInit, OnChanges, OnDestroy {
   readonly CloseIcon = X;
   readonly AlertTriangleIcon = AlertTriangle;
   readonly FileTextIcon = FileText;
+  readonly InfoIcon = Info;
 
   isModalOpen = false;
   maxVisibleAttachments = 5;

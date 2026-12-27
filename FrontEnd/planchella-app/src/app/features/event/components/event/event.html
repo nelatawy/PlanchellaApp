@@ -2,9 +2,7 @@
   <div class="event-header">
     <div class="event-meta-top">
       <div class="author-info">
-        <a [routerLink]="['/account-page', displayData?.author?.id]" class="author-link" title="Visit profile">
-          <img [src]="displayData?.author?.picUrl || '/profile_placeholder.png'" class="author-pic" alt="Author">
-        </a>
+        <app-profile-pic [pic_href]="displayData?.author?.picUrl || ''" [userId]="displayData?.author?.id"></app-profile-pic>
         <a [routerLink]="['/account-page', displayData?.author?.id]" class="author-link-text">
           <span class="author-name">{{ displayData?.author?.name }}</span>
         </a>
@@ -37,7 +35,15 @@
     </div>
     }
 
-    <p class="event-description">{{ displayData?.event?.description }}</p>
+    @if (displayData?.event?.description) {
+    <div class="about-section">
+      <h3 class="section-heading">
+        <lucide-icon [img]="InfoIcon" [size]="16"></lucide-icon>
+        <span>About</span>
+      </h3>
+      <p class="event-description">{{ displayData?.event?.description }}</p>
+    </div>
+    }
 
     @if (displayData?.event?.hasLocation) {
     <div class="event-location-section">
@@ -157,15 +163,16 @@
   </div>
 
   @if (isLoading(att.id)) {
-  <div class="loading-container">
-    <p>Loading attachment...</p>
+  <div class="attachment-state">
+    <div class="spinner-small"></div>
+    <span>Loading attachment...</span>
   </div>
   }
 
   @if (hasError(att.id)) {
-  <div class="error-container">
-    <lucide-icon [img]="AlertTriangleIcon" [size]="16"></lucide-icon>
-    <p>{{ getError(att.id) }}</p>
+  <div class="attachment-state attachment-state--error">
+    <lucide-icon [img]="AlertTriangleIcon" [size]="28" class="state-icon"></lucide-icon>
+    <p class="state-text">{{ getError(att.id) }}</p>
     <button type="button" class="att-btn att-btn--primary" (click)="loadAttachment(att.id)">Retry</button>
   </div>
   }
@@ -185,8 +192,9 @@
     <audio [src]="getAttachmentUrl(att.id)" controls class="audio-player"></audio>
     }
     @if (!isImage(att.mimeType) && !isPdf(att.mimeType) && !isVideo(att.mimeType) && !isAudio(att.mimeType)) {
-    <div class="file-preview">
-      <p class="file-preview-text">Preview not available</p>
+    <div class="attachment-state">
+      <lucide-icon [img]="FileTextIcon" [size]="28" class="state-icon"></lucide-icon>
+      <p class="state-text">Preview not available for this file type.</p>
       <a class="att-btn att-btn--primary" [href]="getAttachmentUrl(att.id)" [download]="att.fileName">
         <lucide-icon [img]="DownloadIcon" [size]="14"></lucide-icon>
         <span>Download</span>

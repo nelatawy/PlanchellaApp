@@ -21,11 +21,15 @@ import { EventDisplayData } from '../../models/event-display-data';
       </div>
 
       @if (loading) {
-        <div class="event-page-state">Loading event...</div>
+        <div class="event-page-state">
+          <div class="spinner"></div>
+          <p>Loading event...</p>
+        </div>
       } @else if (error) {
         <div class="event-page-state event-page-state--error" role="alert">
-          <lucide-icon [img]="AlertCircleIcon" [size]="18"></lucide-icon>
-          <span>{{ error }}</span>
+          <lucide-icon [img]="AlertCircleIcon" [size]="28" class="state-icon"></lucide-icon>
+          <h3>Couldn't load this event</h3>
+          <p class="state-subtitle">{{ error }}</p>
         </div>
       } @else if (displayData) {
         <app-event [displayData]="displayData"></app-event>
@@ -65,22 +69,59 @@ import { EventDisplayData } from '../../models/event-display-data';
         border-color: var(--accent-primary);
         color: var(--accent-primary);
       }
+      /* Placeholder states — same recipe as community-selector .empty-state */
       .event-page-state {
-        padding: var(--space-8);
-        background-color: var(--bg-surface);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: var(--space-6) var(--space-4);
+        background-color: var(--bg-input);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-md);
         color: var(--text-secondary);
-        text-align: center;
+        gap: var(--space-2);
+      }
+      .event-page-state p {
+        margin: 0;
+        font-size: var(--text-label-size);
+        color: var(--text-muted);
+      }
+      .event-page-state h3 {
+        margin: 0;
+        font-family: var(--font-display), sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-primary);
       }
       .event-page-state--error {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: var(--space-2);
         background-color: var(--error-bg);
         border-color: var(--error-border);
         color: var(--error-text);
+      }
+      .event-page-state--error .state-icon {
+        color: var(--error-text);
+      }
+      .event-page-state--error .state-subtitle {
+        color: var(--error-text);
+      }
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid var(--border-strong);
+        border-top-color: var(--accent-primary);
+        border-radius: 50%;
+        animation: event-spin 1s linear infinite;
+      }
+      @keyframes event-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation: none;
+        }
       }
     `,
   ],

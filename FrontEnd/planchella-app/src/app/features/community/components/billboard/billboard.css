@@ -21,18 +21,15 @@
 
 /* Billboard Title */
 .billboard-title {
-  font-size: var(--font-size-2xl);
-  /* 40px */
-  font-weight: 900;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
   text-align: center;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: var(--padding-lg) 0 var(--padding-sm) 0;
-  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: var(--space-6) 0 var(--space-2) 0;
+  letter-spacing: -0.01em;
   position: relative;
-  padding-bottom: var(--padding-lg);
+  padding-bottom: var(--space-4);
   text-transform: capitalize;
 }
 
@@ -43,41 +40,118 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 150px;
-  height: 5px;
-  background: var(--gradient-primary);
-  border-radius: var(--circular-radius);
-  box-shadow: 0 2px 8px rgba(126, 48, 225, 0.3);
+  width: 120px;
+  height: 4px;
+  background: var(--accent-primary);
+  border-radius: var(--radius-xs);
 }
 
 .billboard-description {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-sm);
-  font-size: var(--font-size-med);
+  gap: var(--space-2);
+  font-size: var(--text-body-size);
+  line-height: 1.55;
   text-align: center;
-  background: var(--bg-light);
-  padding: var(--padding-lg);
-  border-radius: var(--radius-lg);
-  color: var(--text-color-medium);
-  border: 3px dashed rgba(174, 174, 174, 0.538);
+  background: var(--bg-input);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
 }
 
 .billboard-description p {
   margin: 0;
+  max-width: 70ch;
 }
 
 .member-tag {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: var(--font-size-xs);
-  color: var(--primary-color-mid);
-  background: rgba(126, 48, 225, 0.05);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-weight: 600;
+  gap: var(--space-2);
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-label-size);
+  color: var(--accent-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
+/* Placeholder states — same recipe as community-selector .empty-state (shared file still carries the old purple style) */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  gap: var(--space-2);
+  margin: 0;
+  box-shadow: none;
+}
+
+.empty-state::before {
+  display: none;
+}
+
+.empty-state:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: var(--text-body-size);
+  color: var(--text-secondary);
+}
+
+.empty-state .empty-subtitle {
+  font-size: var(--text-label-size) !important;
+  color: var(--text-muted) !important;
+}
+
+.empty-icon {
+  color: var(--text-muted);
+  font-size: 1.75rem;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  margin: 0;
+}
+
+.loading-state p,
+.loading-more span {
+  color: var(--text-muted);
+}
+
+.spinner {
+  border-color: var(--border-strong);
+  border-top-color: var(--accent-primary);
+}
+
+.spinner-small {
+  border-color: var(--border-strong);
+  border-top-color: var(--accent-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .spinner-small {
+    animation: none;
+  }
 }
 
 /* Events Grid */
@@ -94,10 +168,6 @@
   .billboard-container {
     padding: var(--gap-lg);
   }
-
-  .billboard-title {
-    font-size: 2.5rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -105,17 +175,9 @@
     padding: var(--gap-sm);
     gap: var(--gap-lg);
   }
-
-  .billboard-title {
-    font-size: var(--font-size-lg);
-  }
 }
 
 @media (max-width: 480px) {
-  .billboard-title {
-    font-size: 1.75rem;
-  }
-
   .events-grid {
     gap: var(--gap-sm);
   }
