@@ -1,19 +1,20 @@
-import {Component, Input} from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { LucideAngularModule, LucideIconData } from 'lucide-angular';
 
 @Component({
   selector: 'app-empty-page',
-  imports: [],
+  imports: [LucideAngularModule],
   templateUrl: './empty-page.html',
   styleUrl: './empty-page.css',
 })
 export class EmptyPage {
 
   @Input()
-  iconSrc: string | undefined;
+  icon: LucideIconData | undefined;
 
   @Input()
   title: string | undefined;
 
   @Input()
-  sub_title: string | undefined;
+  subTitle: string | undefined;
 }

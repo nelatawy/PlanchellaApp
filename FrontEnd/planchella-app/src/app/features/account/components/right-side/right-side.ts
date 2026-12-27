@@ -1,4 +1,5 @@
 import { Component, inject, Input } from '@angular/core';
+import { LucideAngularModule, CalendarDays, Settings, Star, Users } from 'lucide-angular';
 import { PostsPage } from './posts-page/posts-page';
 import { SettingsPage } from './settings-page/settings-page';
 import { StaredPostsPage } from './stared-posts-page/stared-posts-page';
@@ -11,12 +12,18 @@ import { AuthService } from '../../../auth/services/auth-service';
     PostsPage,
     SettingsPage,
     StaredPostsPage,
-    JoinedCommunitiesPage
+    JoinedCommunitiesPage,
+    LucideAngularModule
   ],
   templateUrl: './right-side.html',
   styleUrl: './right-side.css',
 })
 export class RightSide {
+  readonly CalendarDaysIcon = CalendarDays;
+  readonly SettingsIcon = Settings;
+  readonly StarIcon = Star;
+  readonly UsersIcon = Users;
+
   @Input() userId?: number;
 
   private authService = inject(AuthService);

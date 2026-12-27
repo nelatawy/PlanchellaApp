@@ -7,6 +7,7 @@ import { EventCard } from "../../../../event/components/event-card/event-card.co
 import { EventData } from '../../../../event/models/event-data';
 import { firstValueFrom } from 'rxjs';
 import { EventDisplayData } from '../../../../event/models/event-display-data';
+import { LucideAngularModule, FileText } from 'lucide-angular';
 
 @Component({
   selector: 'app-posts-page',
@@ -14,11 +15,13 @@ import { EventDisplayData } from '../../../../event/models/event-display-data';
     EmptyPage,
     CommonModule,
     EventCard,
+    LucideAngularModule,
   ],
   templateUrl: './posts-page.html',
   styleUrl: './posts-page.css',
 })
 export class PostsPage implements OnInit {
+  readonly FileTextIcon = FileText;
   events: EventDisplayData[] = [];
   isLoading: boolean = true;
   error: string = '';

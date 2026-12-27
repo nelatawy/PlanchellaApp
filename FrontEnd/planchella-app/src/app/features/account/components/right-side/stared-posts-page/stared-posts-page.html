@@ -12,8 +12,8 @@
 }
 
 @if (!isLoading && events.length === 0 && !error) {
-<app-empty-page iconSrc="/star-icon.svg" title="You haven't starred any events yet!"
-    sub_title="Explore communities and star events you like" />
+<app-empty-page [icon]="StarIcon" title="You haven't starred any events yet!"
+    subTitle="Explore communities and star events you like" />
 }
 
 @if (events.length > 0) {

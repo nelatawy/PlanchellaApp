@@ -12,8 +12,8 @@
 }
 
 @if (!isLoading && events.length === 0 && !error) {
-<app-empty-page iconSrc="/my-post-icon.svg" title="You haven't created any events yet!"
-  sub_title="Start by creating your first event" />
+<app-empty-page [icon]="FileTextIcon" title="You haven't created any events yet!"
+  subTitle="Start by creating your first event" />
 }
 
 @if (!isLoading && events.length > 0) {

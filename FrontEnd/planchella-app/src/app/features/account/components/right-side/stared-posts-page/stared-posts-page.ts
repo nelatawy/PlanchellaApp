@@ -7,6 +7,7 @@ import { EventCard } from "../../../../event/components/event-card/event-card.co
 import { EventData } from '../../../../event/models/event-data';
 import { firstValueFrom } from 'rxjs';
 import { EventDisplayData } from '../../../../event/models/event-display-data';
+import { LucideAngularModule, Star } from 'lucide-angular';
 
 @Component({
   selector: 'app-stared-posts-page',
@@ -15,11 +16,13 @@ import { EventDisplayData } from '../../../../event/models/event-display-data';
     EmptyPage,
     CommonModule,
     EventCard,
+    LucideAngularModule,
   ],
   templateUrl: './stared-posts-page.html',
   styleUrl: './stared-posts-page.css',
 })
 export class StaredPostsPage implements OnInit {
+  readonly StarIcon = Star;
   events: EventDisplayData[] = [];
   isLoading: boolean = true;
   error: string = '';

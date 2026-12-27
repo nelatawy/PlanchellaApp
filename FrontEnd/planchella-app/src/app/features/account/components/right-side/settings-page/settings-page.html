@@ -15,7 +15,7 @@
       <!-- Success Message -->
       @if (successMessage) {
         <div class="alert alert-success">
-          <i class="fa-solid fa-circle-check"></i>
+          <lucide-icon [img]="CircleCheckIcon" [size]="18"></lucide-icon>
           {{ successMessage }}
         </div>
       }
@@ -23,7 +23,7 @@
       <!-- Error Message -->
       @if (errorMessage) {
         <div class="alert alert-error">
-          <i class="fa-solid fa-circle-xmark"></i>
+          <lucide-icon [img]="CircleXIcon" [size]="18"></lucide-icon>
           {{ errorMessage }}
         </div>
       }
@@ -119,7 +119,7 @@
               <span class="spinner-small"></span>
               Saving...
             } @else {
-              <i class="fa-solid fa-floppy-disk"></i>
+              <lucide-icon [img]="SaveIcon" [size]="16"></lucide-icon>
               Save Changes
             }
           </button>
@@ -129,7 +129,7 @@
             (click)="resetForm()"
             [disabled]="isSaving"
           >
-            <i class="fa-solid fa-rotate-left"></i>
+            <lucide-icon [img]="RotateCcwIcon" [size]="16"></lucide-icon>
             Reset
           </button>
         </div>

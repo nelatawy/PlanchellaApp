@@ -1,17 +1,22 @@
 import { Component, inject, Input } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { LucideAngularModule, GraduationCap, MapPin, Mail, LogOut, User as UserGlyph } from 'lucide-angular';
 import { User } from '../../models/user';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-left-side',
   imports: [
-    NgOptimizedImage
+    LucideAngularModule
   ],
   templateUrl: './left-side.html',
   styleUrl: './left-side.css',
 })
 export class LeftSide {
+  readonly GraduationCapIcon = GraduationCap;
+  readonly MapPinIcon = MapPin;
+  readonly MailIcon = Mail;
+  readonly LogOutIcon = LogOut;
+  readonly UserIcon = UserGlyph;
   @Input()
   user: User | undefined;
 

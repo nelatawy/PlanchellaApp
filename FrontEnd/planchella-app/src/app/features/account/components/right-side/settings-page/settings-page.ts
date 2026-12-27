@@ -3,14 +3,19 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CommonModule } from '@angular/common';
 import { UserDataService } from '../../../services/user-data-service';
 import { User } from '../../../models/user';
+import { LucideAngularModule, CircleCheck, CircleX, Save, RotateCcw } from 'lucide-angular';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.css',
 })
 export class SettingsPage implements OnInit {
+  readonly CircleCheckIcon = CircleCheck;
+  readonly CircleXIcon = CircleX;
+  readonly SaveIcon = Save;
+  readonly RotateCcwIcon = RotateCcw;
   settingsForm: FormGroup;
   isLoading = true;
   isSaving = false;
