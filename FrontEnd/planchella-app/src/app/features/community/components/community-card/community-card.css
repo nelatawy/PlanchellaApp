@@ -13,12 +13,20 @@
 }
 
 .card:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-elevated);
+  border-color: var(--accent-primary);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-1px);
 }
 
 .card:active {
   transform: scale(var(--press-scale));
+}
+
+/* Graceful return: slow ease back to flat once the pointer leaves */
+.card:not(:hover) {
+  transition:
+    border-color 140ms var(--ease-snappy),
+    background-color 140ms var(--ease-snappy),
+    transform 350ms var(--ease-snappy);
 }
 
 .card--selected {
@@ -129,4 +137,15 @@
 
 .leave-btn:hover {
   background-color: rgba(248, 113, 113, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card:not(:hover) {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

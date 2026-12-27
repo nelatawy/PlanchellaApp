@@ -1,5 +1,5 @@
 @if (displayData) {
-<article #card class="card" (click)="navigateToDetails()">
+<article #card class="card" appTilt (click)="navigateToDetails()">
   <div class="event-bar" [class]="displayData.event.eventType">
     <span>{{ displayData.event.eventType }}</span>
     <span class="remaining-time">{{ getExpirationTime() }}</span>

@@ -1,6 +1,7 @@
 @if (cardData && cardData.communityData) {
 <div
   class="card"
+  appTilt
   [class.card--selected]="isSelected"
   (click)="emit_selection()">
   <div class="content">

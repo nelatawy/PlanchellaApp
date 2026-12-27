@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, HostBinding, Input, OnInit, OnChan
 import { SafeUrl } from '@angular/platform-browser';
 import { LucideAngularModule, ArrowUp, ArrowDown, Star, MapPin, ExternalLink } from 'lucide-angular';
 import { ProfilePic } from '../../../../shared/components/profile-pic/profile-pic';
+import { TiltDirective } from '../../../../shared/directives/tilt';
 import { SlicePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { EventDataService } from '../../services/event-data-service';
@@ -15,7 +16,7 @@ import { EventAttachment } from '../../models/event-attachment';
 @Component({
   selector: 'app-event-card',
   standalone: true,
-  imports: [ProfilePic, SlicePipe, LucideAngularModule],
+  imports: [ProfilePic, SlicePipe, LucideAngularModule, TiltDirective],
   templateUrl: './event-card.component.html',
   styleUrls: ['./event-card.component.css'],
 })

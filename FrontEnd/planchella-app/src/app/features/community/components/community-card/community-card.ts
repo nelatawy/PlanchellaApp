@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { LucideAngularModule, Users, Check } from 'lucide-angular';
 import { CommunityData } from '../../models/community-data';
 import { CommunityCardData } from '../../models/community-card';
+import { TiltDirective } from '../../../../shared/directives/tilt';
 
 @Component({
   selector: 'app-community-card',
   standalone: true,
-  imports: [CommonModule, LucideAngularModule],
+  imports: [CommonModule, LucideAngularModule, TiltDirective],
   templateUrl: './community-card.html',
   styleUrl: './community-card.css',
 })
