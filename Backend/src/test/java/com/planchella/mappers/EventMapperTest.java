@@ -1,10 +1,13 @@
 package com.planchella.mappers;
 
-import com.planchella.DTOs.EventDTO;
-import com.planchella.entities.AttachmentEntity;
-import com.planchella.entities.CommunityEntity;
-import com.planchella.entities.EventEntity;
-import com.planchella.entities.UserEntity;
+import com.planchella.attachment.mapper.AttachmentMapper;
+import com.planchella.event.mapper.EventMapper;
+
+import com.planchella.event.dto.EventDTO;
+import com.planchella.attachment.entity.AttachmentEntity;
+import com.planchella.community.entity.CommunityEntity;
+import com.planchella.event.entity.EventEntity;
+import com.planchella.user.entity.UserEntity;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
