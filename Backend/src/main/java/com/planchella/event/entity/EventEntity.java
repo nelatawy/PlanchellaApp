@@ -85,7 +85,7 @@ public class EventEntity {
     @Column(name = "location")
     private String location;
 
-    @OneToMany(mappedBy = "event", fetch = FetchType.EAGER, cascade = CascadeType.MERGE)
+    @OneToMany(mappedBy = "event", fetch = FetchType.LAZY, cascade = CascadeType.MERGE)
     private List<AttachmentEntity> attachments;
 
     public EventEntity(EventType eventType, EventSize eventSize, UserEntity author,

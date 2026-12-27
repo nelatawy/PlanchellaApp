@@ -61,7 +61,7 @@ public class UserService {
     }
 
     public List<UserEntity> getUsers(Long communityId, int count, int offset) {
-        return userRepo.findByMembershipsCommunityId(communityId, PaginationUtils.toPageable(count, offset));
+        return userRepo.findByCommunityId(communityId, PaginationUtils.toPageable(count, offset));
     }
 
     public List<EventEntity> getUserEvents(Long userId, int count, int offset) {

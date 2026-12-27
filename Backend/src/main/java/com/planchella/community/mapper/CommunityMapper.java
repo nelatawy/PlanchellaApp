@@ -13,13 +13,11 @@ public interface CommunityMapper {
 
     CommunityDTO toDto(CommunityEntity entity);
 
-    @Mapping(target = "memberships", ignore = true)
     CommunityEntity toEntity(CommunityDTO dto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "memberCount", ignore = true)
-    @Mapping(target = "memberships", ignore = true)
     void updateEntity(CommunityDTO dto, @MappingTarget CommunityEntity entity);
 }

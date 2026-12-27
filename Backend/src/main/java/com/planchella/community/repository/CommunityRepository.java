@@ -9,7 +9,5 @@ import java.util.List;
 
 @Repository
 public interface CommunityRepository extends JpaRepository<CommunityEntity, Long> {
-    List<CommunityEntity> findByMembershipsUserId(Long userId, Pageable pageable);
-
     List<CommunityEntity> findByNameContainingIgnoreCase(String name, Pageable pageable);
 }
