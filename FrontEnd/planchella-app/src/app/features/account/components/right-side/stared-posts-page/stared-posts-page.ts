@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { EmptyPage } from '../empty-page/empty-page';
-import { AuthService } from '../../../../../auth/services/auth-service';
+import { AuthService } from '../../../../auth/services/auth-service';
 import { CommonModule } from '@angular/common';
-import { UserDataService } from '../../../../services/user-data-service';
-import { EventCard } from "../../../../../event/components/event-card/event-card.component";
-import { EventData } from '../../../../../event/models/event-data';
+import { UserDataService } from '../../../services/user-data-service';
+import { EventCard } from "../../../../event/components/event-card/event-card.component";
+import { EventData } from '../../../../event/models/event-data';
 import { firstValueFrom } from 'rxjs';
-import { EventDisplayData } from '../../../../../event/models/event-display-data';
+import { EventDisplayData } from '../../../../event/models/event-display-data';
 
 @Component({
   selector: 'app-stared-posts-page',

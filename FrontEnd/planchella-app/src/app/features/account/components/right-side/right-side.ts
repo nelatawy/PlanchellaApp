@@ -3,7 +3,7 @@ import { PostsPage } from './posts-page/posts-page';
 import { SettingsPage } from './settings-page/settings-page';
 import { StaredPostsPage } from './stared-posts-page/stared-posts-page';
 import { JoinedCommunitiesPage } from './joined-communities/joined-communities';
-import { AuthService } from '../../../../auth/services/auth-service';
+import { AuthService } from '../../../auth/services/auth-service';
 
 @Component({
   selector: 'app-right-side',

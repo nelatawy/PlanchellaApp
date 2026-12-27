@@ -1,26 +1,26 @@
-import { Component, ElementRef, ViewChild, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { TopBar } from '../../../../shared/components/top-bar/top-bar';
-import { Billboard } from '../billboard/billboard';
+import { Component, ElementRef, ViewChild, OnInit, OnDestroy } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { Billboard } from '../../components/billboard/billboard';
 import { SidebarService } from '../../services/sidebar.service';
-import { CommunitySelector } from '../community-selector/community-selector';
+import { CommunitySelector } from '../../components/community-selector/community-selector';
 import { EventBuilder } from '../../../event/components/event-builder/event-builder';
 import { CommunityData } from '../../models/community-data';
-import { CommunityBuilder } from '../community-builder/community-builder';
+import { CommunityBuilder } from '../../components/community-builder/community-builder';
 import { EventComponent } from '../../../event/components/event/event';
 import { EventData } from '../../../event/models/event-data';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommunityDataService } from '../../services/community-data-service';
+import { SearchService } from '../../../search/services/search.service';
 
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [TopBar, CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventComponent],
+  imports: [CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventComponent],
   templateUrl: './main-page.html',
   styleUrl: './main-page.css'
 })
-export class MainPage implements OnInit {
+export class MainPage implements OnInit, OnDestroy {
   @ViewChild("builder", { read: ElementRef }) eventBuilderElement!: ElementRef;
   @ViewChild("overlay") overlay!: ElementRef;
 
@@ -36,17 +36,30 @@ export class MainPage implements OnInit {
   selectedEventId: number | undefined = undefined;
   isEventDetailsOpen = false;
 
+  private searchSubs = new Subscription();
+
   constructor(
     private sidebarService: SidebarService,
     private toastService: ToastService,
     private route: ActivatedRoute,
-    private communityDataService: CommunityDataService
+    private communityDataService: CommunityDataService,
+    private searchService: SearchService
   ) {
-    this.sidebarService.open$.subscribe(
-      (isOpen: boolean) => {
+    this.searchSubs.add(
+      this.sidebarService.open$.subscribe((isOpen: boolean) => {
         this.isOpen = isOpen;
-      }
+      })
     );
+    this.searchSubs.add(
+      this.searchService.eventResults$.subscribe(events => this.onEventSearch(events))
+    );
+    this.searchSubs.add(
+      this.searchService.communityResults$.subscribe(communities => this.onCommunitySearch(communities))
+    );
+  }
+
+  ngOnDestroy() {
+    this.searchSubs.unsubscribe();
   }
 
   ngOnInit() {

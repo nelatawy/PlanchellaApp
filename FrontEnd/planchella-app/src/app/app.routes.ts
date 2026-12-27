@@ -1,90 +1,56 @@
+import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { SignIn } from './features/auth/components/sign-in/sign-in';
-import { Registration } from './features/auth/components/registration/registration';
-import { Component, NgModule } from '@angular/core';
-import { MainPage } from './features/community/components/main-page/main-page';
-import { VerificationCode } from './features/auth/components/verification-code/verification-code';
-import { ResetPassword } from './features/auth/components/reset-password/reset-password';
-import { SetEmail } from './features/auth/components/set-email/set-email';
-import { AccountPage } from './features/account/components/account-page/account-page';
-import { EventBuilder } from './features/event/components/event-builder/event-builder';
-import { EventComponent } from './features/event/components/event/event';
-import { CommunityBuilder } from './features/community/components/community-builder/community-builder';
+import { AuthLayoutComponent } from './shared/layouts/auth-layout/auth-layout';
+import { MainLayoutComponent } from './shared/layouts/main-layout/main-layout';
+import { SignIn } from './features/auth/pages/sign-in/sign-in';
+import { Registration } from './features/auth/pages/registration/registration';
+import { VerificationCode } from './features/auth/pages/verification-code/verification-code';
+import { ResetPassword } from './features/auth/pages/reset-password/reset-password';
+import { SetEmail } from './features/auth/pages/set-email/set-email';
+import { MainPage } from './features/community/pages/main-page/main-page';
+import { CommunityBuilderPage } from './features/community/pages/community-builder-page/community-builder-page';
+import { AccountPage } from './features/account/pages/account-page/account-page';
+import { EventPage } from './features/event/pages/event-page/event-page';
+import { EventBuilderPage } from './features/event/pages/event-builder-page/event-builder-page';
 import { authGuard } from './features/auth/services/auth-guard';
 import { signedGuard } from './features/auth/services/signed-guard';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/signin', pathMatch: 'full' }, // default route
+  { path: '', redirectTo: '/signin', pathMatch: 'full' },
 
+  {
+    path: '',
+    component: AuthLayoutComponent,
+    canActivate: [signedGuard],
+    children: [
+      { path: 'signin', component: SignIn },
+      { path: 'register', component: Registration },
+      { path: 'set-email', component: SetEmail },
+      { path: 'verification-code', component: VerificationCode },
+      { path: 'reset-password', component: ResetPassword },
+    ],
+  },
 
   {
-    path: 'signin',
-    component: SignIn,
-    canActivate: [signedGuard]
+    path: '',
+    component: MainLayoutComponent,
+    canActivate: [authGuard],
+    children: [
+      { path: 'main', component: MainPage },
+      { path: 'main/:name', component: MainPage },
+      { path: 'account-page', component: AccountPage },
+      { path: 'account-page/:id', component: AccountPage },
+      { path: 'event/:id', component: EventPage },
+      { path: 'event-builder', component: EventBuilderPage },
+      { path: 'community-builder', component: CommunityBuilderPage },
+    ],
   },
-  {
-    path: 'register'
-    , component: Registration
-    , canActivate: [signedGuard]
-  },
-  {
-    path: 'set-email',
-    component: SetEmail,
-    canActivate: [signedGuard]
-  },
-  {
-    path: 'main',
-    component: MainPage,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'main/:name',
-    component: MainPage,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'verification-code',
-    component: VerificationCode,
-    canActivate: [signedGuard]
-  },
-  {
-    path: 'reset-password',
-    component: ResetPassword,
-    canActivate: [signedGuard]
-  },
-  {
-    path: 'event-builder',
-    component: EventBuilder,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'account-page',
-    component: AccountPage,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'account-page/:id',
-    component: AccountPage,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'event/:id',
-    component: EventComponent,
-    canActivate: [authGuard]
-  },
-  {
-    path: 'community-builder',
-    component: CommunityBuilder,
-    canActivate: [authGuard]
-  },
-  { path: '**', redirectTo: '/signin' } // fallback
+
+  { path: '**', redirectTo: '/signin' },
 ];
+
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-
-
-export class AppRoutingModule {
-
-}
+export class AppRoutingModule {}

@@ -1,0 +1,22 @@
+.main-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.top-bar {
+  z-index: 1000;
+  width: 100%;
+  box-shadow: var(--top-bar-shadow);
+}
+
+.main-shell-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}

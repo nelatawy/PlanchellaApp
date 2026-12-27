@@ -1,0 +1,10 @@
+<div class="main-shell">
+  <top-bar
+    class="top-bar"
+    (eventSearch)="onEventSearch($event)"
+    (communitySearch)="onCommunitySearch($event)">
+  </top-bar>
+  <main class="main-shell-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

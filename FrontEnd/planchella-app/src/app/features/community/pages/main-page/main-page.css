@@ -1,16 +1,10 @@
 #main {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-}
-
-.top-bar {
-  z-index: 1000;
-  width: 100vw;
-  box-shadow: var(--top-bar-shadow);
 }
 
 .page-content {

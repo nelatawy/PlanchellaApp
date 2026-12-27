@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { UserDataService } from '../../../../services/user-data-service';
-import { User } from '../../../../models/user';
+import { UserDataService } from '../../../services/user-data-service';
+import { User } from '../../../models/user';
 
 @Component({
   selector: 'app-settings-page',

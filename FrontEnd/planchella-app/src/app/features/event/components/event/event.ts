@@ -9,7 +9,7 @@ import { EventAttachment } from '../../models/event-attachment';
 import { EventType, EventSize, MimeType } from '../../../../shared/models/Enums';
 import { firstValueFrom } from 'rxjs';
 import { MimeTypeUtils, UrlUtils } from '../../../../shared/services/utils';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { EventDataService } from '../../services/event-data-service';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { MapService } from '../../../../shared/services/map.service';
@@ -116,7 +116,6 @@ export class EventComponent implements OnInit, OnDestroy {
     private sanitizer: DomSanitizer,
     private attachmentService: AttachmentService,
     private userDataService: UserDataService,
-    private route: ActivatedRoute,
     private eventDataService: EventDataService,
     private toastService: ToastService,
     private mapService: MapService
@@ -125,15 +124,8 @@ export class EventComponent implements OnInit, OnDestroy {
   async ngOnInit() {
     if (this.eventId) {
       await this.loadEvent(this.eventId);
-    } else {
-      this.route.params.subscribe(async params => {
-        const id = params['id'];
-        if (id) {
-          await this.loadEvent(+id);
-        } else if (this.displayData) {
-          this.initAttachments();
-        }
-      });
+    } else if (this.displayData) {
+      this.initAttachments();
     }
   }
 

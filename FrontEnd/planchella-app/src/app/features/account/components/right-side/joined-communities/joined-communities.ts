@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { UserDataService } from '../../../../services/user-data-service';
-import { CommunityDataService } from '../../../../../community/services/community-data-service';
-import { CommunityData } from '../../../../../community/models/community-data';
-import { Membership } from '../../../../models/membership';
+import { UserDataService } from '../../../services/user-data-service';
+import { CommunityDataService } from '../../../../community/services/community-data-service';
+import { CommunityData } from '../../../../community/models/community-data';
+import { Membership } from '../../../models/membership';
 
 @Component({
   selector: 'app-joined-communities',

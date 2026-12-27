@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { LeftSide } from './left-side/left-side';
-import { TopBar } from '../../../../shared/components/top-bar/top-bar';
-import { RightSide } from './right-side/right-side';
+import { LeftSide } from '../../components/left-side/left-side';
+import { RightSide } from '../../components/right-side/right-side';
 import { User } from '../../models/user';
 import { UserDataService } from '../../services/user-data-service';
 import { AuthService } from '../../../auth/services/auth-service';
@@ -11,7 +10,6 @@ import { ActivatedRoute } from '@angular/router';
   selector: 'app-account-page',
   imports: [
     LeftSide,
-    TopBar,
     RightSide
   ],
   templateUrl: './account-page.html',

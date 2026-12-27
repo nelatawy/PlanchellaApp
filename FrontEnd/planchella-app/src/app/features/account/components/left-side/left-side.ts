@@ -1,6 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { User } from '../../../models/user';
+import { User } from '../../models/user';
 import { Router } from '@angular/router';
 
 @Component({
