@@ -10,7 +10,6 @@
 .top-bar {
   z-index: 1000;
   width: 100%;
-  box-shadow: var(--top-bar-shadow);
 }
 
 .main-shell-content {

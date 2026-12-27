@@ -1,9 +1,15 @@
-<div class="container">
-
-  <h3>{{hover_text}}</h3>
-
-  <a class="link" [routerLink]="userId ? ['/account-page', userId] : ['/account-page']">
-    <img [src]="pic_href">
-  </a>
-
-</div>
+<a
+  class="account-btn"
+  [routerLink]="userId ? ['/account-page', userId] : ['/account-page']"
+  [attr.aria-label]="hover_text || 'My Account'">
+  @if (hasCustomPic) {
+    <img class="account-avatar" [src]="pic_href" alt="" />
+  } @else {
+    <span class="account-icon" aria-hidden="true">
+      <lucide-icon [img]="UserIcon" [size]="15"></lucide-icon>
+    </span>
+  }
+  @if (hover_text) {
+    <span class="account-label">{{ hover_text }}</span>
+  }
+</a>

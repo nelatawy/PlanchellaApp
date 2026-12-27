@@ -1,7 +1,20 @@
-<div class="top-bar">
-  <div class="right_side">
-    <button class="hamburger fa-solid fa-bars" (click)="toggleSidebar()"></button>
-    <a class="home" href=""></a>
+<header class="top-bar">
+  <div class="top-bar-left">
+    <button
+      type="button"
+      class="hamburger"
+      (click)="toggleSidebar()"
+      aria-label="Toggle communities sidebar">
+      <lucide-icon [img]="MenuIcon" [size]="18"></lucide-icon>
+    </button>
   </div>
-  <app-profile-pic class="profile" hover_text="My Account"></app-profile-pic>
-</div>
+
+  <a class="top-bar-brand" routerLink="/main" aria-label="Planchella home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </a>
+
+  <div class="top-bar-right">
+    <app-profile-pic class="profile" hover_text="My Account"></app-profile-pic>
+  </div>
+</header>
