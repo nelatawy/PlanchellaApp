@@ -41,7 +41,6 @@ export class AttachmentService {
     for (let i = 0; i < count; i++) {
       requests.push(
         this.http.get(this.attachment_id_url, {
-          headers: this.getHeaders(),
         }) as Observable<AttachmentIDResponse>
       );
     }
@@ -65,8 +64,7 @@ export class AttachmentService {
 
       params = params.set('fileName', file.name);
 
-      let headers = this.getHeaders();
-      headers = headers.set('Content-Type', file.type);
+      const headers = new HttpHeaders({ 'Content-Type': file.type });
 
       console.log(params.keys());
       let request = this.http
@@ -95,7 +93,6 @@ export class AttachmentService {
   getAttachmentUrl(id: string): Observable<SafeUrl> {
     return this.http
       .get(this.attachment_access_url + '/' + id, {
-        headers: this.getHeaders(),
         responseType: 'blob',
       })
       .pipe(
@@ -109,7 +106,6 @@ export class AttachmentService {
   downloadAttachment(id: string, attachment: EventAttachment): void {
     this.http
       .get(this.attachment_access_url + '/' + id, {
-        headers: this.getHeaders(),
         responseType: 'blob',
       })
       .subscribe({

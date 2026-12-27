@@ -38,9 +38,7 @@ export class UserDataService {
   async fetch_user_communities(count: number, offset: number, user_id: number): Promise<Array<Membership>> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.baseUrl}/${user_id}/memberships?count=${count}&offset=${offset}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.baseUrl}/${user_id}/memberships?count=${count}&offset=${offset}`)
       );
       console.log(result);
       return result as Array<Membership>;
@@ -53,9 +51,7 @@ export class UserDataService {
   async fetch_user_events(count: number, offset: number, user_id: number): Promise<Array<EventData>> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.baseUrl}/${user_id}/events?count=${count}&offset=${offset}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.baseUrl}/${user_id}/events?count=${count}&offset=${offset}`)
       );
       return result as Array<EventData>;
     } catch (err) {
@@ -85,9 +81,7 @@ export class UserDataService {
   async fetch_starred_events(count: number, offset: number, user_id: number): Promise<Array<EventData>> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.baseUrl}/${user_id}/starred?count=${count}&offset=${offset}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.baseUrl}/${user_id}/starred?count=${count}&offset=${offset}`)
       );
       return result as Array<EventData>;
     } catch (err) {
@@ -108,9 +102,7 @@ export class UserDataService {
   async getCurrentUserData(): Promise<User> {
     try {
       const result = await firstValueFrom(
-        this.http.get<User>(`${this.baseUrl}/me`, {
-          headers: this.getHeaders()
-        })
+        this.http.get<User>(`${this.baseUrl}/me`)
       );
       return result;
     } catch (err) {
@@ -122,9 +114,7 @@ export class UserDataService {
   async updateUserSettings(userData: Partial<User>): Promise<void> {
     try {
       await firstValueFrom(
-        this.http.patch<void>(`${this.baseUrl}`, userData, {
-          headers: this.getHeaders()
-        })
+        this.http.patch<void>(`${this.baseUrl}`, userData)
       );
       console.log('User settings updated successfully');
     } catch (err) {
@@ -136,9 +126,7 @@ export class UserDataService {
   async sendEventMail(eventId: number) {
     try {
       await firstValueFrom(
-        this.http.post<void>(`${this.baseUrl}/eventmail/${eventId}`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post<void>(`${this.baseUrl}/eventmail/${eventId}`, {})
       );
       console.log('Event mail sent successfully');
     } catch (err) {

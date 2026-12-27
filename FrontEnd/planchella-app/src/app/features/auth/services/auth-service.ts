@@ -143,16 +143,26 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem('authToken');
-    // localStorage.removeItem('refreshToken');
-    // localStorage.removeItem('tokenExpires');
+    localStorage.removeItem('userId');
     localStorage.setItem('isAuthenticated', 'false');
   }
 
   isAuthenticated(): boolean {
-    if (localStorage.getItem("authToken") && localStorage.getItem("isAuthenticated") == "true") {
-      return true;
+    const token = this.getToken();
+    if (!token || localStorage.getItem('isAuthenticated') !== 'true') {
+      return false;
     }
-    return false;
+    try {
+      const payload = JSON.parse(atob(token.split('.')[1]));
+      if (payload.exp && Date.now() >= payload.exp * 1000) {
+        this.logout();
+        return false;
+      }
+      return true;
+    } catch {
+      this.logout();
+      return false;
+    }
   }
 
 }

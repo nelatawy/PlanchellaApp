@@ -52,7 +52,6 @@ export class SearchService {
 
             const result = await firstValueFrom(
                 this.http.get<EventData[]>(`${this.apiUrl}/events`, {
-                    headers: this.getHeaders(),
                     params: params
                 })
             );
@@ -80,7 +79,6 @@ export class SearchService {
 
             const result = await firstValueFrom(
                 this.http.get<CommunityData[]>(`${this.apiUrl}/communities`, {
-                    headers: this.getHeaders(),
                     params: params
                 })
             );
@@ -108,7 +106,6 @@ export class SearchService {
 
             const result = await firstValueFrom(
                 this.http.get<User[]>(`${this.apiUrl}/users`, {
-                    headers: this.getHeaders(),
                     params: params
                 })
             );

@@ -24,9 +24,7 @@ export class EventDataService {
   async createEvent(eventData: EventData): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.put(this.apiUrl, eventData, {
-          headers: this.getHeaders()
-        })
+        this.http.put(this.apiUrl, eventData)
       );
       console.log('Event created successfully:', result);
       return result;
@@ -40,9 +38,7 @@ export class EventDataService {
   async getEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.apiUrl}/${eventId}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.apiUrl}/${eventId}`)
       );
       return result;
     } catch (err) {
@@ -55,9 +51,7 @@ export class EventDataService {
   async updateEvent(eventId: number, eventData: EventData): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.patch(`${this.apiUrl}/${eventId}`, eventData, {
-          headers: this.getHeaders()
-        })
+        this.http.patch(`${this.apiUrl}/${eventId}`, eventData)
       );
       console.log('Event updated successfully:', result);
       return result;
@@ -71,9 +65,7 @@ export class EventDataService {
   async deleteEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.delete(`${this.apiUrl}/${eventId}`, {
-          headers: this.getHeaders()
-        })
+        this.http.delete(`${this.apiUrl}/${eventId}`)
       );
       console.log('Event deleted successfully:', result);
       return result;
@@ -87,9 +79,7 @@ export class EventDataService {
   async getEventsByAuthor(userId: number, count: number = 10, offset: number = 0): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.apiUrl}/author/${userId}?count=${count}&offset=${offset}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.apiUrl}/author/${userId}?count=${count}&offset=${offset}`)
       );
       return result;
     } catch (err) {
@@ -102,9 +92,7 @@ export class EventDataService {
   async upvoteEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.post(`${this.apiUrl}/${eventId}/upvote`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`${this.apiUrl}/${eventId}/upvote`, {})
       );
       console.log('Event upvoted successfully:', result);
       return result;
@@ -118,9 +106,7 @@ export class EventDataService {
   async downvoteEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.post(`${this.apiUrl}/${eventId}/downvote`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`${this.apiUrl}/${eventId}/downvote`, {})
       );
       console.log('Event downvoted successfully:', result);
       return result;
@@ -134,9 +120,7 @@ export class EventDataService {
   async unvoteEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.post(`${this.apiUrl}/${eventId}/unvote`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`${this.apiUrl}/${eventId}/unvote`, {})
       );
       console.log('Vote removed successfully:', result);
       return result;
@@ -150,9 +134,7 @@ export class EventDataService {
   async toggleStarEvent(eventId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.post(`${this.apiUrl}/${eventId}/star`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`${this.apiUrl}/${eventId}/star`, {})
       );
       console.log('Event star toggled successfully:', result);
       return result;

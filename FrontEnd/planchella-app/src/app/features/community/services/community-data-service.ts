@@ -23,9 +23,7 @@ export class CommunityDataService {
   async fetch_community_events(count: number, offset: number, communityId: number): Promise<EventData[]> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.apiUrl}/${communityId}/events?count=${count}&offset=${offset}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.apiUrl}/${communityId}/events?count=${count}&offset=${offset}`)
       );
       return result as EventData[];
     } catch (err) {
@@ -42,9 +40,7 @@ export class CommunityDataService {
   async getCommunity(communityId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.get(`${this.apiUrl}/${communityId}`, {
-          headers: this.getHeaders()
-        })
+        this.http.get(`${this.apiUrl}/${communityId}`)
       );
       return result;
     } catch (err) {
@@ -57,9 +53,7 @@ export class CommunityDataService {
   async createCommunity(communityData: CommunityData): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.put(this.apiUrl, communityData, {
-          headers: this.getHeaders()
-        })
+        this.http.put(this.apiUrl, communityData)
       );
       console.log('Community created successfully:', result);
       return result;
@@ -73,9 +67,7 @@ export class CommunityDataService {
   async updateCommunity(communityId: number, communityData: any): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.patch(`${this.apiUrl}/${communityId}`, communityData, {
-          headers: this.getHeaders()
-        })
+        this.http.patch(`${this.apiUrl}/${communityId}`, communityData)
       );
       console.log('Community updated successfully:', result);
       return result;
@@ -89,9 +81,7 @@ export class CommunityDataService {
   async deleteCommunity(communityId: number): Promise<any> {
     try {
       const result = await firstValueFrom(
-        this.http.delete(`${this.apiUrl}/${communityId}`, {
-          headers: this.getHeaders()
-        })
+        this.http.delete(`${this.apiUrl}/${communityId}`)
       );
       console.log('Community deleted successfully:', result);
       return result;
@@ -105,9 +95,7 @@ export class CommunityDataService {
   async joinCommunity(communityId: number, type: 'guest' | 'member' = 'member'): Promise<void> {
     try {
       await firstValueFrom(
-        this.http.post(`http://localhost:8080/api/v1/memberships/join/${communityId}/${type}`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`http://localhost:8080/api/v1/memberships/join/${communityId}/${type}`, {})
       );
     } catch (err) {
       console.error('Error joining community:', err);
@@ -119,9 +107,7 @@ export class CommunityDataService {
   async leaveCommunity(communityId: number): Promise<void> {
     try {
       await firstValueFrom(
-        this.http.post(`http://localhost:8080/api/v1/memberships/leave/${communityId}`, {}, {
-          headers: this.getHeaders()
-        })
+        this.http.post(`http://localhost:8080/api/v1/memberships/leave/${communityId}`, {})
       );
     } catch (err) {
       console.error('Error leaving community:', err);
