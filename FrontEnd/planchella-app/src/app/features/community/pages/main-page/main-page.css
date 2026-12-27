@@ -14,7 +14,7 @@
   /* Ensure they touch */
   width: 100vw;
   flex: 1;
-  background: var(--bg-canvas);
+  background: transparent;
   /* Take remaining height instead of fixed 100vh */
   overflow: hidden;
   /* Prevent spillover */
