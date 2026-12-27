@@ -73,22 +73,20 @@
     <!-- Start / End Dates Row (Conditional) -->
     @if (hasTime) {
     <div class="form-row">
-      <app-form-input
+      <app-datetime-picker
         label="Starts"
         inputId="startDate"
         name="startDate"
-        type="datetime-local"
         [required]="true"
         [(ngModel)]="startDate">
-      </app-form-input>
-      <app-form-input
+      </app-datetime-picker>
+      <app-datetime-picker
         label="Ends"
         inputId="endDate"
         name="endDate"
-        type="datetime-local"
         [required]="true"
         [(ngModel)]="endDate">
-      </app-form-input>
+      </app-datetime-picker>
     </div>
     }
 

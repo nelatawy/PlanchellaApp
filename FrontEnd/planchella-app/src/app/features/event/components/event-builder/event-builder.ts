@@ -14,11 +14,12 @@ import { ToastService } from '../../../../shared/services/toast.service';
 import { LucideAngularModule, X, ChevronDown, Check, Link, Type, FileText } from 'lucide-angular';
 import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
 import { MapComponent } from '../../../../shared/components/map/map';
+import { DatetimePickerComponent } from '../../../../shared/components/datetime-picker/datetime-picker';
 
 @Component({
   selector: 'app-event-builder',
   standalone: true,
-  imports: [FormsModule, CommonModule, LucideAngularModule, FormInputComponent, MapComponent],
+  imports: [FormsModule, CommonModule, LucideAngularModule, FormInputComponent, MapComponent, DatetimePickerComponent],
   templateUrl: './event-builder.html',
   styleUrls: ['./event-builder.css'],
 })
