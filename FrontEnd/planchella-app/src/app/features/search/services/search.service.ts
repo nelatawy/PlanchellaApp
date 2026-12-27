@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { firstValueFrom, Subject } from 'rxjs';
+import { firstValueFrom } from 'rxjs';
 import { CommunityData } from '../../community/models/community-data';
 import { EventData } from '../../event/models/event-data';
 import { User } from '../../account/models/user';
@@ -10,20 +10,6 @@ import { User } from '../../account/models/user';
 })
 export class SearchService {
     private apiUrl = 'http://localhost:8080/api/v1/search';
-
-    private eventResultsSubject = new Subject<EventData[]>();
-    private communityResultsSubject = new Subject<CommunityData[]>();
-
-    readonly eventResults$ = this.eventResultsSubject.asObservable();
-    readonly communityResults$ = this.communityResultsSubject.asObservable();
-
-    emitEventResults(events: EventData[]) {
-        this.eventResultsSubject.next(events);
-    }
-
-    emitCommunityResults(communities: CommunityData[]) {
-        this.communityResultsSubject.next(communities);
-    }
 
     constructor(private http: HttpClient) { }
 

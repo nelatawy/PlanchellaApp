@@ -1,17 +1,15 @@
 import { Component, ElementRef, ViewChild, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Billboard } from '../../components/billboard/billboard';
-import { SidebarService } from '../../services/sidebar.service';
+import { SidebarService } from '../../../../shared/services/sidebar.service';
 import { CommunitySelector } from '../../components/community-selector/community-selector';
 import { EventBuilder } from '../../../event/components/event-builder/event-builder';
 import { CommunityData } from '../../models/community-data';
 import { CommunityBuilder } from '../../components/community-builder/community-builder';
 import { EventComponent } from '../../../event/components/event/event';
-import { EventData } from '../../../event/models/event-data';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommunityDataService } from '../../services/community-data-service';
-import { SearchService } from '../../../search/services/search.service';
 
 @Component({
   selector: 'app-main-page',
@@ -36,30 +34,23 @@ export class MainPage implements OnInit, OnDestroy {
   selectedEventId: number | undefined = undefined;
   isEventDetailsOpen = false;
 
-  private searchSubs = new Subscription();
+  private sidebarSub = new Subscription();
 
   constructor(
     private sidebarService: SidebarService,
     private toastService: ToastService,
     private route: ActivatedRoute,
-    private communityDataService: CommunityDataService,
-    private searchService: SearchService
+    private communityDataService: CommunityDataService
   ) {
-    this.searchSubs.add(
+    this.sidebarSub.add(
       this.sidebarService.open$.subscribe((isOpen: boolean) => {
         this.isOpen = isOpen;
       })
     );
-    this.searchSubs.add(
-      this.searchService.eventResults$.subscribe(events => this.onEventSearch(events))
-    );
-    this.searchSubs.add(
-      this.searchService.communityResults$.subscribe(communities => this.onCommunitySearch(communities))
-    );
   }
 
   ngOnDestroy() {
-    this.searchSubs.unsubscribe();
+    this.sidebarSub.unsubscribe();
   }
 
   ngOnInit() {
@@ -135,19 +126,5 @@ export class MainPage implements OnInit, OnDestroy {
     }
     this.isEventDetailsOpen = false;
     this.selectedEventId = undefined;
-  }
-
-  async onEventSearch(events: EventData[]) {
-    console.log('Received event search results:', events);
-    if (this.billboard) {
-      await this.billboard.loadSearchResults(events);
-    }
-  }
-
-  onCommunitySearch(communities: CommunityData[]) {
-    console.log('Received community search results:', communities);
-    if (this.communitySelector) {
-      this.communitySelector.loadSearchResults(communities);
-    }
   }
 }
