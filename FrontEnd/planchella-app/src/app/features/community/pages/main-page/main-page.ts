@@ -10,11 +10,12 @@ import { EventComponent } from '../../../event/components/event/event';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommunityDataService } from '../../services/community-data-service';
+import { NewEventButton } from '../../components/new-event-button/new-event-button';
 
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventComponent],
+  imports: [CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventComponent, NewEventButton],
   templateUrl: './main-page.html',
   styleUrl: './main-page.css'
 })

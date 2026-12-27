@@ -56,34 +56,6 @@
   transform: translateX(0);
 }
 
-.new_event {
-  position: fixed;
-  bottom: 4rem;
-  right: 4rem;
-  width: 6.5rem;
-  aspect-ratio: 1;
-  font-size: var(--font-size-xl);
-  padding: var(--padding-lg);
-  border-radius: var(--circular-radius);
-  background: var(--accent-primary);
-  color: var(--accent-ink);
-  transition:
-    background-color 140ms var(--ease-snappy),
-    transform 100ms var(--ease-snappy);
-  box-shadow: var(--surface-shadow);
-  border: none;
-  cursor: pointer;
-  z-index: 30;
-}
-
-.new_event:hover {
-  background-color: var(--accent-primary-hover);
-}
-
-.new_event:active {
-  transform: scale(var(--press-scale));
-}
-
 .overlay {
   position: fixed;
   top: 0;

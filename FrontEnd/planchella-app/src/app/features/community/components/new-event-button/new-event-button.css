@@ -1,0 +1,114 @@
+.new-event-btn {
+  position: fixed;
+  bottom: 4rem;
+  right: 4rem;
+  min-width: 4.5rem;
+  height: 4.5rem;
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-button-size);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms var(--ease-snappy),
+    transform 280ms var(--ease-snappy);
+  box-shadow: var(--surface-shadow);
+  border: none;
+  cursor: pointer;
+  z-index: 30;
+}
+
+.new-event-btn:hover,
+.new-event-btn:focus-visible {
+  background-color: var(--accent-primary-hover);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.new-event-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.btn-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 280ms var(--ease-snappy);
+}
+
+.new-event-btn:hover .btn-icon,
+.new-event-btn:focus-visible .btn-icon {
+  transform: scale(1.18);
+}
+
+.btn-label {
+  display: grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  margin-left: 0;
+  transition:
+    grid-template-columns 340ms var(--ease-snappy),
+    opacity 220ms var(--ease-snappy),
+    margin-left 340ms var(--ease-snappy);
+}
+
+.btn-label > span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Rolling chars — each glyph rises into place, staggered left to right */
+.btn-text {
+  display: inline-flex;
+}
+
+.btn-char {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+}
+
+.btn-char-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 380ms var(--ease-snappy);
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+.new-event-btn:hover .btn-label,
+.new-event-btn:focus-visible .btn-label {
+  grid-template-columns: 1fr;
+  opacity: 1;
+  margin-left: var(--space-2);
+}
+
+.new-event-btn:hover .btn-char-inner,
+.new-event-btn:focus-visible .btn-char-inner {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-event-btn,
+  .btn-icon,
+  .btn-label,
+  .btn-char-inner {
+    transition: none;
+  }
+
+  .btn-char-inner {
+    transform: none;
+  }
+
+  .new-event-btn:hover,
+  .new-event-btn:focus-visible,
+  .new-event-btn:hover .btn-icon,
+  .new-event-btn:focus-visible .btn-icon {
+    transform: none;
+  }
+}

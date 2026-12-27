@@ -8,7 +8,7 @@
       (eventSelected)="show_event_details($event)"></app-billboard>
   </div>
 
-  <button class="new_event fa-solid fa-plus" (click)="show_creation_page()"></button>
+  <app-new-event-button (create)="show_creation_page()"></app-new-event-button>
 
   <div #overlay class="overlay" (click)="hide_creation_page()">
     <app-event-builder [currentlySelectedCommunity]="communityData" #builder class="builder event"
