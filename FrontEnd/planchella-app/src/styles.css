@@ -5,6 +5,57 @@
 }
 
 :root {
+  /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
+  --color-pine-950: #0D1512;
+  --color-pine-900: #16221D;
+  --color-pine-800: #23352D;
+  --color-lime-400: #B8F227;
+  --color-lime-500: #A3DC18;
+
+  /* === Semantic Surface & Ink Tokens === */
+  --bg-canvas: var(--color-pine-950);
+  --bg-surface: var(--color-pine-900);
+  --bg-elevated: var(--color-pine-800);
+  --bg-input: #101A16;
+  --accent-primary: var(--color-lime-400);
+  --accent-primary-hover: var(--color-lime-500);
+  --accent-ink: var(--color-pine-950);
+  --text-primary: #ECF3EF;
+  --text-secondary: #B7C7BF;
+  --text-muted: #82978D;
+  --border-subtle: rgba(183, 199, 191, 0.14);
+  --border-strong: rgba(183, 199, 191, 0.28);
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.45);
+  --error-text: #FCA5A5;
+
+  /* === Typography === */
+  --font-display: "Chakra Petch", sans-serif;
+  --font-main: "Barlow", sans-serif;
+  --font-wide-bold: var(--font-display);
+  --text-body-size: 0.9375rem;
+  --text-label-size: 0.8125rem;
+  --text-title-size: 1.5rem;
+  --text-button-size: 0.9375rem;
+
+  /* === Minimal Techy Geometry === */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* === Motion & Depth === */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --press-scale: 0.985;
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
+  --surface-shadow: 0 14px 36px rgba(4, 14, 24, 0.55);
+
+  /* === Legacy Tokens (kept for un-migrated pages) === */
   /* Modern system font stack - like GitHub, Facebook */
   /* --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
   --font-wide-bold: var(--font-main); */
@@ -164,6 +215,57 @@
 
 @media (max-width: 700px) {
   :root {
+  /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
+  --color-pine-950: #0D1512;
+  --color-pine-900: #16221D;
+  --color-pine-800: #23352D;
+  --color-lime-400: #B8F227;
+  --color-lime-500: #A3DC18;
+
+  /* === Semantic Surface & Ink Tokens === */
+  --bg-canvas: var(--color-pine-950);
+  --bg-surface: var(--color-pine-900);
+  --bg-elevated: var(--color-pine-800);
+  --bg-input: #101A16;
+  --accent-primary: var(--color-lime-400);
+  --accent-primary-hover: var(--color-lime-500);
+  --accent-ink: var(--color-pine-950);
+  --text-primary: #ECF3EF;
+  --text-secondary: #B7C7BF;
+  --text-muted: #82978D;
+  --border-subtle: rgba(183, 199, 191, 0.14);
+  --border-strong: rgba(183, 199, 191, 0.28);
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.45);
+  --error-text: #FCA5A5;
+
+  /* === Typography === */
+  --font-display: "Chakra Petch", sans-serif;
+  --font-main: "Barlow", sans-serif;
+  --font-wide-bold: var(--font-display);
+  --text-body-size: 0.9375rem;
+  --text-label-size: 0.8125rem;
+  --text-title-size: 1.5rem;
+  --text-button-size: 0.9375rem;
+
+  /* === Minimal Techy Geometry === */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* === Motion & Depth === */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --press-scale: 0.985;
+  --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
+  --surface-shadow: 0 14px 36px rgba(4, 14, 24, 0.55);
+
+  /* === Legacy Tokens (kept for un-migrated pages) === */
     --logo: url('../public/logo-no-txt.png');
     --logo-aspect-ratio: 1;
     --logo-height: 2.5rem;
@@ -191,14 +293,244 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-main), sans-serif;
-  background: #FFFFFF;
-  /* Remove purple gradient, use clean white */
-  /* Note: relative to public root */
-  /* background-position: center; */
+  background: var(--bg-canvas);
+  color: var(--text-primary);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
 
-  /* No more animated background */
+::selection {
+  background: var(--accent-primary);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* === Shared Auth Surface (used across all auth pages) === */
+.auth-card {
+  font-family: var(--font-main), sans-serif;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 400px);
+  padding: var(--space-8);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--surface-shadow);
+  color: var(--text-primary);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.brand-mark {
+  width: 0.625rem;
+  height: 0.625rem;
+  background-color: var(--accent-primary);
+  border-radius: var(--radius-xs);
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.auth-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-title-size);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.auth-subtitle {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-sm);
+  color: var(--error-text);
+  padding: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-label-size);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.auth-label {
+  font-size: var(--text-label-size);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-1);
+}
+
+.auth-label:first-of-type {
+  margin-top: 0;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--text-muted);
+  display: inline-flex;
+  pointer-events: none;
+  transition: color 140ms var(--ease-snappy);
+}
+
+.auth-input-wrap:focus-within .auth-input-icon {
+  color: var(--accent-primary);
+}
+
+.auth-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3) var(--space-2) 2.25rem;
+  font-family: var(--font-main), sans-serif;
+  font-size: var(--text-body-size);
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 140ms var(--ease-snappy), background-color 140ms var(--ease-snappy);
+}
+
+.auth-input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-input:hover {
+  border-color: var(--text-muted);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background-color: var(--bg-canvas);
+}
+
+.auth-submit {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-button-size);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  background-color: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+}
+
+.auth-submit:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: scale(var(--press-scale));
+}
+
+.auth-submit:disabled {
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  color: var(--text-muted);
+  font-size: var(--text-label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-subtle);
+}
+
+.auth-oauth {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.auth-links--center {
+  justify-content: center;
+}
+
+.auth-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: var(--text-label-size);
+  font-weight: 600;
+  transition: color 140ms var(--ease-snappy);
+}
+
+.auth-links a:hover {
+  color: var(--accent-primary);
 }

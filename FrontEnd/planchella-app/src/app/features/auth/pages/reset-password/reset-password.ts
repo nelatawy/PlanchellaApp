@@ -1,39 +1,36 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { LucideAngularModule, Lock, Check, AlertCircle, ArrowLeft } from 'lucide-angular';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css',
 })
 export class ResetPassword {
+  readonly LockIcon = Lock;
+  readonly CheckIcon = Check;
+  readonly AlertCircleIcon = AlertCircle;
+  readonly ArrowLeftIcon = ArrowLeft;
 
   constructor(private router: Router) {}
 
   password: string = '';
-  confirmPassword :string = '';
+  confirmPassword: string = '';
 
   passwordsDontMatch() {
     return this.password !== this.confirmPassword;
   }
 
-
   onSubmit(form: NgForm) {
     if (this.password !== this.confirmPassword) {
-      alert("Passwords don't match");
       return;
     }
     if (form.valid) {
-      console.log('Form submitted with data:', form.value);
-      // Here you would typically handle the password reset logic
       this.router.navigate(['/signin']);
     }
-    else {
-      console.log('Not Fine');
-    }
   }
-
 }

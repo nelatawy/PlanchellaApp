@@ -3,7 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
-
+import { LucideAngularModule, User, Lock, LogIn, AlertCircle } from 'lucide-angular';
 
 declare const google: any;
 
@@ -13,12 +13,17 @@ declare const google: any;
     RouterLink,
     CommonModule,
     FormsModule,
+    LucideAngularModule,
   ],
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
   standalone: true
 })
 export class SignIn {
+  readonly UserIcon = User;
+  readonly LockIcon = Lock;
+  readonly LogInIcon = LogIn;
+  readonly AlertCircleIcon = AlertCircle;
 
   username: string = '';
   password: string = '';

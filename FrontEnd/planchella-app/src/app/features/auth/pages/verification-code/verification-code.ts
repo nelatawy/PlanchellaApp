@@ -1,20 +1,25 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { LucideAngularModule, KeyRound, ShieldCheck, ArrowLeft } from 'lucide-angular';
 
 @Component({
   selector: 'app-verification-code',
   standalone: true,
-  imports: [FormsModule, CommonModule], // Added RouterLink here
+  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule],
   templateUrl: './verification-code.html',
   styleUrl: './verification-code.css',
 })
 export class VerificationCode {
-  constructor(private router: Router) { }
+  readonly KeyRoundIcon = KeyRound;
+  readonly ShieldCheckIcon = ShieldCheck;
+  readonly ArrowLeftIcon = ArrowLeft;
 
-  code : string = "";
-  sentCode: string = "2025"; // default value
+  constructor(private router: Router) {}
+
+  code: string = '';
+  sentCode: string = '2025';
 
   isCodeNotValid(form: NgForm) {
     return !this.code || !this.code.trim() || this.code !== this.sentCode || !form.valid;
@@ -22,8 +27,6 @@ export class VerificationCode {
 
   onSubmit(form: NgForm) {
     if (form.valid) {
-      console.log('Form submitted with data:', form.value);
-      // Navigate to reset-password instead of same page
       this.router.navigate(['/reset-password']);
     }
   }

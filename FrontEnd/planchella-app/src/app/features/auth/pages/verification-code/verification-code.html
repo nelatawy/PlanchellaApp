@@ -1,19 +1,39 @@
-<div class="commonContainer" id="verificationCard">
-    <img id="logo" src="./logo.png">
-    <hr class="styled-separator">
-    <h2>Verification Code</h2>
-    <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="formVer">
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
 
-        <label for="verificationCode" id="labelVerification" class="inputLabel"
-            style="margin-top: 1.5rem; text-align: center">
-            We have sent verification code to you email
-        </label>
+  <h1 class="auth-title">Verification Code</h1>
+  <p class="auth-subtitle">We sent a verification code to your email.</p>
 
-        <input type="text" class="inputField form-control" id="verificationCode" name="verificationCode"
-            [(ngModel)]="code" required placeholder="Enter Verification Code Here" style="margin-bottom: 1.5rem;">
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="formVer" class="auth-form">
+    <label for="verificationCode" class="auth-label">Code</label>
+    <div class="auth-input-wrap">
+      <span class="auth-input-icon" aria-hidden="true">
+        <lucide-icon [img]="KeyRoundIcon" [size]="16"></lucide-icon>
+      </span>
+      <input
+        type="text"
+        class="auth-input"
+        id="verificationCode"
+        name="verificationCode"
+        [(ngModel)]="code"
+        placeholder="Enter verification code"
+        autocomplete="one-time-code"
+        required>
+    </div>
 
-        <button type="submit" [disabled]="isCodeNotValid(f)" class="commonButtonTheme">
-            Submit
-        </button>
-    </form>
+    <button type="submit" [disabled]="isCodeNotValid(f)" class="auth-submit">
+      <lucide-icon [img]="ShieldCheckIcon" [size]="16"></lucide-icon>
+      <span>Verify</span>
+    </button>
+
+    <div class="auth-links auth-links--center">
+      <a routerLink="/signin">
+        <lucide-icon [img]="ArrowLeftIcon" [size]="15"></lucide-icon>
+        <span>Back to Sign In</span>
+      </a>
+    </div>
+  </form>
 </div>

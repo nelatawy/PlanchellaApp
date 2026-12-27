@@ -15,23 +15,14 @@ public class UserDetailsServices implements UserDetailsService {
     private final AuthUserRepository userRepo;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // The "username" here is actually the userId string from the JWT sub claim
-        try {
-            Long userId = Long.parseLong(username);
-            AuthUserEntity user = userRepo.findByUserId(userId);
-            if (user != null) {
-                return new UserPrincipal(user);
-            }
-        } catch (NumberFormatException e) {
-            // Fallback for local logins where actual username might be used during initial
-            // authentication
-            AuthUserEntity userByUsername = userRepo.findByUsername(username);
-            if (userByUsername != null) {
-                return new UserPrincipal(userByUsername);
-            }
+    public UserDetails loadUserByUsername(String identifier) throws UsernameNotFoundException {
+        AuthUserEntity user = userRepo.findByUsername(identifier);
+        if (user == null) {
+            user = userRepo.findByEmail(identifier);
         }
-
-        throw new UsernameNotFoundException(username + " not found");
+        if (user != null) {
+            return new UserPrincipal(user);
+        }
+        throw new UsernameNotFoundException(identifier + " not found");
     }
 }

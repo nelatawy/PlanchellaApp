@@ -1,37 +1,70 @@
-<div class="commonContainer">
-  <img id="logo" src="./logo.png">
-  <hr class="styled-separator">
-  <h2>Sign In</h2>
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
 
-  <br>
+  <h1 class="auth-title">Sign In</h1>
+
   @if (errorMessage) {
-  <div class="error-box">
-    {{ errorMessage }}
+  <div class="auth-error" role="alert">
+    <lucide-icon [img]="AlertCircleIcon" [size]="16"></lucide-icon>
+    <span>{{ errorMessage }}</span>
   </div>
   }
 
-  <form id="registerForm" #f="ngForm" (ngSubmit)="onSubmit(f.value)">
-    <label for="username" class="inputLabel">Username:</label>
-    <input type="text" class="inputField" [(ngModel)]="username" id="username" name="username"
-      placeholder="Enter your username" required>
+  <form id="registerForm" class="auth-form" #f="ngForm" (ngSubmit)="onSubmit(f.value)">
+    <label for="username" class="auth-label">Username</label>
+    <div class="auth-input-wrap">
+      <span class="auth-input-icon" aria-hidden="true">
+        <lucide-icon [img]="UserIcon" [size]="16"></lucide-icon>
+      </span>
+      <input
+        type="text"
+        class="auth-input"
+        [(ngModel)]="username"
+        id="username"
+        name="username"
+        placeholder="Enter your username"
+        autocomplete="username"
+        required>
+    </div>
 
-    <label for="password" class="inputLabel">Password:</label>
-    <input type="password" class="inputField" id="password" [(ngModel)]="password" name="password"
-      placeholder="Enter your password" required>
-    <button type="button" [disabled]="isNotValid(f)" class="commonButtonTheme" id="LogInButton" (click)="signIn()">Log
-      In</button>
+    <label for="password" class="auth-label">Password</label>
+    <div class="auth-input-wrap">
+      <span class="auth-input-icon" aria-hidden="true">
+        <lucide-icon [img]="LockIcon" [size]="16"></lucide-icon>
+      </span>
+      <input
+        type="password"
+        class="auth-input"
+        id="password"
+        [(ngModel)]="password"
+        name="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required>
+    </div>
 
+    <button
+      type="button"
+      [disabled]="isNotValid(f)"
+      class="auth-submit"
+      id="LogInButton"
+      (click)="signIn()">
+      <lucide-icon [img]="LogInIcon" [size]="16"></lucide-icon>
+      <span>Log In</span>
+    </button>
 
-    <div class="thirdPartyContainer">
+    <div class="auth-divider"><span>or</span></div>
+
+    <div class="auth-oauth">
       <div id="googleBtn" class="thirdPartyButton"></div>
     </div>
 
-    <div class="noSignIn">
-      <a routerLink="/set-email">Forgot Password?</a>
-      <a routerLink="/register">Don't have an account?</a>
+    <div class="auth-links">
+      <a routerLink="/set-email">Forgot password?</a>
+      <a routerLink="/register">Create account</a>
     </div>
   </form>
-
-  <!-- <script src="https://apis.google.com/js/platform.js" async defer></script> -->
-
 </div>

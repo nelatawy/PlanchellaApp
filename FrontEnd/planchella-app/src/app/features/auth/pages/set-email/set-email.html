@@ -1,19 +1,40 @@
-<div class="commonContainer" id="registerContainer">
-  <img id="logo" src="./logo.png">
-  <hr class="styled-separator">
-  <h2>Set your e-mail</h2>
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
 
-  <form id="registerForm" #f="ngForm" (ngSubmit)="onSubmit(f)">
-    <div id="getEmail">
-      <label for="email" class="inputLabel">
-        Enter your Email:
-      </label>
-      <input type="email" class="inputField" name="email" [(ngModel)]="email" [email]="true" id="email"
-        placeholder="Enter your email" required>
-      <br><br>
-      <button type="submit" [disabled]="isEmailNotValid(f)" class="commonButtonTheme">Submit</button>
+  <h1 class="auth-title">Reset Password</h1>
+  <p class="auth-subtitle">Enter your account email and we will send a verification code.</p>
+
+  <form id="registerForm" class="auth-form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <label for="email" class="auth-label">Email</label>
+    <div class="auth-input-wrap">
+      <span class="auth-input-icon" aria-hidden="true">
+        <lucide-icon [img]="MailIcon" [size]="16"></lucide-icon>
+      </span>
+      <input
+        type="email"
+        class="auth-input"
+        name="email"
+        [(ngModel)]="email"
+        [email]="true"
+        id="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
     </div>
-    <a routerLink="[/signin]">Back to Login</a>
-  </form>
 
+    <button type="submit" [disabled]="isEmailNotValid(f)" class="auth-submit">
+      <span>Send Code</span>
+      <lucide-icon [img]="ArrowRightIcon" [size]="16"></lucide-icon>
+    </button>
+
+    <div class="auth-links auth-links--center">
+      <a routerLink="/signin">
+        <lucide-icon [img]="ArrowLeftIcon" [size]="15"></lucide-icon>
+        <span>Back to Sign In</span>
+      </a>
+    </div>
+  </form>
 </div>

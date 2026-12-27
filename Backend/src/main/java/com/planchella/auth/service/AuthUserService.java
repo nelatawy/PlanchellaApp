@@ -20,6 +20,7 @@ import com.planchella.auth.dto.AuthRequest;
 import com.planchella.auth.dto.TokenResponse;
 import com.planchella.auth.entity.AuthUserEntity;
 import com.planchella.auth.repository.AuthUserRepository;
+import com.planchella.auth.security.UserPrincipal;
 import com.planchella.shared.exception.ApiException;
 import com.planchella.shared.util.IdGenerator;
 import jakarta.annotation.PostConstruct;
@@ -88,8 +89,8 @@ public class AuthUserService {
         if (!authentication.isAuthenticated()) {
             throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
-        AuthUserEntity fullAuthUser = authRepo.findByUsername(request.username());
-        String userId = String.valueOf(fullAuthUser.getUserId());
+        UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();
+        String userId = String.valueOf(principal.getUserId());
         return new TokenResponse(jwtService.generateToken(userId), userId);
     }
 

@@ -4,17 +4,22 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../services/auth-service';
-import { firstValueFrom } from 'rxjs';
+import { LucideAngularModule, User, Mail, Lock, UserPlus, AlertCircle } from 'lucide-angular';
 
 declare const google: any;
 
 @Component({
   selector: 'app-registration',
-  imports: [RouterLink, FormsModule, CommonModule],
+  imports: [RouterLink, FormsModule, CommonModule, LucideAngularModule],
   templateUrl: './registration.html',
   styleUrl: './registration.css',
 })
 export class Registration {
+  readonly UserIcon = User;
+  readonly MailIcon = Mail;
+  readonly LockIcon = Lock;
+  readonly UserPlusIcon = UserPlus;
+  readonly AlertCircleIcon = AlertCircle;
 
   constructor(private router: Router, private http: HttpClient, private authService: AuthService) { }
 
