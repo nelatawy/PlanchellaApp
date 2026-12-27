@@ -55,7 +55,7 @@ export class JoinedCommunitiesPage implements OnInit {
     }
   }
 
-  navigateToCommunity(communityId: number) {
-    this.router.navigate(['/main'], { queryParams: { communityId: communityId } });
+  navigateToCommunity(community: CommunityData) {
+    this.router.navigate(['/main', community.name]);
   }
 }

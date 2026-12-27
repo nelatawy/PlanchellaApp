@@ -1,5 +1,12 @@
 <div #container class="billboard-container">
   @if (communityData?.id) {
+  <div #billboardHeader class="billboard-header">
+    <span class="mini-title" aria-hidden="true">{{ communityData?.name }}</span>
+    <div class="header-search">
+      <app-top-search [communityId]="communityData?.id"></app-top-search>
+    </div>
+  </div>
+
   <h1 class="billboard-title">
     {{ communityData?.name || 'Community Events' }}
   </h1>

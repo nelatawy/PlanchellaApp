@@ -8,7 +8,7 @@ import { CommunityData } from '../../models/community-data';
 import { CommunityBuilder } from '../../components/community-builder/community-builder';
 import { EventDetailsDialog } from '../../../event/components/event-details-dialog/event-details-dialog';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CommunityDataService } from '../../services/community-data-service';
 import { NewEventButton } from '../../components/new-event-button/new-event-button';
 
@@ -41,6 +41,7 @@ export class MainPage implements OnInit, OnDestroy {
     private sidebarService: SidebarService,
     private toastService: ToastService,
     private route: ActivatedRoute,
+    private router: Router,
     private communityDataService: CommunityDataService
   ) {
     this.sidebarSub.add(
@@ -55,8 +56,21 @@ export class MainPage implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.route.queryParams.subscribe(async params => {
-      const communityId = params['communityId'];
+    this.route.paramMap.subscribe(async params => {
+      const name = params.get('name');
+      if (name) {
+        try {
+          const community = await this.communityDataService.getCommunityByName(name);
+          if (community) {
+            this.communityData = community;
+          }
+        } catch (error) {
+          console.error('Error selecting community from route param:', error);
+        }
+        return;
+      }
+
+      const communityId = this.route.snapshot.queryParamMap.get('communityId');
       if (communityId) {
         try {
           const community = await this.communityDataService.getCommunity(Number(communityId));
@@ -92,6 +106,7 @@ export class MainPage implements OnInit, OnDestroy {
 
   select_community(event: CommunityData) {
     this.communityData = event;
+    this.router.navigate(['/main', event.name]);
     this.sidebarService.toggle();
   }
 

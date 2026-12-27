@@ -3,13 +3,14 @@ import { CommunityData } from '../models/community-data';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { EventData } from '../../event/models/event-data';
+import { SearchService } from '../../../shared/services/search.service';
 
 @Injectable({ providedIn: "root" })
 export class CommunityDataService {
   private apiUrl = 'http://localhost:8080/api/v1/community';
   private cache: Map<string, CommunityData> = new Map();
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private searchService: SearchService) { }
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');
@@ -47,6 +48,12 @@ export class CommunityDataService {
       console.error('Error fetching community:', err);
       throw err;
     }
+  }
+
+  // Resolve a community by its exact name (used for /main/:name URLs)
+  async getCommunityByName(name: string): Promise<CommunityData | undefined> {
+    const results = await this.searchService.searchCommunities(name, 20).catch(() => [] as CommunityData[]);
+    return (results ?? []).find(c => c.name.toLowerCase() === name.toLowerCase());
   }
 
   // Create new community (PUT)

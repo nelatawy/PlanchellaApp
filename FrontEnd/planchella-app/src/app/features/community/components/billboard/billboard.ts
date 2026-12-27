@@ -1,4 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostListener, Input, Output, SimpleChanges, ViewChild, ViewContainerRef } from '@angular/core';
+import { TopSearch } from '../../../search/components/top-search/top-search';
 import { EventCard } from '../../../event/components/event-card/event-card.component';
 import { EventSize, EventType } from '../../../../shared/models/Enums';
 import { EventData } from '../../../event/models/event-data';
@@ -14,7 +15,7 @@ import { forkJoin, map } from 'rxjs';
 @Component({
   selector: 'app-billboard',
   standalone: true,
-  imports: [EventCard],
+  imports: [EventCard, TopSearch],
   templateUrl: './billboard.html',
   styleUrls: ['./billboard.css'],
 })
@@ -24,6 +25,14 @@ export class Billboard {
 
   cards: Array<EventDisplayData> = [];
   isLoading: boolean = false;
+
+  @ViewChild('billboardHeader', { static: false })
+  private billboardHeader!: ElementRef<HTMLElement>;
+
+  private headerProgress = 0;
+  private readonly prefersReducedMotion = typeof window !== 'undefined'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false;
   isLoadingSearch: boolean = false;
   hasMore: boolean = true;
   offset: number = 0;
@@ -93,9 +102,15 @@ export class Billboard {
 
   @HostListener('scroll', ['$event'])
   async onScroll(e: any) {
-    if (this.isLoading || !this.hasMore) return; // Prevent multiple simultaneous requests or unnecessary ones
-
     const el = e.target;
+    // Scroll-linked header morph: --p goes 0 -> 1 over the first 240px of scroll.
+    const progress = this.prefersReducedMotion ? 1 : Math.min(el.scrollTop / 240, 1);
+    if (Math.abs(progress - this.headerProgress) > 0.005) {
+      this.headerProgress = progress;
+      this.billboardHeader?.nativeElement.style.setProperty('--p', progress.toFixed(3));
+    }
+
+    if (this.isLoading || !this.hasMore) return; // Prevent multiple simultaneous requests or unnecessary ones
     if (el.scrollTop >= el.scrollHeight - el.clientHeight - 10) {
       await this.add_events(10);
     }

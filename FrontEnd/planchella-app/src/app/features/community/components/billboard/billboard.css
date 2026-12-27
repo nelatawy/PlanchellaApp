@@ -9,7 +9,6 @@
   width: 100%;
   /* Full width */
   margin: 0 auto;
-  min-height: calc(100vh - 4rem);
   background: transparent;
 }
 
@@ -19,6 +18,43 @@
   flex-shrink: 0;
 }
 
+/* Billboard Header — slim sticky bar in the top bar's surface, like a thicker top bar.
+   At rest the search spans the full width; --p (0..1, set from scroll) grows
+   the title track and glides the search's left edge right, scrubbed by scroll. */
+.billboard-header {
+  --search-w: 260px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  align-items: center;
+  gap: var(--space-4);
+  grid-template-columns:
+    minmax(0, calc(var(--p, 0) * (100% - var(--search-w) - var(--space-4))))
+    minmax(0, 1fr);
+  margin: calc(-1 * var(--padding-x-lg)) calc(-1 * var(--padding-x-lg)) var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface);
+  box-shadow: 0 1px 0 var(--border-subtle);
+}
+
+.mini-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  opacity: clamp(0, calc((var(--p, 0) - 0.5) * 2), 1);
+}
+
+.header-search {
+  min-width: 0;
+}
+
 /* Billboard Title */
 .billboard-title {
   font-family: var(--font-display), sans-serif;
@@ -26,7 +62,7 @@
   font-weight: 700;
   text-align: center;
   color: var(--text-primary);
-  margin: var(--space-6) 0 var(--space-2) 0;
+  margin: 0 0 var(--space-2) 0;
   letter-spacing: -0.01em;
   position: relative;
   padding-bottom: var(--space-4);
@@ -168,12 +204,33 @@
   .billboard-container {
     padding: var(--gap-lg);
   }
+
+  .billboard-header {
+    margin: calc(-1 * var(--gap-lg)) calc(-1 * var(--gap-lg)) var(--space-4);
+    padding-inline: var(--space-4);
+  }
 }
 
 @media (max-width: 768px) {
   .billboard-container {
     padding: var(--gap-sm);
     gap: var(--gap-lg);
+  }
+
+  .billboard-header {
+    margin: calc(-1 * var(--gap-sm)) calc(-1 * var(--gap-sm)) var(--space-4);
+    padding-inline: var(--space-4);
+  }
+
+  .billboard-header {
+    --search-w: min(200px, 42vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billboard-header,
+  .mini-title {
+    transition: none;
   }
 }
 

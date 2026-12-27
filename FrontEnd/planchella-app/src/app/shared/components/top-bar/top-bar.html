@@ -28,40 +28,6 @@
   </a>
 
   <div class="top-bar-right">
-    <div class="top-search">
-      <app-search-bar
-        placeholder="Search…"
-        [value]="searchQuery()"
-        (valueChange)="onSearchInput($event)"
-        (searchSubmit)="onSearchSubmit($event)">
-      </app-search-bar>
-
-      @if (isSearchOpen()) {
-      <div class="search-results" role="listbox" aria-label="Search results">
-        @if (isSearching()) {
-          <p class="search-status">Searching…</p>
-        } @else if (!searchCommunities().length && !searchEvents().length) {
-          <p class="search-status">No results for “{{ searchQuery().trim() }}”</p>
-        } @else {
-          @for (community of searchCommunities(); track community.id) {
-            <button type="button" class="search-result" (click)="openCommunity(community.id)">
-              <lucide-icon [img]="UsersIcon" [size]="15"></lucide-icon>
-              <span class="search-result-name">{{ community.name }}</span>
-              <span class="search-result-kind">Community</span>
-            </button>
-          }
-          @for (event of searchEvents(); track event.id) {
-            <button type="button" class="search-result" (click)="openEvent(event.id)">
-              <lucide-icon [img]="CalendarDaysIcon" [size]="15"></lucide-icon>
-              <span class="search-result-name">{{ event.title }}</span>
-              <span class="search-result-kind">Event</span>
-            </button>
-          }
-        }
-      </div>
-      }
-    </div>
-
     <app-profile-pic class="profile" hover_text="My Account"></app-profile-pic>
   </div>
 </header>

@@ -17,7 +17,7 @@
   } @else {
     <div class="communities-grid">
       @for (community of communities; track community.id) {
-        <div class="community-card" (click)="navigateToCommunity(community.id!)">
+        <div class="community-card" (click)="navigateToCommunity(community)">
           <div class="community-header">
             <h3 class="community-name">{{ community.name }}</h3>
             <span class="member-count">{{ community.memberCount }} members</span>
