@@ -1,33 +1,37 @@
 .card {
-  background-color: var(--card-color-light);
+  background-color: var(--bg-surface);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  /*padding: 1.2rem;*/
-  border-radius: var(--blob-radius);
-  transition: all 0.2s ease-in-out;
-  border: 3px solid transparent;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
   cursor: pointer;
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
+  transition:
+    border-color 140ms var(--ease-snappy),
+    background-color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
 }
 
 .card:hover {
-  animation: pulsing 3s infinite;
-  border: 3px solid var(--primary-color-dark);
-  opacity: 100%;
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
 }
 
+.card:active {
+  transform: scale(var(--press-scale));
+}
+
+.card--selected {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+}
 
 .content {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  padding: 1.5rem;
-  min-height: 6rem;
+  gap: var(--space-3);
+  padding: var(--space-4);
   width: 100%;
 }
 
@@ -35,82 +39,93 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .name {
-  font-weight: 00;
-  margin-bottom: 0;
-  font-size: 1.4rem;
-  font-family: var(--font-wide-bold), sans-serif;
-  color: var(--text-color-dark);
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.selected-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-xs);
+  background-color: var(--accent-primary);
+  color: var(--accent-ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .member-count {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-color-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-main), sans-serif;
+  font-size: var(--text-label-size);
+  color: var(--text-secondary);
 }
 
 .actions {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .membership-btn {
-  padding: 8px 24px;
-  border-radius: 24px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border: none;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-label-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 140ms var(--ease-snappy),
+    border-color 140ms var(--ease-snappy),
+    color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+}
+
+.membership-btn:active {
+  transform: scale(var(--press-scale));
 }
 
 .join-btn {
-  background: var(--gradient-primary);
-  color: white;
+  background-color: var(--accent-primary);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-primary);
 }
 
 .join-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
 }
 
 .leave-btn {
-  background: white;
-  color: #dc3545;
-  border: 1px solid #dc3545;
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
 }
 
 .leave-btn:hover {
-  background: #dc3545;
-  color: white;
-}
-
-
-.selected {
-  width: 100%;
-  text-align: right;
-  background-color: var(--primary-color-dark);
-  padding: 0.5rem;
-  border-radius: var(--blob-radius) 0 0 0;
-  color: whitesmoke;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.notifications {
-  background-color: var(--notification-color);
-  width: 2rem;
-  aspect-ratio: 1;
-  position: absolute;
-  right: 0px;
-  top: 0px;
-  border-radius: var(--circular-radius);
-  text-align: center;
-  color: whitesmoke;
-  line-height: 2rem;
-
+  background-color: rgba(248, 113, 113, 0.22);
 }

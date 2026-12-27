@@ -12,18 +12,22 @@ import { CommunityBuilder } from '../community-builder/community-builder';
 import { UserDataService } from '../../../account/services/user-data-service';
 import { DialogService } from '../../../../shared/services/dialog.service';
 import { SearchBarComponent } from '../../../../shared/components/search-bar/search-bar';
+import { LucideAngularModule, Plus, FolderX } from 'lucide-angular';
 
 @Component({
   selector: 'app-community-selector',
   standalone: true,
   imports: [
     CommunityCard,
-    SearchBarComponent
+    SearchBarComponent,
+    LucideAngularModule
   ],
   templateUrl: './community-selector.html',
   styleUrl: './community-selector.css',
 })
 export class CommunitySelector {
+  readonly PlusIcon = Plus;
+  readonly FolderXIcon = FolderX;
 
   @Input("selectedCommunity")
   selected_community: CommunityData = {

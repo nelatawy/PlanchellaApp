@@ -1,26 +1,36 @@
 @if (cardData && cardData.communityData) {
-<div class="card" (click)="emit_selection()">
+<div
+  class="card"
+  [class.card--selected]="isSelected"
+  (click)="emit_selection()">
   <div class="content">
     <div class="main-info">
-      <h2 class="name">{{cardData.communityData.name}}</h2>
+      <div class="title-line">
+        <h3 class="name">{{ cardData.communityData.name }}</h3>
+        @if (isSelected) {
+        <span class="selected-badge">
+          <lucide-icon [img]="CheckIcon" [size]="12"></lucide-icon>
+          <span>Active</span>
+        </span>
+        }
+      </div>
       @if (cardData.communityData.memberCount !== undefined) {
-      <span class="member-count">{{cardData.communityData.memberCount}} members</span>
+      <span class="member-count">
+        <lucide-icon [img]="UsersIcon" [size]="13"></lucide-icon>
+        <span>{{ cardData.communityData.memberCount }} members</span>
+      </span>
       }
     </div>
 
+    @if (showMembershipActions) {
     <div class="actions">
       @if (!isMember) {
-      <button class="membership-btn join-btn" (click)="onJoin($event)">Join</button>
+      <button type="button" class="membership-btn join-btn" (click)="onJoin($event)">Join</button>
       } @else {
-      <button class="membership-btn leave-btn" (click)="onLeave($event)">Leave</button>
+      <button type="button" class="membership-btn leave-btn" (click)="onLeave($event)">Leave</button>
       }
     </div>
+    }
   </div>
-  @if (cardData.currentlySelected) {
-  <div class="selected">
-    You are here
-  </div>
-  }
 </div>
-
 }

@@ -1,37 +1,35 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { LucideAngularModule, Users, Check } from 'lucide-angular';
 import { CommunityData } from '../../models/community-data';
 import { CommunityCardData } from '../../models/community-card';
-import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-community-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, LucideAngularModule],
   templateUrl: './community-card.html',
   styleUrl: './community-card.css',
 })
 export class CommunityCard {
+  readonly UsersIcon = Users;
+  readonly CheckIcon = Check;
 
-  @Input()
-  cardData?: CommunityCardData = undefined;
+  @Input() cardData?: CommunityCardData = undefined;
+  @Input() currentlySelected: boolean = false;
+  @Input() isMember: boolean = false;
+  @Input() showMembershipActions: boolean = true;
 
-  @Input()
-  currentlySelected: boolean = false;
+  @Output('selection') selection_emitter = new EventEmitter<CommunityData>();
+  @Output() join = new EventEmitter<number>();
+  @Output() leave = new EventEmitter<number>();
 
-  @Input()
-  isMember: boolean = false;
-
-  @Output("selection")
-  selection_emitter: EventEmitter<CommunityData> = new EventEmitter<CommunityData>();
-
-  @Output()
-  join: EventEmitter<number> = new EventEmitter<number>();
-
-  @Output()
-  leave: EventEmitter<number> = new EventEmitter<number>();
+  get isSelected(): boolean {
+    return this.currentlySelected || Boolean(this.cardData?.currentlySelected);
+  }
 
   emit_selection() {
-    if (this.cardData && this.cardData.communityData) {
+    if (this.cardData?.communityData) {
       this.selection_emitter.emit(this.cardData.communityData);
     }
   }

@@ -14,7 +14,7 @@
   /* Ensure they touch */
   width: 100vw;
   flex: 1;
-  background: var(--bg-white);
+  background: var(--bg-canvas);
   /* Take remaining height instead of fixed 100vh */
   overflow: hidden;
   /* Prevent spillover */
@@ -44,7 +44,8 @@
   max-width: 40rem;
   flex: 1;
   z-index: 1010;
-  background: var(--bg-white);
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
   /* hidden */
   transform: translateX(-100%);
   transition: transform 0.3s ease-in-out;
