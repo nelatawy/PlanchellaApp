@@ -1,13 +1,13 @@
 package com.planchella.routes;
 
 import com.planchella.DTOs.EventDTO;
+import com.planchella.DTOs.MembershipDTO;
 import com.planchella.Services.*;
-import com.planchella.domain.Event;
-import com.planchella.domain.Membership;
+import com.planchella.entities.EventEntity;
+import com.planchella.entities.UserEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.planchella.DTOs.UserDTO;
-import com.planchella.domain.User;
 import com.planchella.mappers.UserMapper;
 import com.planchella.repositories.users.AuthUserRepository;
 import com.planchella.entities.AuthUserEntity;
@@ -39,6 +39,9 @@ public class UserRoutes {
     @Autowired
     private UserSpecificEventService userSpecificEventService;
 
+    @Autowired
+    private UserMapper userMapper;
+
     @GetMapping("/me")
     public UserDTO getCurrentUser(@RequestHeader("Authorization") String authHeader) {
 
@@ -55,21 +58,21 @@ public class UserRoutes {
             throw new RuntimeException("User not found for userId: " + userId);
         }
 
-        User user = this.userService.getUser(authUser.getUserId());
-        return UserMapper.domainToDTO(user);
+        UserEntity user = this.userService.getUser(authUser.getUserId());
+        return userMapper.toDto(user);
     }
 
     @GetMapping("/{user_id}")
     public UserDTO getUser(@PathVariable Long user_id) {
-        User user = this.userService.getUser(user_id);
-        return UserMapper.domainToDTO(user);
+        UserEntity user = this.userService.getUser(user_id);
+        return userMapper.toDto(user);
     }
 
     @GetMapping("/{user_id}/events")
     public List<EventDTO> getUserEvents(@PathVariable Long user_id, @RequestParam int count, @RequestParam int offset,
             @RequestHeader("Authorization") String authHeader) {
         Long requestingUserId = authHelper.extractUserId(authHeader);
-        List<Event> events = userService.getUserEvents(user_id, count, offset);
+        List<EventEntity> events = userService.getUserEvents(user_id, count, offset);
         return userSpecificEventService.enrichEventsForUser(events, requestingUserId);
     }
 
@@ -78,14 +81,14 @@ public class UserRoutes {
             @RequestParam int offset,
             @RequestHeader("Authorization") String authHeader) {
         Long requestingUserId = authHelper.extractUserId(authHeader);
-        List<Event> events = userService.getStarredEvents(user_id, count, offset);
+        List<EventEntity> events = userService.getStarredEvents(user_id, count, offset);
         return userSpecificEventService.enrichEventsForUser(events, requestingUserId);
     }
 
     @GetMapping("/{user_id}/memberships")
-    public List<Membership> getUserMemberships(@PathVariable Long user_id, @RequestParam int count,
+    public List<MembershipDTO> getUserMemberships(@PathVariable Long user_id, @RequestParam int count,
             @RequestParam int offset) {
-        User user = userService.getUser(user_id);
+        UserEntity user = userService.getUser(user_id);
         return membershipService.getMembershipsByUser(user);
     }
 
@@ -93,14 +96,12 @@ public class UserRoutes {
     public void updateUser(@RequestBody UserDTO data,
             @RequestHeader("Authorization") String authHeader) {
         Long requestingUserId = authHelper.extractUserId(authHeader);
-        User newUserData = UserMapper.DTOtoDomain(data);
-        this.userService.updateUser(requestingUserId, newUserData);
+        this.userService.updateUser(requestingUserId, data);
     }
 
     @PutMapping
     public void addUser(@RequestBody UserDTO data) {
-        User user = UserMapper.DTOtoDomain(data);
-        this.userService.addUser(user);
+        this.userService.addUser(data);
     }
 
     @DeleteMapping

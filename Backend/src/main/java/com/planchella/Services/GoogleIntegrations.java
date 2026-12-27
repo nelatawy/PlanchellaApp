@@ -28,7 +28,7 @@ import java.util.Collections;
 import java.util.Properties;
 import java.util.UUID;
 
-import com.planchella.domain.Event;
+import com.planchella.entities.EventEntity;
 import com.planchella.utils.DateUtils;
 import jakarta.activation.DataHandler;
 import jakarta.mail.MessagingException;
@@ -139,7 +139,7 @@ public class GoogleIntegrations {
         return null;
     }
 
-    public String generateIcsString(Event event, String recipientEmail) {
+    public String generateIcsString(EventEntity event, String recipientEmail) {
         // dates must be in the format: yyyyMMdd'T'HHmmss'Z'
         String start = DateUtils.cleanToIcsDate(event.getEventStartDate());
         String end = DateUtils.cleanToIcsDate(event.getEventEndDate());

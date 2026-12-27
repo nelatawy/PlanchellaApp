@@ -1,7 +1,7 @@
 package com.planchella.Services;
 
 import com.planchella.entities.AuthUserEntity;
-import com.planchella.domain.UserPrincipal;
+import com.planchella.Configs.UserPrincipal;
 import com.planchella.repositories.users.AuthUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;

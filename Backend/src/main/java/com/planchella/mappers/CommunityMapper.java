@@ -1,55 +1,25 @@
 package com.planchella.mappers;
 
 import com.planchella.DTOs.CommunityDTO;
-import com.planchella.domain.Community;
 import com.planchella.entities.CommunityEntity;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-public class CommunityMapper {
+@Mapper(componentModel = "spring")
+public interface CommunityMapper {
 
-    public static CommunityEntity domainToEntity(Community community) {
-        CommunityEntity entity = new CommunityEntity();
-        entity.setId(community.getId());
-        entity.setName(community.getName());
-        entity.setDescription(community.getDescription());
-        entity.setCreatedAt(community.getCreatedAt());
+    CommunityDTO toDto(CommunityEntity entity);
 
-        // Memberships managed separately through MembershipService
-        // Not populated here - Community is a lightweight POJO
+    @Mapping(target = "memberships", ignore = true)
+    CommunityEntity toEntity(CommunityDTO dto);
 
-        return entity;
-    }
-
-    public static Community entityToDomain(CommunityEntity entity) {
-        Community community = new Community(
-                entity.getId(),
-                entity.getName(),
-                entity.getDescription(),
-                entity.getCreatedAt());
-
-        // Memberships are now lazy-loaded via getMemberships(MembershipService)
-        // This keeps the Community object lightweight and allows fresh data on demand
-
-        return community;
-    }
-
-    public static CommunityDTO domainToDTO(Community community) {
-        CommunityDTO communityDTO = new CommunityDTO();
-        communityDTO.id = community.getId();
-        communityDTO.name = community.getName();
-        communityDTO.description = community.getDescription();
-        communityDTO.memberCount = community.getMemberCount();
-        communityDTO.createdAt = community.getCreatedAt();
-        return communityDTO;
-    }
-
-    public static Community DTOtoDomain(CommunityDTO communityDTO) {
-        Community community = new Community(
-                communityDTO.id,
-                communityDTO.name,
-                communityDTO.description,
-                communityDTO.createdAt);
-        community.setMemberCount(communityDTO.memberCount);
-        return community;
-    }
-
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "memberCount", ignore = true)
+    @Mapping(target = "memberships", ignore = true)
+    void updateEntity(CommunityDTO dto, @MappingTarget CommunityEntity entity);
 }

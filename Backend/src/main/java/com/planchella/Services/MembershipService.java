@@ -1,14 +1,13 @@
 package com.planchella.Services;
 
-import com.planchella.domain.Community;
-import com.planchella.domain.Membership;
-import com.planchella.domain.User;
+import com.planchella.DTOs.MembershipDTO;
+import com.planchella.entities.CommunityEntity;
+import com.planchella.entities.MembershipEntity;
+import com.planchella.entities.UserEntity;
 import com.planchella.enums.MembershipType;
 import com.planchella.mappers.MembershipMapper;
 import com.planchella.repositories.memberships.MembershipRepository;
 import com.planchella.utils.IdGenerator;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,51 +20,47 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class MembershipService {
 
-    @PersistenceContext
-    private EntityManager entityManager;
-
     @Autowired
     private MembershipRepository membershipRepository;
 
-    // Service-layer caching - survives across object instances
-    private final ConcurrentHashMap<Long, List<Membership>> userMembershipsCache = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<Long, List<Membership>> communityMembershipsCache = new ConcurrentHashMap<>();
+    @Autowired
+    private MembershipMapper membershipMapper;
 
-    public Membership getMembership(Long membershipId) {
-        return membershipRepository.findById(membershipId)
-                .map(MembershipMapper::entityToDomain)
-                .orElse(null);
+    // Service-layer caching - survives across object instances
+    private final ConcurrentHashMap<Long, List<MembershipDTO>> userMembershipsCache = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<Long, List<MembershipDTO>> communityMembershipsCache = new ConcurrentHashMap<>();
+
+    public MembershipEntity getMembership(Long membershipId) {
+        return membershipRepository.findById(membershipId).orElse(null);
     }
 
-    public Membership getMembership(Long userId, Long communityId) {
-        return membershipRepository.findFirstByUserIdAndCommunityId(userId, communityId)
-                .map(MembershipMapper::entityToDomain)
-                .orElse(null);
+    public MembershipEntity getMembership(Long userId, Long communityId) {
+        return membershipRepository.findFirstByUserIdAndCommunityId(userId, communityId).orElse(null);
     }
 
     /**
      * Get all memberships for a user with caching.
      */
-    public List<Membership> getMembershipsByUser(User user) {
+    public List<MembershipDTO> getMembershipsByUser(UserEntity user) {
         if (user == null) {
             throw new IllegalArgumentException("User cannot be null");
         }
         return userMembershipsCache.computeIfAbsent(user.getId(),
                 userId -> membershipRepository.findByUserId(userId).stream()
-                        .map(MembershipMapper::entityToDomain)
+                        .map(membershipMapper::toDto)
                         .collect(Collectors.toList()));
     }
 
     /**
      * Get all memberships for a community with caching.
      */
-    public List<Membership> getMembershipsByCommunity(Community community) {
+    public List<MembershipDTO> getMembershipsByCommunity(CommunityEntity community) {
         if (community == null) {
             throw new IllegalArgumentException("Community cannot be null");
         }
         return communityMembershipsCache.computeIfAbsent(community.getId(),
                 communityId -> membershipRepository.findByCommunityId(communityId).stream()
-                        .map(MembershipMapper::entityToDomain)
+                        .map(membershipMapper::toDto)
                         .collect(Collectors.toList()));
     }
 
@@ -76,29 +71,27 @@ public class MembershipService {
         if (communityId == null) {
             return 0L;
         }
-        // This will use the cache if available
         return (long) membershipRepository.findByCommunityId(communityId).size();
     }
 
     /**
      * Business logic: Check if user can post in a community.
      */
-    public boolean canUserPostIn(User user, Community community) {
+    public boolean canUserPostIn(UserEntity user, CommunityEntity community) {
         if (user == null || community == null) {
             return false;
         }
-        System.out.println(getMembershipsByUser(user).size());
         return getMembershipsByUser(user).stream()
-                .anyMatch(m -> m.getCommunityId().equals(community.getId()) && m.canPost());
+                .anyMatch(m -> m.getCommunityId().equals(community.getId()) && m.getType().canPost());
     }
 
     /**
      * Business logic: Get all member IDs with a specific role in a community.
      */
-    public List<Long> getMemberIDsByRole(Community community, MembershipType type) {
+    public List<Long> getMemberIDsByRole(CommunityEntity community, MembershipType type) {
         return getMembershipsByCommunity(community).stream()
                 .filter(m -> m.getType() == type)
-                .map(Membership::getUserId)
+                .map(MembershipDTO::getUserId)
                 .collect(Collectors.toList());
     }
 
@@ -107,8 +100,7 @@ public class MembershipService {
      * Transactional to ensure membership is saved and cache invalidated atomically.
      */
     @Transactional
-    public void addMembership(User user, Community community, MembershipType type) {
-        System.out.println(user + "\n" + "\n" + type);
+    public void addMembership(UserEntity user, CommunityEntity community, MembershipType type) {
         if (user == null) {
             throw new IllegalArgumentException("User cannot be null");
         }
@@ -116,21 +108,19 @@ public class MembershipService {
             throw new IllegalArgumentException("Community cannot be null");
         }
 
-        Membership membership = new Membership(IdGenerator.generateId(), user.getId(), community.getId(), type);
-        saveMembership(membership);
+        MembershipEntity membership = new MembershipEntity(IdGenerator.generateId(), user, community, type);
+        membershipRepository.save(membership);
+        invalidateUserCache(user.getId());
+        invalidateCommunityCache(community.getId());
     }
 
     @Transactional
-    public void removeMembership(Membership membership) {
+    public void removeMembership(MembershipEntity membership) {
+        Long userId = membership.getUser().getId();
+        Long communityId = membership.getCommunity().getId();
         membershipRepository.deleteById(membership.getId());
-        invalidateUserCache(membership.getUserId());
-        invalidateCommunityCache(membership.getCommunityId());
-    }
-
-    private void saveMembership(Membership membership) {
-        membershipRepository.save(MembershipMapper.domainToEntity(membership, entityManager));
-        invalidateUserCache(membership.getUserId());
-        invalidateCommunityCache(membership.getCommunityId());
+        invalidateUserCache(userId);
+        invalidateCommunityCache(communityId);
     }
 
     // Cache management

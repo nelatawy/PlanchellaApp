@@ -1,8 +1,7 @@
 package com.planchella.Services;
 
-import com.planchella.domain.User;
+import com.planchella.entities.UserEntity;
 import com.planchella.enums.AuthProvider;
-import com.planchella.mappers.UserMapper;
 import com.planchella.repositories.users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -56,7 +55,7 @@ public class AuthUserService {
         System.out.println("Username: " + authData.getUsername());
         System.out.println("Email: " + authData.getEmail());
 
-        User userData = new User();
+        UserEntity userData = new UserEntity();
         userData.setName(authData.getUsername());
 
         userData.setAccountUrl("http://localhost:4200/account/" + authData.getUsername()); // We should let the frontend
@@ -66,10 +65,10 @@ public class AuthUserService {
 
         userData.setEmail(authData.getEmail());
 
-        // Generate and set ID for the domain User entity
+        // Generate and set ID for the UserEntity
         userData.setId(IdGenerator.generateId());
 
-        Long id = userRepo.save(UserMapper.domainToEntity(userData)).getId();
+        Long id = userRepo.save(userData).getId();
         System.out.println("User saved with ID: " + id);
 
         // modify the data inside authData and return it
@@ -126,9 +125,7 @@ public class AuthUserService {
             throw new Exception("User not found with this Google token");
 
         if (authUserData.getProviderId().equals(googleId) && emailVerified) {
-            User userData = userRepo.findById(authUserData.getUserId())
-                    .map(UserMapper::entityToDomain)
-                    .orElse(null);
+            UserEntity userData = userRepo.findById(authUserData.getUserId()).orElse(null);
             userData.setEmail(email);
             userData.setName(name);
             userData.setPicUrl(picture);
@@ -169,12 +166,12 @@ public class AuthUserService {
             throw new Exception("Email is not verified");
         }
 
-        User userData = new User();
+        UserEntity userData = new UserEntity();
         userData.setEmail(email);
         userData.setName(name);
         userData.setPicUrl(picture);
         userData.setId(IdGenerator.generateId()); // Generate ID for User
-        Long id = userRepo.save(UserMapper.domainToEntity(userData)).getId();
+        Long id = userRepo.save(userData).getId();
 
         AuthUserEntity authUserData = new AuthUserEntity();
         authUserData.setId(IdGenerator.generateId()); // Generate ID for AuthUserEntity

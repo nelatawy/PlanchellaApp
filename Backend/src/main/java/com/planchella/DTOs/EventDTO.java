@@ -1,7 +1,6 @@
 package com.planchella.DTOs;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.planchella.domain.AttachmentMetadata;
 import com.planchella.enums.EventSize;
 import com.planchella.enums.EventType;
 
@@ -38,7 +37,7 @@ public class EventDTO {
     public boolean isDownVoted;
 
     // list of attachment
-    public List<AttachmentMetadata> attachments;
+    public List<AttachmentDTO> attachments;
 
     public EventDTO(Long id, EventType eventType, EventSize eventSize, Long author_id, Long community_id, String title,
             String description, String customUrl, String creationDate, String expirationDate, Long upvoteCount,
@@ -46,7 +45,7 @@ public class EventDTO {
             boolean hasTime, String eventStartDate, String eventEndDate,
             boolean hasLocation, Double latitude, Double longitude, String location,
             boolean isStarred, boolean isUpvoted, boolean isDownVoted,
-            List<AttachmentMetadata> attachments) {
+            List<AttachmentDTO> attachments) {
         this.id = id;
         this.eventType = eventType;
         this.eventSize = eventSize;

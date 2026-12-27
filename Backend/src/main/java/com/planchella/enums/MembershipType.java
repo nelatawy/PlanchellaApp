@@ -11,4 +11,8 @@ public enum MembershipType {
     MembershipType(String val) {
         this.val = val;
     }
+
+    public boolean canPost() {
+        return this == MEMBER || this == TOP_CONTRIBUTOR || this == CREATOR;
+    }
 }

@@ -1,18 +1,15 @@
 package com.planchella.routes;
 
+import com.planchella.DTOs.CommunityDTO;
 import com.planchella.DTOs.EventDTO;
-import com.planchella.Services.EventService;
+import com.planchella.Services.CommunityService;
 import com.planchella.Services.UserSpecificEventService;
-import com.planchella.domain.Event;
-import com.planchella.mappers.EventMapper;
+import com.planchella.entities.CommunityEntity;
+import com.planchella.entities.EventEntity;
+import com.planchella.mappers.CommunityMapper;
 import com.planchella.utils.UserAuthenticationHelper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import com.planchella.DTOs.CommunityDTO;
-import com.planchella.Services.CommunityService;
-import com.planchella.domain.Community;
-import com.planchella.mappers.CommunityMapper;
 
 import java.util.List;
 
@@ -25,20 +22,24 @@ public class CommunityRoutes {
 
     @Autowired
     UserAuthenticationHelper authHelper;
+
     @Autowired
     private UserSpecificEventService userSpecificEventService;
 
+    @Autowired
+    private CommunityMapper communityMapper;
+
     @GetMapping("/{community_id}")
     public CommunityDTO getCommunity(@PathVariable Long community_id) {
-        Community community = this.communityService.getCommunity(community_id);
-        return CommunityMapper.domainToDTO(community);
+        CommunityEntity community = this.communityService.getCommunity(community_id);
+        return communityMapper.toDto(community);
     }
 
     @GetMapping("/{community_id}/events")
     public List<EventDTO> getCommunityEvents(@PathVariable Long community_id, @RequestParam int count,
             @RequestParam int offset, @RequestHeader("Authorization") String authHeader) {
         Long userId = authHelper.extractUserId(authHeader);
-        List<Event> events = communityService.getCommunityEvents(community_id, count, offset);
+        List<EventEntity> events = communityService.getCommunityEvents(community_id, count, offset);
         return userSpecificEventService.enrichEventsForUser(events, userId);
     }
 
@@ -46,19 +47,13 @@ public class CommunityRoutes {
     public void updateCommunity(@PathVariable Long community_id, @RequestBody CommunityDTO data,
             @RequestHeader("Authorization") String authHeader) {
         Long userId = authHelper.extractUserId(authHeader);
-        System.out.println(userId);
-        Community newCommunityData = CommunityMapper.DTOtoDomain(data);
-        System.out.println(newCommunityData);
-        this.communityService.updateCommunity(community_id, userId, newCommunityData);
+        this.communityService.updateCommunity(community_id, userId, data);
     }
 
     @PutMapping
     public void addCommunity(@RequestBody CommunityDTO data, @RequestHeader("Authorization") String authHeader) {
         Long userId = authHelper.extractUserId(authHeader);
-        System.out.println(userId);
-        Community community = CommunityMapper.DTOtoDomain(data);
-        System.out.println(community);
-        this.communityService.addCommunity(community, userId);
+        this.communityService.addCommunity(data, userId);
     }
 
     @DeleteMapping("/{community_id}")

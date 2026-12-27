@@ -1,6 +1,7 @@
 package com.planchella.Services;
 
-import com.planchella.domain.AttachmentMetadata;
+import com.planchella.DTOs.AttachmentDTO;
+import com.planchella.entities.AttachmentEntity;
 import com.planchella.enums.MimeType;
 import com.planchella.mappers.AttachmentMapper;
 import com.planchella.repositories.attachments.AttachmentRepository;
@@ -18,6 +19,8 @@ public class AttachmentService {
 
     @Autowired
     AttachmentRepository attachmentRepository;
+    @Autowired
+    AttachmentMapper attachmentMapper;
     Map<String, Date> generatedIds;
     Map<String, Date> acknowledged;
 
@@ -45,7 +48,7 @@ public class AttachmentService {
     }
 
     @Transactional
-    public AttachmentMetadata saveAttachment(String id, MimeType mimeType, String fileName, InputStream inputStream) {
+    public AttachmentDTO saveAttachment(String id, MimeType mimeType, String fileName, InputStream inputStream) {
         if (!isValidAttachmentId(id))
             return null;
 
@@ -53,32 +56,24 @@ public class AttachmentService {
         long expirationTime = (long) (new Date().getTime() + 60 * 1e3 * 5);
         this.acknowledged.put(id, new Date(expirationTime));
 
-        AttachmentMetadata attachmentMetadata = new AttachmentMetadata();
-        attachmentMetadata.setId(id);
-        attachmentMetadata.setFileName(fileName);
-        attachmentMetadata.setMimeType(mimeType);
-        attachmentMetadata.setSize(attachmentRepository.saveAttachment(id, inputStream));
-
-        attachmentRepository.saveAttachmentMetadata(AttachmentMapper.domainToEntity(attachmentMetadata));
-        return attachmentMetadata;
+        AttachmentEntity entity = new AttachmentEntity(
+                id, fileName, mimeType, attachmentRepository.saveAttachment(id, inputStream));
+        attachmentRepository.saveAttachmentMetadata(entity);
+        return attachmentMapper.toDto(entity);
     }
 
     @Transactional
-    public AttachmentMetadata saveAttachment(MimeType mimeType, String fileName, InputStream inputStream) {
-        AttachmentMetadata attachmentMetadata = new AttachmentMetadata();
+    public AttachmentDTO saveAttachment(MimeType mimeType, String fileName, InputStream inputStream) {
         String id = this.generateAttachmentId(false);
-        attachmentMetadata.setId(id);
-        attachmentMetadata.setFileName(fileName);
-        attachmentMetadata.setMimeType(mimeType);
         long size = attachmentRepository.saveAttachment(id, inputStream);
-        attachmentMetadata.setSize(size);
 
         if (size > 0) {
             long expirationTime = (long) (new Date().getTime() + 60 * 1e3 * 5);
             this.acknowledged.put(id, new Date(expirationTime));
         }
-        attachmentRepository.saveAttachmentMetadata(AttachmentMapper.domainToEntity(attachmentMetadata));
-        return attachmentMetadata;
+        AttachmentEntity entity = new AttachmentEntity(id, fileName, mimeType, size);
+        attachmentRepository.saveAttachmentMetadata(entity);
+        return attachmentMapper.toDto(entity);
     }
 
     public InputStream getAttachmentStream(String attachment_id) {
@@ -86,8 +81,8 @@ public class AttachmentService {
     }
 
     @Transactional(readOnly = true)
-    public AttachmentMetadata getAttachmentMetadata(String attachment_id) {
-        return AttachmentMapper.entityToDomain(attachmentRepository.getAttachmentMetadata(attachment_id));
+    public AttachmentDTO getAttachmentMetadata(String attachment_id) {
+        return attachmentMapper.toDto(attachmentRepository.getAttachmentMetadata(attachment_id));
     }
 
     public String generateAttachmentId(boolean track_id) {

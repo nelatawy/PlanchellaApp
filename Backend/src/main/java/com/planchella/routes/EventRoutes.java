@@ -10,8 +10,7 @@ import java.util.Map;
 
 import com.planchella.DTOs.EventDTO;
 import com.planchella.Services.EventService;
-import com.planchella.domain.Event;
-import com.planchella.mappers.EventMapper;
+import com.planchella.entities.EventEntity;
 import com.planchella.utils.UserAuthenticationHelper;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +32,7 @@ public class EventRoutes {
     public ResponseEntity<?> getEvent(@PathVariable Long event_id, @RequestHeader("Authorization") String authHeader) {
         try {
             Long userId = authHelper.extractUserId(authHeader);
-            Event event = this.eventService.getEvent(event_id);
+            EventEntity event = this.eventService.getEvent(event_id);
             return ResponseEntity.ok().body(userSpecificEventService.enrichEventForUser(event, userId));
         } catch (Exception e) {
             System.err.println(e.getMessage());
@@ -47,8 +46,7 @@ public class EventRoutes {
             @RequestHeader("Authorization") String authHeader) {
         try {
             Long userId = authHelper.extractUserId(authHeader);
-            Event newEventData = EventMapper.DTOtoDomain(data);
-            this.eventService.updateEvent(event_id, userId, newEventData);
+            this.eventService.updateEvent(event_id, userId, data);
             return ResponseEntity.ok().body(Map.of(
                     "message", "updated event successfully"));
         } catch (Exception e) {
@@ -62,9 +60,8 @@ public class EventRoutes {
     public ResponseEntity<?> addEvent(@RequestBody EventDTO data, @RequestHeader("Authorization") String authHeader) {
         try {
             Long userId = authHelper.extractUserId(authHeader);
-            Event event = EventMapper.DTOtoDomain(data);
-            event.setAuthorId(userId);
-            this.eventService.addEvent(event);
+            data.authorId = userId;
+            this.eventService.addEvent(data);
             return ResponseEntity.ok().body(Map.of(
                     "message", "added event successfully"));
         } catch (Exception e) {

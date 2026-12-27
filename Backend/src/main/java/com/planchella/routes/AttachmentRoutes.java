@@ -1,8 +1,8 @@
 package com.planchella.routes;
 
 
+import com.planchella.DTOs.AttachmentDTO;
 import com.planchella.Services.AttachmentService;
-import com.planchella.domain.AttachmentMetadata;
 import com.planchella.enums.MimeType;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -54,7 +54,7 @@ public class AttachmentRoutes {
         try {
             String username = authentication.getName();
 
-            AttachmentMetadata metadata = attachmentService.getAttachmentMetadata(attachmentId);
+            AttachmentDTO metadata = attachmentService.getAttachmentMetadata(attachmentId);
             InputStream inputStream = attachmentService.getAttachmentStream(attachmentId);
             MimeType type = metadata.getMimeType();
 
@@ -88,7 +88,7 @@ public class AttachmentRoutes {
                  return new ResponseEntity<>(HttpStatus.CONFLICT);
              }
 
-             AttachmentMetadata data;
+             AttachmentDTO data;
 
              data = (id == null || id.trim().isEmpty())?
                      attachmentService.saveAttachment(mimeType, fileName, request.getInputStream()):

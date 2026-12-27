@@ -1,11 +1,8 @@
 package com.planchella.Services;
 
-import com.planchella.domain.Community;
-import com.planchella.domain.Event;
-import com.planchella.domain.User;
-import com.planchella.mappers.CommunityMapper;
-import com.planchella.mappers.EventMapper;
-import com.planchella.mappers.UserMapper;
+import com.planchella.entities.CommunityEntity;
+import com.planchella.entities.EventEntity;
+import com.planchella.entities.UserEntity;
 import com.planchella.repositories.communities.CommunityRepository;
 import com.planchella.repositories.events.EventRepository;
 import com.planchella.repositories.users.UserRepository;
@@ -30,35 +27,23 @@ public class SearchService {
     @Autowired
     UserRepository userRepo;
 
-    public List<Event> searchEvents(String searchTerm, int count, int offset) {
+    public List<EventEntity> searchEvents(String searchTerm, int count, int offset) {
         return eventRepo.findByTitleContainingIgnoreCaseAndExpirationTimeGreaterThanEqual(
-                        searchTerm, Instant.now().toString(), PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(EventMapper::entityToDomain)
-                .toList();
+                searchTerm, Instant.now().toString(), PaginationUtils.toPageable(count, offset));
     }
 
-    public List<Community> searchCommunity(String searchTerm, int count, int offset) {
+    public List<CommunityEntity> searchCommunity(String searchTerm, int count, int offset) {
         return communityRepo.findByNameContainingIgnoreCase(
-                        searchTerm, PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(CommunityMapper::entityToDomain)
-                .toList();
+                searchTerm, PaginationUtils.toPageable(count, offset));
     }
 
-    public List<Event> searchEventsInCommunity(String searchTerm, Long communityId, int count, int offset) {
+    public List<EventEntity> searchEventsInCommunity(String searchTerm, Long communityId, int count, int offset) {
         return eventRepo.findByTitleContainingIgnoreCaseAndCommunityIdAndExpirationTimeGreaterThanEqual(
-                        searchTerm, communityId, Instant.now().toString(), PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(EventMapper::entityToDomain)
-                .toList();
+                searchTerm, communityId, Instant.now().toString(), PaginationUtils.toPageable(count, offset));
     }
 
-    public List<User> searchUser(String searchTerm, int count, int offset) {
+    public List<UserEntity> searchUser(String searchTerm, int count, int offset) {
         return userRepo.findByNameContainingIgnoreCase(
-                        searchTerm, PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(UserMapper::entityToDomain)
-                .toList();
+                searchTerm, PaginationUtils.toPageable(count, offset));
     }
 }

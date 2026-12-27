@@ -1,8 +1,6 @@
 package com.planchella.DTOs;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.planchella.domain.Membership;
-import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -1,7 +1,7 @@
 package com.planchella.Services;
 
 import com.planchella.DTOs.EventDTO;
-import com.planchella.domain.Event;
+import com.planchella.entities.EventEntity;
 import com.planchella.entities.VoteEntity;
 import com.planchella.enums.VoteType;
 import com.planchella.mappers.EventMapper;
@@ -29,8 +29,11 @@ public class UserSpecificEventService {
     @Autowired
     private UserRepository userRepo;
 
-    public EventDTO enrichEventForUser(Event event, Long userId) {
-        EventDTO eventDTO = EventMapper.domainToDTO(event);
+    @Autowired
+    private EventMapper eventMapper;
+
+    public EventDTO enrichEventForUser(EventEntity event, Long userId) {
+        EventDTO eventDTO = eventMapper.toDto(event);
         if (userId != null) {
             eventDTO.isStarred = isStarred(userId, event.getId());
             eventDTO.isUpvoted = isVoted(userId, event.getId(), VoteType.UPVOTE);
@@ -39,7 +42,7 @@ public class UserSpecificEventService {
         return eventDTO;
     }
 
-    public List<EventDTO> enrichEventsForUser(List<Event> events, Long userId) {
+    public List<EventDTO> enrichEventsForUser(List<EventEntity> events, Long userId) {
         return events.stream()
                 .map(event -> enrichEventForUser(event, userId))
                 .collect(Collectors.toList());

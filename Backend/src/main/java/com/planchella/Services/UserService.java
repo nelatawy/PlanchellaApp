@@ -1,9 +1,9 @@
 package com.planchella.Services;
 
-import com.planchella.domain.Event;
-import com.planchella.domain.User;
+import com.planchella.DTOs.UserDTO;
+import com.planchella.entities.EventEntity;
 import com.planchella.entities.StarEntity;
-import com.planchella.mappers.EventMapper;
+import com.planchella.entities.UserEntity;
 import com.planchella.mappers.UserMapper;
 import com.planchella.repositories.events.EventRepository;
 import com.planchella.repositories.events.StarRepository;
@@ -39,53 +39,49 @@ public class UserService {
     private EventRepository eventRepo;
 
     @Autowired
+    private UserMapper userMapper;
+
+    @Autowired
     private GoogleIntegrations googleIntegrations;
 
-    public User getUser(Long userId) {
-        return userRepo.findById(userId)
-                .map(UserMapper::entityToDomain)
-                .orElse(null);
+    public UserEntity getUser(Long userId) {
+        return userRepo.findById(userId).orElse(null);
     }
 
-    public List<User> getUsers(Long communityId, int count, int offset) {
-        return userRepo.findByMembershipsCommunityId(communityId, PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(UserMapper::entityToDomain)
-                .collect(Collectors.toList());
+    public List<UserEntity> getUsers(Long communityId, int count, int offset) {
+        return userRepo.findByMembershipsCommunityId(communityId, PaginationUtils.toPageable(count, offset));
     }
 
-    public List<Event> getUserEvents(Long userId, int count, int offset) {
+    public List<EventEntity> getUserEvents(Long userId, int count, int offset) {
         return eventRepo.findByAuthorIdAndExpirationTimeGreaterThanEqual(
-                        userId, Instant.now().toString(), PaginationUtils.toPageable(count, offset))
-                .stream()
-                .map(EventMapper::entityToDomain)
-                .collect(Collectors.toList());
+                userId, Instant.now().toString(), PaginationUtils.toPageable(count, offset));
     }
 
-    public List<Event> getStarredEvents(Long userId, int count, int offset) {
+    public List<EventEntity> getStarredEvents(Long userId, int count, int offset) {
         if (count <= 0)
             return new ArrayList<>();
         Pageable pageable = PageRequest.of(offset / count, count);
         List<StarEntity> stars = starRepo.findByUserId(userId, pageable);
 
         return stars.stream()
-                .map(star -> EventMapper.entityToDomain(star.getEvent()))
+                .map(StarEntity::getEvent)
                 .collect(Collectors.toList());
     }
 
     @Transactional
-    public void updateUser(Long userId, User newUserData) {
-        User user = getUser(userId);
+    public void updateUser(Long userId, UserDTO newUserData) {
+        UserEntity user = getUser(userId);
         if (user != null) {
-            user.updateByDelta(newUserData);
-            userRepo.save(UserMapper.domainToEntity(user));
+            userMapper.updateEntity(newUserData, user);
+            userRepo.save(user);
         }
     }
 
     @Transactional
-    public void addUser(User user) {
+    public void addUser(UserDTO userDto) {
+        UserEntity user = userMapper.toEntity(userDto);
         user.setId(IdGenerator.generateId());
-        userRepo.save(UserMapper.domainToEntity(user));
+        userRepo.save(user);
     }
 
     @Transactional
@@ -94,8 +90,8 @@ public class UserService {
     }
 
     public void sendEventMailToUser(Long userId, Long eventId) throws IOException {
-        User user = getUser(userId);
-        Event event = eventRepo.findById(eventId).map(EventMapper::entityToDomain).orElse(null);
+        UserEntity user = getUser(userId);
+        EventEntity event = eventRepo.findById(eventId).orElse(null);
         String htmlBase = Files
                 .readString(Path.of(ClassLoader.getSystemResource("static/email_template.html").getPath()));
         String eventButtonHtml = Files

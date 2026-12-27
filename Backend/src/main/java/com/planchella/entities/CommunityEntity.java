@@ -26,6 +26,9 @@ public class CommunityEntity {
     @Column(name = "created_at")
     private String createdAt;
 
+    @Transient
+    private Long memberCount;
+
     @OneToMany(mappedBy = "community", cascade = { CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST,
             CascadeType.REFRESH })
     private List<MembershipEntity> memberships;

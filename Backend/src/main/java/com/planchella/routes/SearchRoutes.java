@@ -20,35 +20,40 @@ public class SearchRoutes {
     @Autowired
     private SearchService searchService;
 
+    @Autowired
+    private EventMapper eventMapper;
+
+    @Autowired
+    private CommunityMapper communityMapper;
+
+    @Autowired
+    private UserMapper userMapper;
+
     @GetMapping("/events")
     public List<EventDTO> searchEvents(@RequestParam String keywords, @RequestParam int count,
             @RequestParam int offset) {
-        System.out.println(keywords);
         return searchService.searchEvents(keywords, count, offset)
-                .stream().map(EventMapper::domainToDTO).toList();
+                .stream().map(eventMapper::toDto).toList();
     }
 
     @GetMapping("/communities")
     public List<CommunityDTO> searchCommunities(@RequestParam String keywords, @RequestParam int count,
             @RequestParam int offset) {
-        System.out.println(keywords);
         return searchService.searchCommunity(keywords, count, offset)
-                .stream().map(CommunityMapper::domainToDTO).toList();
+                .stream().map(communityMapper::toDto).toList();
     }
 
     @GetMapping("/communities/{community_id}/events")
     public List<EventDTO> searchInCommunities(@RequestParam String keywords, @PathVariable Long community_id,
                                                   @RequestParam int count, @RequestParam int offset){
-        System.out.println(keywords);
         return searchService.searchEventsInCommunity(keywords, community_id, count, offset)
-                .stream().map(EventMapper::domainToDTO).toList();
+                .stream().map(eventMapper::toDto).toList();
     }
 
 
     @GetMapping("/users")
     public List<UserDTO> searchUsers(@RequestParam String keywords, @RequestParam int count, @RequestParam int offset) {
-        System.out.println(keywords);
         return searchService.searchUser(keywords, count, offset)
-                .stream().map(UserMapper::domainToDTO).toList();
+                .stream().map(userMapper::toDto).toList();
     }
 }

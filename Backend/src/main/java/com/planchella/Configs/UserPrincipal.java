@@ -1,4 +1,4 @@
-package com.planchella.domain;
+package com.planchella.Configs;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -50,5 +50,4 @@ public class UserPrincipal implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
-
 }
