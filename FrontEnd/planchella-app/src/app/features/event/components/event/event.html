@@ -51,7 +51,15 @@
         <lucide-icon [img]="MapPinIcon" [size]="16"></lucide-icon>
         <span>Event Location</span>
       </h3>
-      <div id="event-location-map" class="event-map-container"></div>
+      @if (displayData?.event?.latitude && displayData?.event?.longitude) {
+      <div class="event-map-container">
+        <app-map
+          [readOnly]="true"
+          [center]="[displayData!.event!.latitude!, displayData!.event!.longitude!]"
+          [markerTitle]="displayData!.event!.title">
+        </app-map>
+      </div>
+      }
     </div>
     }
 

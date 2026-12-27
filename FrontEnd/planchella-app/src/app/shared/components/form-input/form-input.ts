@@ -77,7 +77,7 @@ export class FormInputComponent implements ControlValueAccessor {
   @Input() label = '';
   @Input() inputId = '';
   @Input() name = '';
-  @Input() type: 'text' | 'email' | 'password' = 'text';
+  @Input() type: 'text' | 'email' | 'password' | 'datetime-local' = 'text';
   @Input() placeholder = '';
   @Input() autocomplete = 'off';
   @Input() required = false;

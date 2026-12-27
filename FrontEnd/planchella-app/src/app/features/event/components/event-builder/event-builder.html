@@ -1,17 +1,31 @@
-<div id="event-builder" class="commonContainer" [class.wide-builder]="!hasTime">
-  <button class="close-btn" (click)="closeBuilder()">×</button>
+<div id="event-builder">
+  <button type="button" class="close-btn" (click)="closeBuilder()" aria-label="Close">
+    <lucide-icon [img]="XIcon" [size]="18"></lucide-icon>
+  </button>
   <h2>Add Your Event to {{ currentlySelectedCommunity?.name }}</h2>
 
   <form #f=ngForm (ngSubmit)="onSubmit(f)" class="event-form">
 
     <!-- Title -->
-    <input type="text" class="inputField title-input" [(ngModel)]="title" name="title" placeholder="Event Title">
+    <app-form-input
+      label="Title *"
+      inputId="title"
+      name="title"
+      placeholder="Event Title"
+      [icon]="TypeIcon"
+      [required]="true"
+      [(ngModel)]="title">
+    </app-form-input>
 
     <!-- External Link -->
-    <div class="form-row">
-      <input type="text" class="inputField" [(ngModel)]="customUrl" name="customUrl"
-        placeholder="External Link (Optional: GitHub, YouTube, etc.)">
-    </div>
+    <app-form-input
+      label="External Link"
+      inputId="customUrl"
+      name="customUrl"
+      placeholder="GitHub, YouTube, etc."
+      [icon]="LinkIcon"
+      [(ngModel)]="customUrl">
+    </app-form-input>
 
     <!-- Flare & Size Row -->
     <div class="form-row">
@@ -19,7 +33,7 @@
       <div class="custom-select-container">
         <div class="selected-option" (click)="toggleDropdown()" [class.active]="isDropdownOpen">
           {{ selectedFlare || 'Choose a flare' }}
-          <span class="arrow" [class.rotated]="isDropdownOpen">▼</span>
+          <lucide-icon [img]="ChevronDownIcon" [size]="14" class="arrow" [class.rotated]="isDropdownOpen"></lucide-icon>
         </div>
         @if (isDropdownOpen) {
         <div class="options-list">
@@ -36,7 +50,7 @@
       <div class="custom-select-container size-container">
         <div class="selected-option" (click)="toggleSizeDropdown()" [class.active]="isSizeDropdownOpen">
           {{ selectedSize }}
-          <span class="arrow" [class.rotated]="isSizeDropdownOpen">▼</span>
+          <lucide-icon [img]="ChevronDownIcon" [size]="14" class="arrow" [class.rotated]="isSizeDropdownOpen"></lucide-icon>
         </div>
         @if (isSizeDropdownOpen) {
         <div class="options-list">
@@ -51,54 +65,73 @@
     </div>
 
     <!-- Timed Event Toggle -->
-    <div class="form-row">
-      <label class="checkbox-container">
-        <input type="checkbox" [(ngModel)]="hasTime" name="hasTime">
-        <span class="checkbox-label">Timed Event</span>
-      </label>
-    </div>
+    <label class="checkbox-container">
+      <input type="checkbox" [(ngModel)]="hasTime" name="hasTime">
+      <span class="checkbox-label">Timed Event</span>
+    </label>
 
     <!-- Start / End Dates Row (Conditional) -->
     @if (hasTime) {
     <div class="form-row">
-      <div class="date-group">
-        <label for="startDate">Starts</label>
-        <input id="startDate" type="datetime-local" class="inputField" [(ngModel)]="startDate" name="startDate"
-          required>
-      </div>
-      <div class="date-group">
-        <label for="endDate">Ends</label>
-        <input id="endDate" type="datetime-local" class="inputField" [(ngModel)]="endDate" name="endDate" required>
-      </div>
+      <app-form-input
+        label="Starts"
+        inputId="startDate"
+        name="startDate"
+        type="datetime-local"
+        [required]="true"
+        [(ngModel)]="startDate">
+      </app-form-input>
+      <app-form-input
+        label="Ends"
+        inputId="endDate"
+        name="endDate"
+        type="datetime-local"
+        [required]="true"
+        [(ngModel)]="endDate">
+      </app-form-input>
     </div>
     }
 
     <!-- Description -->
-    <textarea class="inputField description-field" placeholder="Write the Description" [(ngModel)]="description"
-      name="description" required rows="3">
-    </textarea>
-    
+    <app-form-input
+      label="Description *"
+      inputId="description"
+      name="description"
+      placeholder="Write the Description"
+      [multiline]="true"
+      [rows]="3"
+      [required]="true"
+      [(ngModel)]="description">
+    </app-form-input>
+
     <!-- Map Section -->
-    <div class="form-row">
-      <label class="checkbox-container">
-        <input type="checkbox" [(ngModel)]="hasLocation" name="hasLocation" (change)="onHasLocationToggle()">
-        <span class="checkbox-label">Include Location</span>
-      </label>
-    </div>
+    <label class="checkbox-container">
+      <input type="checkbox" [(ngModel)]="hasLocation" name="hasLocation" (change)="onHasLocationToggle()">
+      <span class="checkbox-label">Include Location</span>
+    </label>
 
     @if (hasLocation) {
       <div class="form-row">
-        <button type="button" class="commonButtonTheme location-toggle-btn" (click)="toggleMap()">
+        <button type="button" class="btn-ghost" (click)="toggleMap()">
           {{ showMap ? 'Hide Map' : 'Set Location' }}
         </button>
         @if (latitude && longitude) {
           <span class="location-coords">
-            ✓ Added Location
+            <lucide-icon [img]="CheckIcon" [size]="14"></lucide-icon>
+            Added Location
           </span>
         }
       </div>
 
-      <div id="map-container" [hidden]="!showMap" class="map-container"></div>
+      @if (showMap) {
+        <app-map
+          class="builder-map"
+          [locateUser]="true"
+          [center]="latitude && longitude ? [latitude, longitude] : undefined"
+          markerTitle="Event Location"
+          (locationPicked)="onLocationPicked($event)">
+        </app-map>
+      }
     }
 
     <!-- Attachments -->
@@ -109,13 +142,17 @@
         @if (attachmentPreviews[i]) {
           <img [src]="attachmentPreviews[i]" class="thumbnail-preview" alt="Preview">
         } @else {
-          <span class="file-icon">{{ MimeTypeUtils.getIcon(att.mimeType) }}</span>
+          <span class="file-icon">
+            <lucide-icon [img]="FileTextIcon" [size]="18"></lucide-icon>
+          </span>
         }
         <div class="attachment-info">
           <span class="file-name">{{ att.fileName }}</span>
           <span class="file-size">{{ MimeTypeUtils.formatSize(att.size) }}</span>
         </div>
-        <button type="button" class="remove-att-btn" (click)="removeAttachment(i)" title="Remove">×</button>
+        <button type="button" class="remove-att-btn" (click)="removeAttachment(i)" title="Remove" aria-label="Remove attachment">
+          <lucide-icon [img]="XIcon" [size]="12"></lucide-icon>
+        </button>
       </div>
       }
     </div>
@@ -123,11 +160,11 @@
 
     <!-- Bottom Buttons -->
     <div class="event-bottom">
-      <label class="commonButtonTheme add-image-btn">
+      <label class="btn-ghost">
         Add Attachment
         <input type="file" multiple hidden (change)="addAttachment($event)">
       </label>
-      <button type="submit" class="commonButtonTheme">Submit</button>
+      <button type="submit" class="btn-primary">Submit</button>
     </div>
 
   </form>

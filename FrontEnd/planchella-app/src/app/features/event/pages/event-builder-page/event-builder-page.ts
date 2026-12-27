@@ -14,7 +14,7 @@ import { EventBuilder } from '../../components/event-builder/event-builder';
       </app-event-builder>
     </div>
   `,
-  styles: [`.page-wrapper { display: flex; justify-content: center; padding: 2rem; }`],
+  styles: [`.page-wrapper { display: flex; justify-content: center; padding: var(--space-6); }`],
 })
 export class EventBuilderPage {
   constructor(private router: Router) {}

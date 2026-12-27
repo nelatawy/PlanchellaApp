@@ -14,8 +14,7 @@ import { MimeTypeUtils, UrlUtils } from '../../../../shared/services/utils';
 import { RouterLink } from '@angular/router';
 import { EventDataService } from '../../services/event-data-service';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { MapService } from '../../../../shared/services/map.service';
-import * as L from 'leaflet';
+import { MapComponent } from '../../../../shared/components/map/map';
 import { ElementRef, ViewChild } from '@angular/core';
 
 interface AttachmentState {
@@ -27,7 +26,7 @@ interface AttachmentState {
 @Component({
   selector: 'app-event',
   standalone: true,
-  imports: [CommonModule, RouterLink, LucideAngularModule, ProfilePic],
+  imports: [CommonModule, RouterLink, LucideAngularModule, ProfilePic, MapComponent],
   templateUrl: './event.html',
   styleUrls: ['./event.css'],
 })
@@ -133,8 +132,7 @@ export class EventComponent implements OnInit, OnChanges, OnDestroy {
     private attachmentService: AttachmentService,
     private userDataService: UserDataService,
     private eventDataService: EventDataService,
-    private toastService: ToastService,
-    private mapService: MapService
+    private toastService: ToastService
   ) { }
 
   async ngOnInit() {
@@ -163,7 +161,6 @@ export class EventComponent implements OnInit, OnChanges, OnDestroy {
     }
     this.isStarred = event.isStarred || false;
     this.initAttachments();
-    this.initMap();
   }
 
   async loadEvent(id: number) {
@@ -184,7 +181,6 @@ export class EventComponent implements OnInit, OnChanges, OnDestroy {
         this.isStarred = event.isStarred || false;
 
         this.initAttachments();
-        this.initMap();
       }
     } catch (error) {
       console.error('Error loading event:', error);
@@ -198,22 +194,6 @@ export class EventComponent implements OnInit, OnChanges, OnDestroy {
     } catch (error) {
       console.error('Error sending event mail:', error);
       this.toastService.error('Failed to send event mail');
-    }
-  }
-
-  private map?: L.Map;
-
-  initMap() {
-    if (this.displayData?.event.hasLocation && this.displayData.event.latitude && this.displayData.event.longitude) {
-      setTimeout(() => {
-        if (this.map) {
-          this.map.remove();
-        }
-        this.map = this.mapService.initMap('event-location-map', [this.displayData!.event.latitude!, this.displayData!.event.longitude!]);
-        this.mapService.addMarker(this.map, [this.displayData!.event.latitude!, this.displayData!.event.longitude!], this.displayData!.event.title);
-
-        // Interaction is enabled by default in Leaflet
-      }, 100);
     }
   }
 

@@ -11,13 +11,14 @@ import { CommunityData } from '../../../community/models/community-data';
 import { AttachmentService } from '../../services/attachment-service';
 import { lastValueFrom } from 'rxjs';
 import { ToastService } from '../../../../shared/services/toast.service';
-import { MapService } from '../../../../shared/services/map.service';
-import * as L from 'leaflet';
+import { LucideAngularModule, X, ChevronDown, Check, Link, Type, FileText } from 'lucide-angular';
+import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
+import { MapComponent } from '../../../../shared/components/map/map';
 
 @Component({
   selector: 'app-event-builder',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, LucideAngularModule, FormInputComponent, MapComponent],
   templateUrl: './event-builder.html',
   styleUrls: ['./event-builder.css'],
 })
@@ -27,11 +28,17 @@ export class EventBuilder {
     private eventDataService: EventDataService,
     private attachmentService: AttachmentService,
     private toastService: ToastService,
-    private mapService: MapService,
     private sanitizer: DomSanitizer
   ) { }
 
   MimeTypeUtils = MimeTypeUtils;
+
+  readonly XIcon = X;
+  readonly ChevronDownIcon = ChevronDown;
+  readonly CheckIcon = Check;
+  readonly LinkIcon = Link;
+  readonly TypeIcon = Type;
+  readonly FileTextIcon = FileText;
 
   @Output() close = new EventEmitter<void>();
   @Output() eventCreated = new EventEmitter<void>();
@@ -52,8 +59,6 @@ export class EventBuilder {
   longitude?: number;
   hasLocation: boolean = false;
   showMap: boolean = false;
-  private map?: L.Map;
-  private marker?: L.Marker;
 
   isDropdownOpen: boolean = false;
   isSizeDropdownOpen: boolean = false;
@@ -78,61 +83,17 @@ export class EventBuilder {
       this.latitude = undefined;
       this.longitude = undefined;
       this.showMap = false;
-      if (this.marker) {
-        this.marker.remove();
-        this.marker = undefined;
-      }
     }
   }
 
   toggleMap() {
     if (!this.hasLocation) return;
     this.showMap = !this.showMap;
-    if (this.showMap) {
-      setTimeout(() => {
-        this.initMap();
-      }, 100);
-    }
   }
 
-  private async initMap() {
-    if (this.map) return;
-
-    let initialCenter: [number, number] = [31.2001, 29.9187]; // Default to Alexandria, Egypt
-
-    // Try to get user location if no latitude/longitude is set
-    if (!this.latitude || !this.longitude) {
-      try {
-        const [lat, lng] = await this.mapService.getCurrentLocation();
-        initialCenter = [lat, lng];
-        this.latitude = lat;
-        this.longitude = lng;
-        console.log('Geolocation successful:', lat, lng);
-      } catch (error) {
-        console.warn('Geolocation failed, defaulting to Alexandria.', error);
-        // initialCenter remains default
-      }
-    } else {
-      initialCenter = [this.latitude, this.longitude];
-    }
-
-    this.map = this.mapService.initMap('map-container', initialCenter);
-
-    this.map.on('click', (e: L.LeafletMouseEvent) => {
-      const { lat, lng } = e.latlng;
-      this.latitude = lat;
-      this.longitude = lng;
-
-      if (this.marker) {
-        this.marker.setLatLng(e.latlng);
-      } else {
-        this.marker = this.mapService.addMarker(this.map!, [lat, lng], 'Event Location');
-      }
-    });
-
-    if (this.latitude && this.longitude) {
-      this.marker = this.mapService.addMarker(this.map, [this.latitude, this.longitude], 'Event Location');
-    }
+  onLocationPicked(location: { lat: number; lng: number }) {
+    this.latitude = location.lat;
+    this.longitude = location.lng;
   }
 
   closeBuilder() {
@@ -206,6 +167,11 @@ export class EventBuilder {
       return;
     }
 
+    if (this.hasLocation && (this.latitude === undefined || this.longitude === undefined)) {
+      this.toastService.warning('Please pick a location on the map.');
+      return;
+    }
+
     if (this.isSubmitting) return;
 
     this.isSubmitting = true;
@@ -250,10 +216,6 @@ export class EventBuilder {
       this.longitude = undefined;
       this.hasLocation = false;
       this.showMap = false;
-      if (this.marker) {
-        this.marker.remove();
-        this.marker = undefined;
-      }
       this.isSubmitting = false;
 
       // Close builder
