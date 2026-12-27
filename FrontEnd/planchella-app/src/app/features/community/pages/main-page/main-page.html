@@ -23,13 +23,11 @@
     </div>
   </div>
 
-  <div class="overlay" [class.visible]="isEventDetailsOpen" (click)="hide_event_details()">
-    <div class="event-details-container" (click)="$event.stopPropagation()">
-      @if (isEventDetailsOpen) {
-      <app-event [eventId]="selectedEventId"></app-event>
-      }
-    </div>
-  </div>
+  <app-event-details-dialog
+    [eventId]="selectedEventId"
+    [isOpen]="isEventDetailsOpen"
+    (closed)="hide_event_details()">
+  </app-event-details-dialog>
 
 
 </div>

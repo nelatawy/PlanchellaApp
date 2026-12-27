@@ -6,7 +6,7 @@ import { CommunitySelector } from '../../components/community-selector/community
 import { EventBuilder } from '../../../event/components/event-builder/event-builder';
 import { CommunityData } from '../../models/community-data';
 import { CommunityBuilder } from '../../components/community-builder/community-builder';
-import { EventComponent } from '../../../event/components/event/event';
+import { EventDetailsDialog } from '../../../event/components/event-details-dialog/event-details-dialog';
 import { ToastService } from '../../../../shared/services/toast.service';
 import { ActivatedRoute } from '@angular/router';
 import { CommunityDataService } from '../../services/community-data-service';
@@ -15,7 +15,7 @@ import { NewEventButton } from '../../components/new-event-button/new-event-butt
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventComponent, NewEventButton],
+  imports: [CommunitySelector, Billboard, EventBuilder, CommunityBuilder, EventDetailsDialog, NewEventButton],
   templateUrl: './main-page.html',
   styleUrl: './main-page.css'
 })

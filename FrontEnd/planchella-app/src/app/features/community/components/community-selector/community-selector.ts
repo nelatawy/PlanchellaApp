@@ -6,7 +6,7 @@ import { CommunityData } from '../../models/community-data';
 import { Membership } from '../../../account/models/membership';
 import { CommunityDataService } from '../../services/community-data-service';
 
-import { SearchService } from '../../../search/services/search.service';
+import { SearchService } from '../../../../shared/services/search.service';
 
 import { CommunityBuilder } from '../community-builder/community-builder';
 import { UserDataService } from '../../../account/services/user-data-service';

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../../../shared/services/search.service';
 import { EventData } from '../../../event/models/event-data';
 import { CommunityData } from '../../../community/models/community-data';
 import { SearchBarComponent } from '../../../../shared/components/search-bar/search-bar';

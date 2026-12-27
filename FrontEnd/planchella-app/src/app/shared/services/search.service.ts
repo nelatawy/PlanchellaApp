@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { CommunityData } from '../../community/models/community-data';
-import { EventData } from '../../event/models/event-data';
-import { User } from '../../account/models/user';
+import { CommunityData } from '../../features/community/models/community-data';
+import { EventData } from '../../features/event/models/event-data';
+import { User } from '../../features/account/models/user';
 
 @Injectable({
     providedIn: 'root'
