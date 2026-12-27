@@ -34,7 +34,11 @@ public class SecurityConfig {
         return http
                 .csrf(customizer -> customizer.disable())
                 .authorizeHttpRequests(request -> request
-                        .requestMatchers("/account/login", "/account/register", "/account/auth/google/login", "/account/auth/google/register") // not auth
+                        .requestMatchers(
+                                "/api/v1/account/login",
+                                "/api/v1/account/register",
+                                "/api/v1/account/auth/google/login",
+                                "/api/v1/account/auth/google/register")
                         .permitAll()
                         .anyRequest().authenticated())
                 .formLogin(AbstractHttpConfigurer::disable)

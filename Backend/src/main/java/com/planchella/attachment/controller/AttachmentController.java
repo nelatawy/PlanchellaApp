@@ -16,7 +16,7 @@ import java.io.InputStream;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/attachments")
+@RequestMapping("/api/v1/attachments")
 @CrossOrigin(origins = "http://localhost:4200/")
 public class AttachmentController {
 
