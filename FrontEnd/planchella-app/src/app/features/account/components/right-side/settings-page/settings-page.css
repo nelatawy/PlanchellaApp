@@ -94,48 +94,6 @@
   gap: var(--space-2);
 }
 
-.form-label {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: var(--text-label-size);
-}
-
-.form-input,
-.form-textarea {
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-body-size);
-  font-family: var(--font-main), sans-serif;
-  color: var(--text-primary);
-  background-color: var(--bg-input);
-  transition:
-    border-color 140ms var(--ease-snappy),
-    background-color 140ms var(--ease-snappy);
-}
-
-.form-input::placeholder,
-.form-textarea::placeholder {
-  color: var(--text-muted);
-}
-
-.form-input:hover,
-.form-textarea:hover {
-  border-color: var(--text-muted);
-}
-
-.form-input:focus,
-.form-textarea:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-  background-color: var(--bg-canvas);
-}
-
-.form-textarea {
-  resize: vertical;
-  min-height: 100px;
-}
-
 .char-count {
   font-size: var(--text-label-size);
   color: var(--text-muted);
@@ -243,11 +201,6 @@
 
   .settings-form {
     gap: var(--space-4);
-  }
-
-  .form-input,
-  .form-textarea {
-    font-size: 16px; /* Prevents zoom on iOS */
   }
 }
 

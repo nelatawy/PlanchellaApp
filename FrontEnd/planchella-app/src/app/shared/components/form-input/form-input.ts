@@ -17,27 +17,42 @@ import { LucideAngularModule, LucideIconData } from 'lucide-angular';
     @if (label) {
       <label [attr.for]="inputId" class="auth-label">{{ label }}</label>
     }
-    <div class="auth-input-wrap">
-      @if (icon) {
-        <span class="auth-input-icon" aria-hidden="true">
-          <lucide-icon [img]="icon" [size]="16"></lucide-icon>
-        </span>
-      }
-      <input
+    @if (multiline) {
+      <textarea
         [id]="inputId"
         [name]="name"
-        [type]="type"
         [placeholder]="placeholder"
-        [autocomplete]="autocomplete"
+        [rows]="rows"
         [required]="required"
         [disabled]="disabled"
-        [class.auth-input--no-icon]="!icon"
-        class="auth-input"
+        class="auth-input auth-form-textarea"
         [ngModel]="value"
         (ngModelChange)="handleInput($event)"
         (blur)="onTouched()"
-      />
-    </div>
+      ></textarea>
+    } @else {
+      <div class="auth-input-wrap">
+        @if (icon) {
+          <span class="auth-input-icon" aria-hidden="true">
+            <lucide-icon [img]="icon" [size]="16"></lucide-icon>
+          </span>
+        }
+        <input
+          [id]="inputId"
+          [name]="name"
+          [type]="type"
+          [placeholder]="placeholder"
+          [autocomplete]="autocomplete"
+          [required]="required"
+          [disabled]="disabled"
+          [class.auth-input--no-icon]="!icon"
+          class="auth-input"
+          [ngModel]="value"
+          (ngModelChange)="handleInput($event)"
+          (blur)="onTouched()"
+        />
+      </div>
+    }
   `,
   styles: [
     `
@@ -48,6 +63,12 @@ import { LucideAngularModule, LucideIconData } from 'lucide-angular';
       }
       .auth-input--no-icon {
         padding-left: var(--space-3);
+      }
+      .auth-form-textarea {
+        resize: vertical;
+        min-height: 100px;
+        font-family: inherit;
+        width: 100%;
       }
     `,
   ],
@@ -60,6 +81,8 @@ export class FormInputComponent implements ControlValueAccessor {
   @Input() placeholder = '';
   @Input() autocomplete = 'off';
   @Input() required = false;
+  @Input() multiline = false;
+  @Input() rows = 4;
   @Input() icon?: LucideIconData;
 
   value = '';

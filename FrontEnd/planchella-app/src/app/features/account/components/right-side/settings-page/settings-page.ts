@@ -3,11 +3,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CommonModule } from '@angular/common';
 import { UserDataService } from '../../../services/user-data-service';
 import { User } from '../../../models/user';
-import { LucideAngularModule, CircleCheck, CircleX, Save, RotateCcw } from 'lucide-angular';
+import { LucideAngularModule, CircleCheck, CircleX, Save, RotateCcw, User as UserGlyph, Mail, GraduationCap, MapPin } from 'lucide-angular';
+import { FormInputComponent } from '../../../../../shared/components/form-input/form-input';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule],
+  imports: [CommonModule, ReactiveFormsModule, LucideAngularModule, FormInputComponent],
   templateUrl: './settings-page.html',
   styleUrl: './settings-page.css',
 })
@@ -16,6 +17,10 @@ export class SettingsPage implements OnInit {
   readonly CircleXIcon = CircleX;
   readonly SaveIcon = Save;
   readonly RotateCcwIcon = RotateCcw;
+  readonly UserIcon = UserGlyph;
+  readonly MailIcon = Mail;
+  readonly GraduationCapIcon = GraduationCap;
+  readonly MapPinIcon = MapPin;
   settingsForm: FormGroup;
   isLoading = true;
   isSaving = false;
