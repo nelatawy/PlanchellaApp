@@ -84,6 +84,15 @@
   gap: var(--space-2);
 }
 
+.empty-state::before {
+  display: none;
+}
+
+.empty-state:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 .empty-state h3 {
   margin: 0;
   font-family: var(--font-display), sans-serif;

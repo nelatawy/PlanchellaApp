@@ -39,8 +39,8 @@ export class GridDotsBgComponent implements AfterViewInit, OnDestroy {
   private pointerX = -9999;
   private pointerY = -9999;
   private reducedMotion = false;
-  private baseColor = '#1A2921';
-  private accentRgb = '184, 242, 39';
+  private baseColor = '#E2DAC6';
+  private accentRgb = '22, 101, 52';
   private time = 0;
 
   constructor(private ngZone: NgZone) {}

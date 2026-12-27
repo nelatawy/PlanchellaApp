@@ -4,6 +4,7 @@
   flex-direction: column;
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
+  box-shadow: var(--surface-shadow);
   cursor: pointer;
   transition:
     border-color 140ms var(--ease-snappy),

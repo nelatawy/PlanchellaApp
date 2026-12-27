@@ -5,29 +5,29 @@
 }
 
 :root {
-  /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
-  --color-pine-950: #08090D;
-  --color-pine-900: #0E1016;
-  --color-pine-800: #171A23;
-  --color-lime-400: #B8F227;
-  --color-lime-500: #A3DC18;
+  /* === Planchella Core Palette (Paper & Forest) === */
+  --color-paper-950: #EDE8DC;
+  --color-paper-900: #FAF7F0;
+  --color-paper-800: #E2DAC6;
+  --color-marker-400: #166534;
+  --color-marker-500: #14532D;
 
   /* === Semantic Surface & Ink Tokens === */
-  --bg-canvas: var(--color-pine-950);
-  --bg-surface: var(--color-pine-900);
-  --bg-elevated: var(--color-pine-800);
-  --bg-input: #0B0D12;
-  --accent-primary: var(--color-lime-400);
-  --accent-primary-hover: var(--color-lime-500);
-  --accent-ink: var(--color-pine-950);
-  --text-primary: #ECF3EF;
-  --text-secondary: #B7C7BF;
-  --text-muted: #82978D;
-  --border-subtle: rgba(183, 199, 191, 0.14);
-  --border-strong: rgba(183, 199, 191, 0.28);
-  --error-bg: rgba(248, 113, 113, 0.12);
-  --error-border: rgba(248, 113, 113, 0.45);
-  --error-text: #FCA5A5;
+  --bg-canvas: var(--color-paper-950);
+  --bg-surface: var(--color-paper-900);
+  --bg-elevated: var(--color-paper-800);
+  --bg-input: #F3EFE3;
+  --accent-primary: var(--color-marker-400);
+  --accent-primary-hover: var(--color-marker-500);
+  --accent-ink: var(--color-paper-950);
+  --text-primary: #1C2321;
+  --text-secondary: #4A5550;
+  --text-muted: #66756B;
+  --border-subtle: rgba(28, 35, 33, 0.14);
+  --border-strong: rgba(28, 35, 33, 0.28);
+  --error-bg: rgba(220, 38, 38, 0.08);
+  --error-border: rgba(220, 38, 38, 0.45);
+  --error-text: #DC2626;
 
   /* === Typography === */
   --font-display: "Chakra Petch", sans-serif;
@@ -53,7 +53,7 @@
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --press-scale: 0.985;
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
-  --surface-shadow: 0 14px 36px rgba(4, 14, 24, 0.55);
+  --surface-shadow: 0 2px 6px rgba(28, 35, 33, 0.08), 0 14px 36px rgba(28, 35, 33, 0.16);
 
   /* === Legacy Tokens (kept for un-migrated pages) === */
   /* Modern system font stack - like GitHub, Facebook */
@@ -215,29 +215,29 @@
 
 @media (max-width: 700px) {
   :root {
-  /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
-  --color-pine-950: #0B0812;
-  --color-pine-900: #130E1E;
-  --color-pine-800: #1E1730;
-  --color-lime-400: #B8F227;
-  --color-lime-500: #A3DC18;
+  /* === Planchella Core Palette (Paper & Forest) === */
+  --color-paper-950: #EDE8DC;
+  --color-paper-900: #FAF7F0;
+  --color-paper-800: #E2DAC6;
+  --color-marker-400: #166534;
+  --color-marker-500: #14532D;
 
   /* === Semantic Surface & Ink Tokens === */
-  --bg-canvas: var(--color-pine-950);
-  --bg-surface: var(--color-pine-900);
-  --bg-elevated: var(--color-pine-800);
-  --bg-input: #0E0A18;
-  --accent-primary: var(--color-lime-400);
-  --accent-primary-hover: var(--color-lime-500);
-  --accent-ink: var(--color-pine-950);
-  --text-primary: #ECF3EF;
-  --text-secondary: #B7C7BF;
-  --text-muted: #82978D;
-  --border-subtle: rgba(183, 199, 191, 0.14);
-  --border-strong: rgba(183, 199, 191, 0.28);
-  --error-bg: rgba(248, 113, 113, 0.12);
-  --error-border: rgba(248, 113, 113, 0.45);
-  --error-text: #FCA5A5;
+  --bg-canvas: var(--color-paper-950);
+  --bg-surface: var(--color-paper-900);
+  --bg-elevated: var(--color-paper-800);
+  --bg-input: #F3EFE3;
+  --accent-primary: var(--color-marker-400);
+  --accent-primary-hover: var(--color-marker-500);
+  --accent-ink: var(--color-paper-950);
+  --text-primary: #1C2321;
+  --text-secondary: #4A5550;
+  --text-muted: #66756B;
+  --border-subtle: rgba(28, 35, 33, 0.14);
+  --border-strong: rgba(28, 35, 33, 0.28);
+  --error-bg: rgba(220, 38, 38, 0.08);
+  --error-border: rgba(220, 38, 38, 0.45);
+  --error-text: #DC2626;
 
   /* === Typography === */
   --font-display: "Chakra Petch", sans-serif;
@@ -263,7 +263,7 @@
   --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --press-scale: 0.985;
   --focus-ring: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--accent-primary);
-  --surface-shadow: 0 14px 36px rgba(4, 14, 24, 0.55);
+  --surface-shadow: 0 2px 6px rgba(28, 35, 33, 0.08), 0 14px 36px rgba(28, 35, 33, 0.16);
 
   /* === Legacy Tokens (kept for un-migrated pages) === */
     --logo: url('../public/logo-no-txt.png');
