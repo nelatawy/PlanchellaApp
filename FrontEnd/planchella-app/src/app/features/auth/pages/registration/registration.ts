@@ -4,20 +4,21 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../services/auth-service';
-import { LucideAngularModule, User, Mail, Lock, UserPlus, AlertCircle } from 'lucide-angular';
+import { LucideAngularModule, User, Mail, UserPlus, AlertCircle } from 'lucide-angular';
+import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
+import { PasswordInputComponent } from '../../components/password-input/password-input';
 
 declare const google: any;
 
 @Component({
   selector: 'app-registration',
-  imports: [RouterLink, FormsModule, CommonModule, LucideAngularModule],
+  imports: [RouterLink, FormsModule, CommonModule, LucideAngularModule, FormInputComponent, PasswordInputComponent],
   templateUrl: './registration.html',
   styleUrl: './registration.css',
 })
 export class Registration {
   readonly UserIcon = User;
   readonly MailIcon = Mail;
-  readonly LockIcon = Lock;
   readonly UserPlusIcon = UserPlus;
   readonly AlertCircleIcon = AlertCircle;
 

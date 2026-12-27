@@ -3,7 +3,9 @@ import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { AuthService } from '../../services/auth-service';
-import { LucideAngularModule, User, Lock, LogIn, AlertCircle } from 'lucide-angular';
+import { LucideAngularModule, User, LogIn, AlertCircle } from 'lucide-angular';
+import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
+import { PasswordInputComponent } from '../../components/password-input/password-input';
 
 declare const google: any;
 
@@ -14,6 +16,8 @@ declare const google: any;
     CommonModule,
     FormsModule,
     LucideAngularModule,
+    FormInputComponent,
+    PasswordInputComponent,
   ],
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
@@ -21,7 +25,6 @@ declare const google: any;
 })
 export class SignIn {
   readonly UserIcon = User;
-  readonly LockIcon = Lock;
   readonly LogInIcon = LogIn;
   readonly AlertCircleIcon = AlertCircle;
 

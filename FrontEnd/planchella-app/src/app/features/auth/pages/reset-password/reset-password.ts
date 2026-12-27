@@ -2,16 +2,16 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { LucideAngularModule, Lock, Check, AlertCircle, ArrowLeft } from 'lucide-angular';
+import { LucideAngularModule, Check, AlertCircle, ArrowLeft } from 'lucide-angular';
+import { PasswordInputComponent } from '../../components/password-input/password-input';
 
 @Component({
   selector: 'app-reset-password',
-  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule],
+  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule, PasswordInputComponent],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css',
 })
 export class ResetPassword {
-  readonly LockIcon = Lock;
   readonly CheckIcon = Check;
   readonly AlertCircleIcon = AlertCircle;
   readonly ArrowLeftIcon = ArrowLeft;

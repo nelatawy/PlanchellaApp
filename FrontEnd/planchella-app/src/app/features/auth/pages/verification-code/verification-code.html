@@ -8,21 +8,16 @@
   <p class="auth-subtitle">We sent a verification code to your email.</p>
 
   <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="formVer" class="auth-form">
-    <label for="verificationCode" class="auth-label">Code</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="KeyRoundIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="text"
-        class="auth-input"
-        id="verificationCode"
-        name="verificationCode"
-        [(ngModel)]="code"
-        placeholder="Enter verification code"
-        autocomplete="one-time-code"
-        required>
-    </div>
+    <app-form-input
+      label="Code"
+      inputId="verificationCode"
+      name="verificationCode"
+      placeholder="Enter verification code"
+      autocomplete="one-time-code"
+      [icon]="KeyRoundIcon"
+      [required]="true"
+      [(ngModel)]="code">
+    </app-form-input>
 
     <button type="submit" [disabled]="isCodeNotValid(f)" class="auth-submit">
       <lucide-icon [img]="ShieldCheckIcon" [size]="16"></lucide-icon>

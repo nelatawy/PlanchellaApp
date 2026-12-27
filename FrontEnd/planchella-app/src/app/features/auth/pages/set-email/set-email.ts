@@ -3,6 +3,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule, Mail, ArrowRight, ArrowLeft } from 'lucide-angular';
+import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
 
 @Component({
   selector: 'app-set-email',
@@ -11,6 +12,7 @@ import { LucideAngularModule, Mail, ArrowRight, ArrowLeft } from 'lucide-angular
     RouterLink,
     CommonModule,
     LucideAngularModule,
+    FormInputComponent,
   ],
   templateUrl: './set-email.html',
   styleUrl: './set-email.css',

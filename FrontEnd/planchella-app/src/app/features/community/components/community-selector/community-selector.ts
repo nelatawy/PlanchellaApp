@@ -11,12 +11,14 @@ import { SearchService } from '../../../search/services/search.service';
 import { CommunityBuilder } from '../community-builder/community-builder';
 import { UserDataService } from '../../../account/services/user-data-service';
 import { DialogService } from '../../../../shared/services/dialog.service';
+import { SearchBarComponent } from '../../../../shared/components/search-bar/search-bar';
 
 @Component({
   selector: 'app-community-selector',
   standalone: true,
   imports: [
-    CommunityCard
+    CommunityCard,
+    SearchBarComponent
   ],
   templateUrl: './community-selector.html',
   styleUrl: './community-selector.css',
@@ -53,7 +55,10 @@ export class CommunitySelector {
   }
 
   async onSearch(event: any) {
-    const query = event.target.value;
+    await this.onSearchQuery(event.target.value);
+  }
+
+  async onSearchQuery(query: string) {
     if (this.searchQuery === query) return;
 
     this.searchQuery = query;

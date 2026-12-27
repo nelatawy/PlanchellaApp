@@ -14,37 +14,26 @@
   }
 
   <form id="registerForm" class="auth-form" #f="ngForm" (ngSubmit)="onSubmit(f.value)">
-    <label for="username" class="auth-label">Username</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="UserIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="text"
-        class="auth-input"
-        [(ngModel)]="username"
-        id="username"
-        name="username"
-        placeholder="Enter your username"
-        autocomplete="username"
-        required>
-    </div>
+    <app-form-input
+      label="Username"
+      inputId="username"
+      name="username"
+      placeholder="Enter your username"
+      autocomplete="username"
+      [icon]="UserIcon"
+      [required]="true"
+      [(ngModel)]="username">
+    </app-form-input>
 
-    <label for="password" class="auth-label">Password</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="LockIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="password"
-        class="auth-input"
-        id="password"
-        [(ngModel)]="password"
-        name="password"
-        placeholder="Enter your password"
-        autocomplete="current-password"
-        required>
-    </div>
+    <app-password-input
+      label="Password"
+      inputId="password"
+      name="password"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      [required]="true"
+      [(ngModel)]="password">
+    </app-password-input>
 
     <button
       type="button"

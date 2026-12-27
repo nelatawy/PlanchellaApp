@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule, KeyRound, ShieldCheck, ArrowLeft } from 'lucide-angular';
+import { FormInputComponent } from '../../../../shared/components/form-input/form-input';
 
 @Component({
   selector: 'app-verification-code',
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule],
+  imports: [FormsModule, CommonModule, RouterLink, LucideAngularModule, FormInputComponent],
   templateUrl: './verification-code.html',
   styleUrl: './verification-code.css',
 })

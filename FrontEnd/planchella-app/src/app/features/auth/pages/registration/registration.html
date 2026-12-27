@@ -7,70 +7,48 @@
   <h1 class="auth-title">Create Account</h1>
 
   <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="registerForm" class="auth-form">
-    <label for="name" class="auth-label">Username</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="UserIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="text"
-        id="name"
-        [(ngModel)]="name"
-        name="name"
-        class="auth-input"
-        placeholder="Choose a username"
-        autocomplete="username"
-        required>
-    </div>
+    <app-form-input
+      label="Username"
+      inputId="name"
+      name="name"
+      placeholder="Choose a username"
+      autocomplete="username"
+      [icon]="UserIcon"
+      [required]="true"
+      [(ngModel)]="name">
+    </app-form-input>
 
-    <label for="email" class="auth-label">Email</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="MailIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="email"
-        [email]="true"
-        id="email"
-        class="auth-input"
-        placeholder="Enter your email"
-        autocomplete="email"
-        required>
-    </div>
+    <app-form-input
+      label="Email"
+      inputId="email"
+      name="email"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      [icon]="MailIcon"
+      [required]="true"
+      [(ngModel)]="email">
+    </app-form-input>
 
-    <label for="password" class="auth-label">Password</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="LockIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="password"
-        id="password"
-        [(ngModel)]="password"
-        name="password"
-        class="auth-input"
-        placeholder="Create a password"
-        autocomplete="new-password"
-        required>
-    </div>
+    <app-password-input
+      label="Password"
+      inputId="password"
+      name="password"
+      placeholder="Create a password"
+      autocomplete="new-password"
+      [required]="true"
+      [(ngModel)]="password">
+    </app-password-input>
 
-    <label for="confirmPassword" class="auth-label">Confirm Password</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="LockIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="password"
-        id="confirmPassword"
-        class="auth-input"
-        [(ngModel)]="confirmPassword"
-        name="confirmPassword"
-        placeholder="Confirm your password"
-        autocomplete="new-password"
-        required>
-    </div>
+    <app-password-input
+      label="Confirm Password"
+      inputId="confirmPassword"
+      name="confirmPassword"
+      placeholder="Confirm your password"
+      autocomplete="new-password"
+      [required]="true"
+      [(ngModel)]="confirmPassword">
+    </app-password-input>
 
     @if (this.confirmPassword && passwordsDontMatch()) {
     <div class="auth-error" role="alert">

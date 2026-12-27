@@ -3,12 +3,10 @@
     <div class="title-row">
       <h2 class="title">Communities</h2>
     </div>
-    <div class="search-wrapper">
-      <input class="search-input" type="text" placeholder="Search communities..." (input)="onSearch($event)">
-      <button class="search-btn">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </button>
-    </div>
+    <app-search-bar
+      placeholder="Search communities..."
+      (valueChange)="onSearchQuery($event)">
+    </app-search-bar>
   </div>
   <div class="communities">
 

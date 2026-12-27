@@ -8,22 +8,17 @@
   <p class="auth-subtitle">Enter your account email and we will send a verification code.</p>
 
   <form id="registerForm" class="auth-form" #f="ngForm" (ngSubmit)="onSubmit(f)">
-    <label for="email" class="auth-label">Email</label>
-    <div class="auth-input-wrap">
-      <span class="auth-input-icon" aria-hidden="true">
-        <lucide-icon [img]="MailIcon" [size]="16"></lucide-icon>
-      </span>
-      <input
-        type="email"
-        class="auth-input"
-        name="email"
-        [(ngModel)]="email"
-        [email]="true"
-        id="email"
-        placeholder="Enter your email"
-        autocomplete="email"
-        required>
-    </div>
+    <app-form-input
+      label="Email"
+      inputId="email"
+      name="email"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      [icon]="MailIcon"
+      [required]="true"
+      [(ngModel)]="email">
+    </app-form-input>
 
     <button type="submit" [disabled]="isEmailNotValid(f)" class="auth-submit">
       <span>Send Code</span>

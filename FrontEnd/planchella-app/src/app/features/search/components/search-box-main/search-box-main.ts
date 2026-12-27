@@ -2,11 +2,13 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { SearchService } from '../../services/search.service';
 import { EventData } from '../../../event/models/event-data';
 import { CommunityData } from '../../../community/models/community-data';
+import { SearchBarComponent } from '../../../../shared/components/search-bar/search-bar';
 
 @Component({
   selector: 'search-box-main',
   templateUrl: './search-box-main.html',
   styleUrl: './search-box-main.css',
+  imports: [SearchBarComponent],
   standalone: true
 })
 export class SearchBoxMain {
