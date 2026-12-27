@@ -6,9 +6,9 @@
 
 :root {
   /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
-  --color-pine-950: #070B09;
-  --color-pine-900: #0E1713;
-  --color-pine-800: #1A2921;
+  --color-pine-950: #08090D;
+  --color-pine-900: #0E1016;
+  --color-pine-800: #171A23;
   --color-lime-400: #B8F227;
   --color-lime-500: #A3DC18;
 
@@ -16,7 +16,7 @@
   --bg-canvas: var(--color-pine-950);
   --bg-surface: var(--color-pine-900);
   --bg-elevated: var(--color-pine-800);
-  --bg-input: #0A110E;
+  --bg-input: #0B0D12;
   --accent-primary: var(--color-lime-400);
   --accent-primary-hover: var(--color-lime-500);
   --accent-ink: var(--color-pine-950);
@@ -216,9 +216,9 @@
 @media (max-width: 700px) {
   :root {
   /* === Planchella Core Palette (Forest Slate & Acid Lime) === */
-  --color-pine-950: #070B09;
-  --color-pine-900: #0E1713;
-  --color-pine-800: #1A2921;
+  --color-pine-950: #0B0812;
+  --color-pine-900: #130E1E;
+  --color-pine-800: #1E1730;
   --color-lime-400: #B8F227;
   --color-lime-500: #A3DC18;
 
@@ -226,7 +226,7 @@
   --bg-canvas: var(--color-pine-950);
   --bg-surface: var(--color-pine-900);
   --bg-elevated: var(--color-pine-800);
-  --bg-input: #0A110E;
+  --bg-input: #0E0A18;
   --accent-primary: var(--color-lime-400);
   --accent-primary-hover: var(--color-lime-500);
   --accent-ink: var(--color-pine-950);
