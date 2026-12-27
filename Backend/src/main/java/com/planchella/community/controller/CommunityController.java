@@ -1,14 +1,15 @@
 package com.planchella.community.controller;
 
+import com.planchella.auth.security.UserPrincipal;
 import com.planchella.community.dto.CommunityDTO;
-import com.planchella.event.dto.EventDTO;
-import com.planchella.community.service.CommunityService;
-import com.planchella.event.service.UserSpecificEventService;
 import com.planchella.community.entity.CommunityEntity;
-import com.planchella.event.entity.EventEntity;
 import com.planchella.community.mapper.CommunityMapper;
-import com.planchella.auth.security.UserAuthenticationHelper;
+import com.planchella.community.service.CommunityService;
+import com.planchella.event.dto.EventDTO;
+import com.planchella.event.entity.EventEntity;
+import com.planchella.event.service.UserSpecificEventService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,9 +20,6 @@ import java.util.List;
 public class CommunityController {
     @Autowired
     CommunityService communityService;
-
-    @Autowired
-    UserAuthenticationHelper authHelper;
 
     @Autowired
     private UserSpecificEventService userSpecificEventService;
@@ -37,28 +35,24 @@ public class CommunityController {
 
     @GetMapping("/{community_id}/events")
     public List<EventDTO> getCommunityEvents(@PathVariable Long community_id, @RequestParam int count,
-            @RequestParam int offset, @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
+            @RequestParam int offset, @AuthenticationPrincipal UserPrincipal principal) {
         List<EventEntity> events = communityService.getCommunityEvents(community_id, count, offset);
-        return userSpecificEventService.enrichEventsForUser(events, userId);
+        return userSpecificEventService.enrichEventsForUser(events, principal.getUserId());
     }
 
     @PatchMapping("/{community_id}")
     public void updateCommunity(@PathVariable Long community_id, @RequestBody CommunityDTO data,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        this.communityService.updateCommunity(community_id, userId, data);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        this.communityService.updateCommunity(community_id, principal.getUserId(), data);
     }
 
     @PutMapping
-    public void addCommunity(@RequestBody CommunityDTO data, @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        this.communityService.addCommunity(data, userId);
+    public void addCommunity(@RequestBody CommunityDTO data, @AuthenticationPrincipal UserPrincipal principal) {
+        this.communityService.addCommunity(data, principal.getUserId());
     }
 
     @DeleteMapping("/{community_id}")
-    public void deleteCommunity(@PathVariable Long community_id, @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        this.communityService.deleteCommunity(community_id, userId);
+    public void deleteCommunity(@PathVariable Long community_id, @AuthenticationPrincipal UserPrincipal principal) {
+        this.communityService.deleteCommunity(community_id, principal.getUserId());
     }
 }

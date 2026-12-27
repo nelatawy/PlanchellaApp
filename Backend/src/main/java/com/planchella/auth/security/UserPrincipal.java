@@ -10,10 +10,21 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 public class UserPrincipal implements UserDetails {
 
-    private final AuthUserEntity user;
+    private final Long userId;
+    private final String password;
 
     public UserPrincipal(AuthUserEntity user) {
-        this.user = user;
+        this.userId = user.getUserId();
+        this.password = user.getPassword();
+    }
+
+    public UserPrincipal(Long userId) {
+        this.userId = userId;
+        this.password = null;
+    }
+
+    public Long getUserId() {
+        return userId;
     }
 
     @Override
@@ -23,12 +34,12 @@ public class UserPrincipal implements UserDetails {
 
     @Override
     public String getPassword() {
-        return user.getPassword();
+        return password;
     }
 
     @Override
     public String getUsername() {
-        return String.valueOf(user.getUserId());
+        return String.valueOf(userId);
     }
 
     @Override

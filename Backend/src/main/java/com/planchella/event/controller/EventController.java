@@ -1,12 +1,12 @@
 package com.planchella.event.controller;
 
-import com.planchella.auth.security.UserAuthenticationHelper;
+import com.planchella.auth.security.UserPrincipal;
 import com.planchella.event.dto.EventDTO;
-import com.planchella.event.entity.EventEntity;
 import com.planchella.event.enums.VoteType;
 import com.planchella.event.service.EventService;
 import com.planchella.event.service.UserSpecificEventService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -21,68 +21,58 @@ public class EventController {
     @Autowired
     private UserSpecificEventService userSpecificEventService;
 
-    @Autowired
-    private UserAuthenticationHelper authHelper;
-
     @GetMapping("/{event_id}")
-    public EventDTO getEvent(@PathVariable Long event_id, @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        return userSpecificEventService.enrichEventForUser(eventService.getEvent(event_id), userId);
+    public EventDTO getEvent(@PathVariable Long event_id, @AuthenticationPrincipal UserPrincipal principal) {
+        return userSpecificEventService.enrichEventForUser(eventService.getEvent(event_id), principal.getUserId());
     }
 
     @PatchMapping("/{event_id}")
     public Map<String, String> updateEvent(@PathVariable Long event_id, @RequestBody EventDTO data,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.updateEvent(event_id, userId, data);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.updateEvent(event_id, principal.getUserId(), data);
         return Map.of("message", "updated event successfully");
     }
 
     @PutMapping
     public Map<String, String> addEvent(@RequestBody EventDTO data,
-            @RequestHeader("Authorization") String authHeader) {
-        data.authorId = authHelper.extractUserId(authHeader);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        data.authorId = principal.getUserId();
         eventService.addEvent(data);
         return Map.of("message", "added event successfully");
     }
 
     @DeleteMapping("/{event_id}")
     public Map<String, String> deleteEvent(@PathVariable Long event_id,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.deleteEvent(event_id, userId);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.deleteEvent(event_id, principal.getUserId());
         return Map.of("message", "deleted event successfully");
     }
 
     @PostMapping("/{event_id}/upvote")
     public Map<String, String> upvoteEvent(@PathVariable Long event_id,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.voteEvent(userId, event_id, VoteType.UPVOTE);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.voteEvent(principal.getUserId(), event_id, VoteType.UPVOTE);
         return Map.of("message", "vote event successfully");
     }
 
     @PostMapping("/{event_id}/downvote")
     public Map<String, String> downvoteEvent(@PathVariable Long event_id,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.voteEvent(userId, event_id, VoteType.DOWNVOTE);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.voteEvent(principal.getUserId(), event_id, VoteType.DOWNVOTE);
         return Map.of("message", "vote event successfully");
     }
 
     @PostMapping("/{event_id}/unvote")
     public Map<String, String> unvoteEvent(@PathVariable Long event_id,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.removeVoteEvent(userId, event_id);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.removeVoteEvent(principal.getUserId(), event_id);
         return Map.of("message", "vote event successfully");
     }
 
     @PostMapping("/{event_id}/star")
     public Map<String, String> starEvent(@PathVariable Long event_id,
-            @RequestHeader("Authorization") String authHeader) {
-        Long userId = authHelper.extractUserId(authHeader);
-        eventService.toggleStarEvent(event_id, userId);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        eventService.toggleStarEvent(event_id, principal.getUserId());
         return Map.of("message", "star event successfully");
     }
 }

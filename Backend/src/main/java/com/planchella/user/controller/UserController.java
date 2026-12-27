@@ -1,29 +1,18 @@
 package com.planchella.user.controller;
 
+import com.planchella.auth.security.UserPrincipal;
 import com.planchella.event.dto.EventDTO;
-import com.planchella.membership.dto.MembershipDTO;
-import com.planchella.attachment.service.AttachmentService;
-import com.planchella.auth.service.AuthUserService;
-import com.planchella.community.service.CommunityService;
-import com.planchella.event.service.EventService;
-import com.planchella.user.service.GoogleIntegrations;
-import com.planchella.auth.service.JWTService;
-import com.planchella.membership.service.MembershipService;
-import com.planchella.search.service.SearchService;
-import com.planchella.auth.service.UserDetailsServices;
-import com.planchella.user.service.UserService;
-import com.planchella.event.service.UserSpecificEventService;
 import com.planchella.event.entity.EventEntity;
-import com.planchella.user.entity.UserEntity;
-import org.springframework.web.bind.annotation.*;
-
+import com.planchella.event.service.UserSpecificEventService;
+import com.planchella.membership.dto.MembershipDTO;
+import com.planchella.membership.service.MembershipService;
 import com.planchella.user.dto.UserDTO;
+import com.planchella.user.entity.UserEntity;
 import com.planchella.user.mapper.UserMapper;
-import com.planchella.auth.repository.AuthUserRepository;
-import com.planchella.auth.entity.AuthUserEntity;
-import com.planchella.auth.security.UserAuthenticationHelper;
-
+import com.planchella.user.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -39,36 +28,14 @@ public class UserController {
     MembershipService membershipService;
 
     @Autowired
-    JWTService jwtService;
-
-    @Autowired
-    AuthUserRepository authUserRepository;
-
-    @Autowired
-    UserAuthenticationHelper authHelper;
-    @Autowired
     private UserSpecificEventService userSpecificEventService;
 
     @Autowired
     private UserMapper userMapper;
 
     @GetMapping("/me")
-    public UserDTO getCurrentUser(@RequestHeader("Authorization") String authHeader) {
-
-        // Get JWT token
-        String token = authHeader.substring(7); // Remove "Bearer " prefix
-
-        // Get the userId from the token's 'sub' claim
-        String userIdStr = jwtService.extractUsername(token);
-        Long userId = Long.parseLong(userIdStr);
-
-        // Load the authentication data of the user using the userId
-        AuthUserEntity authUser = authUserRepository.findByUserId(userId);
-        if (authUser == null) {
-            throw new RuntimeException("User not found for userId: " + userId);
-        }
-
-        UserEntity user = this.userService.getUser(authUser.getUserId());
+    public UserDTO getCurrentUser(@AuthenticationPrincipal UserPrincipal principal) {
+        UserEntity user = this.userService.getUser(principal.getUserId());
         return userMapper.toDto(user);
     }
 
@@ -80,19 +47,16 @@ public class UserController {
 
     @GetMapping("/{user_id}/events")
     public List<EventDTO> getUserEvents(@PathVariable Long user_id, @RequestParam int count, @RequestParam int offset,
-            @RequestHeader("Authorization") String authHeader) {
-        Long requestingUserId = authHelper.extractUserId(authHeader);
+            @AuthenticationPrincipal UserPrincipal principal) {
         List<EventEntity> events = userService.getUserEvents(user_id, count, offset);
-        return userSpecificEventService.enrichEventsForUser(events, requestingUserId);
+        return userSpecificEventService.enrichEventsForUser(events, principal.getUserId());
     }
 
     @GetMapping("/{user_id}/starred")
     public List<EventDTO> getStarredEvents(@PathVariable Long user_id, @RequestParam int count,
-            @RequestParam int offset,
-            @RequestHeader("Authorization") String authHeader) {
-        Long requestingUserId = authHelper.extractUserId(authHeader);
+            @RequestParam int offset, @AuthenticationPrincipal UserPrincipal principal) {
         List<EventEntity> events = userService.getStarredEvents(user_id, count, offset);
-        return userSpecificEventService.enrichEventsForUser(events, requestingUserId);
+        return userSpecificEventService.enrichEventsForUser(events, principal.getUserId());
     }
 
     @GetMapping("/{user_id}/memberships")
@@ -104,9 +68,8 @@ public class UserController {
 
     @PatchMapping
     public void updateUser(@RequestBody UserDTO data,
-            @RequestHeader("Authorization") String authHeader) {
-        Long requestingUserId = authHelper.extractUserId(authHeader);
-        this.userService.updateUser(requestingUserId, data);
+            @AuthenticationPrincipal UserPrincipal principal) {
+        this.userService.updateUser(principal.getUserId(), data);
     }
 
     @PutMapping
@@ -115,16 +78,13 @@ public class UserController {
     }
 
     @DeleteMapping
-    public void deleteUser(@RequestHeader("Authorization") String authHeader) {
-        Long requestingUserId = authHelper.extractUserId(authHeader);
-        this.userService.deleteUser(requestingUserId);
+    public void deleteUser(@AuthenticationPrincipal UserPrincipal principal) {
+        this.userService.deleteUser(principal.getUserId());
     }
 
     @PostMapping("/eventmail/{event_id}")
     public void addEventMail(@PathVariable Long event_id, @RequestBody EventDTO data,
-                             @RequestHeader("Authorization") String authHeader) throws Exception {
-        Long requestingUserId = authHelper.extractUserId(authHeader);
-        this.userService.sendEventMailToUser(requestingUserId, event_id);
+            @AuthenticationPrincipal UserPrincipal principal) throws Exception {
+        this.userService.sendEventMailToUser(principal.getUserId(), event_id);
     }
-
 }
