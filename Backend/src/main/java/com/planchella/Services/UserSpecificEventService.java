@@ -7,15 +7,17 @@ import com.planchella.enums.VoteType;
 import com.planchella.mappers.EventMapper;
 import com.planchella.repositories.events.StarRepository;
 import com.planchella.repositories.events.VoteRepository;
-import com.planchella.repositories.users.IUserRepository;
+import com.planchella.repositories.users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class UserSpecificEventService {
 
     @Autowired
@@ -25,7 +27,7 @@ public class UserSpecificEventService {
     private VoteRepository voteRepo;
 
     @Autowired
-    private IUserRepository userRepo;
+    private UserRepository userRepo;
 
     public EventDTO enrichEventForUser(Event event, Long userId) {
         EventDTO eventDTO = EventMapper.domainToDTO(event);
@@ -44,7 +46,7 @@ public class UserSpecificEventService {
     }
 
     public boolean isVoted(Long userId, Long eventId, VoteType voteType) {
-        if (userRepo.getUser(userId) == null) {
+        if (!userRepo.existsById(userId)) {
             return false;
         }
         Optional<VoteEntity> existingVote = voteRepo.findByUserIdAndEventId(userId, eventId);
@@ -52,7 +54,7 @@ public class UserSpecificEventService {
     }
 
     public boolean isStarred(Long userId, Long eventId) {
-        if (userRepo.getUser(userId) == null) {
+        if (!userRepo.existsById(userId)) {
             return false;
         }
         return starRepo.findByUserIdAndEventId(userId, eventId).isPresent();

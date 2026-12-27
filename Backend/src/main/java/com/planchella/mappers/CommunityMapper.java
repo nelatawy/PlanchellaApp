@@ -3,11 +3,10 @@ package com.planchella.mappers;
 import com.planchella.DTOs.CommunityDTO;
 import com.planchella.domain.Community;
 import com.planchella.entities.CommunityEntity;
-import org.hibernate.Session;
 
 public class CommunityMapper {
 
-    public static CommunityEntity domainToEntity(Community community, Session session) {
+    public static CommunityEntity domainToEntity(Community community) {
         CommunityEntity entity = new CommunityEntity();
         entity.setId(community.getId());
         entity.setName(community.getName());

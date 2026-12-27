@@ -4,10 +4,12 @@ import com.planchella.domain.*;
 import com.planchella.entities.VoteEntity;
 import com.planchella.enums.MembershipType;
 import com.planchella.enums.VoteType;
-import com.planchella.repositories.events.IEventRepository;
+import com.planchella.mappers.EventMapper;
+import com.planchella.mappers.UserMapper;
+import com.planchella.repositories.events.EventRepository;
 import com.planchella.repositories.events.StarRepository;
 import com.planchella.repositories.events.VoteRepository;
-import com.planchella.repositories.users.IUserRepository;
+import com.planchella.repositories.users.UserRepository;
 import com.planchella.utils.IdGenerator;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
@@ -24,13 +26,14 @@ import com.planchella.entities.UserEntity;
 import com.planchella.entities.EventEntity;
 
 @Service
+@Transactional(readOnly = true)
 public class EventService {
 
     @PersistenceContext
     private EntityManager entityManager;
 
     @Autowired
-    private IEventRepository eventRepo;
+    private EventRepository eventRepo;
 
     @Autowired
     private StarRepository starRepo;
@@ -39,7 +42,7 @@ public class EventService {
     private VoteRepository voteRepo;
 
     @Autowired
-    private IUserRepository userRepo;
+    private UserRepository userRepo;
 
     @Autowired
     private AttachmentService attachmentService;
@@ -51,12 +54,15 @@ public class EventService {
     private CommunityService communityService;
 
     public Event getEvent(Long eventId) {
-        return eventRepo.getEvent(eventId);
+        return eventRepo.findById(eventId)
+                .map(EventMapper::entityToDomain)
+                .orElse(null);
     }
 
+    @Transactional
     public void updateEvent(Long eventId, Long userId, Event newEventData) {
-        User user = userRepo.getUser(userId);
-        Event event = eventRepo.getEvent(eventId);
+        User user = userRepo.findById(userId).map(UserMapper::entityToDomain).orElse(null);
+        Event event = getEvent(eventId);
         if (user == null || event == null || !Objects.equals(event.getAuthorId(), userId)) {
             throw new IllegalArgumentException("Event doesn't exist or the user doesn't have the authority to edit it");
         }
@@ -66,11 +72,12 @@ public class EventService {
                 throw new IllegalArgumentException("No attachment uploaded with that attachment ID");
         }
         event.updateByDelta(newEventData);
-        eventRepo.saveEvent(event);
+        eventRepo.save(EventMapper.domainToEntity(event, entityManager));
     }
 
+    @Transactional
     public void addEvent(Event event) {
-        User author = userRepo.getUser(event.getAuthorId());
+        User author = userRepo.findById(event.getAuthorId()).map(UserMapper::entityToDomain).orElse(null);
         Community community = communityService.getCommunity(event.getCommunityId());
 
         // Verify the author can post in the community
@@ -106,24 +113,24 @@ public class EventService {
             event.setLongitude(null);
         }
         System.out.println(event);
-        eventRepo.saveEvent(event);
+        eventRepo.save(EventMapper.domainToEntity(event, entityManager));
     }
 
+    @Transactional
     public void deleteEvent(Long eventId, Long userId) {
-        User user = userRepo.getUser(userId);
-        Event event = eventRepo.getEvent(eventId);
+        User user = userRepo.findById(userId).map(UserMapper::entityToDomain).orElse(null);
+        Event event = getEvent(eventId);
         if (user == null || event == null || !Objects.equals(event.getAuthorId(), userId)) {
             throw new IllegalArgumentException(
                     "Event doesn't exist or the user doesn't have the authority to delete it");
         }
-        eventRepo.deleteEvent(eventId);
+        eventRepo.deleteById(eventId);
     }
 
     @Transactional
     public void toggleStarEvent(Long eventId, Long userId) {
-        User user = userRepo.getUser(userId);
-        Event event = eventRepo.getEvent(eventId);
-        if (user == null || event == null) {
+        Event event = getEvent(eventId);
+        if (!userRepo.existsById(userId) || event == null) {
             throw new IllegalArgumentException("Event or User doesn't exist");
         }
 
@@ -140,9 +147,8 @@ public class EventService {
 
     @Transactional
     public void voteEvent(Long userId, Long eventId, VoteType voteType) {
-        User user = userRepo.getUser(userId);
-        Event event = eventRepo.getEvent(eventId);
-        if (user == null || event == null) {
+        Event event = getEvent(eventId);
+        if (!userRepo.existsById(userId) || event == null) {
             throw new IllegalArgumentException("Event or User doesn't exist");
         }
 
@@ -173,14 +179,13 @@ public class EventService {
         } else {
             event.setDownvoteCount(event.getDownvoteCount() + 1);
         }
-        eventRepo.saveEvent(event);
+        eventRepo.save(EventMapper.domainToEntity(event, entityManager));
     }
 
     @Transactional
     public void removeVoteEvent(Long userId, Long eventId) {
-        User user = userRepo.getUser(userId);
-        Event event = eventRepo.getEvent(eventId);
-        if (user == null || event == null) {
+        Event event = getEvent(eventId);
+        if (!userRepo.existsById(userId) || event == null) {
             throw new IllegalArgumentException("Event or User doesn't exist");
         }
 
@@ -193,7 +198,7 @@ public class EventService {
                 event.setDownvoteCount(event.getDownvoteCount() - 1);
             }
             voteRepo.deleteByUserIdAndEventId(userId, eventId);
-            eventRepo.saveEvent(event);
+            eventRepo.save(EventMapper.domainToEntity(event, entityManager));
         }
     }
 

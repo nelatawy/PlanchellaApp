@@ -3,12 +3,11 @@ package com.planchella.mappers;
 import com.planchella.DTOs.UserDTO;
 import com.planchella.domain.User;
 import com.planchella.entities.UserEntity;
-import org.hibernate.Session;
 
 
 public class UserMapper {
 
-    public static UserEntity domainToEntity(User user, Session session) {
+    public static UserEntity domainToEntity(User user) {
         UserEntity entity = new UserEntity();
         entity.setId(user.getId());
         entity.setName(user.getName());

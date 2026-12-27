@@ -8,7 +8,7 @@ import com.planchella.entities.EventEntity;
 import com.planchella.entities.UserEntity;
 import com.planchella.enums.EventSize;
 import com.planchella.enums.EventType;
-import org.hibernate.Session;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
@@ -25,16 +25,16 @@ public class EventMapperTest {
     @Test
     public void testDomainToEntitySetsBackReference() {
         // Arrange
-        Session session = Mockito.mock(Session.class);
+        EntityManager entityManager = Mockito.mock(EntityManager.class);
         UserEntity author = new UserEntity();
         author.setId(1L);
         CommunityEntity community = new CommunityEntity();
         community.setId(2L);
 
-        when(session.getReference(eq(UserEntity.class), any())).thenReturn(author);
-        when(session.getReference(eq(CommunityEntity.class), any())).thenReturn(community);
-        when(session.getReference(eq(AttachmentEntity.class), eq("att1"))).thenReturn(new AttachmentEntity());
-        when(session.getReference(eq(AttachmentEntity.class), eq("att2"))).thenReturn(new AttachmentEntity());
+        when(entityManager.getReference(eq(UserEntity.class), any())).thenReturn(author);
+        when(entityManager.getReference(eq(CommunityEntity.class), any())).thenReturn(community);
+        when(entityManager.getReference(eq(AttachmentEntity.class), eq("att1"))).thenReturn(new AttachmentEntity());
+        when(entityManager.getReference(eq(AttachmentEntity.class), eq("att2"))).thenReturn(new AttachmentEntity());
 
         List<AttachmentMetadata> attachments = new ArrayList<>();
         attachments.add(new AttachmentMetadata("att1", "file1.png", null, 100));
@@ -45,7 +45,7 @@ public class EventMapperTest {
         );
 
         // Act
-        EventEntity entity = EventMapper.domainToEntity(domainEvent, session);
+        EventEntity entity = EventMapper.domainToEntity(domainEvent, entityManager);
 
         // Assert
         assertNotNull(entity);

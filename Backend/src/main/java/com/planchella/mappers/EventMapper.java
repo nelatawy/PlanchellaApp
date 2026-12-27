@@ -6,19 +6,19 @@ import com.planchella.entities.AttachmentEntity;
 import com.planchella.entities.CommunityEntity;
 import com.planchella.entities.EventEntity;
 import com.planchella.entities.UserEntity;
-import org.hibernate.Session;
+import jakarta.persistence.EntityManager;
 
 import java.util.stream.Collectors;
 
 public class EventMapper {
 
-    public static EventEntity domainToEntity(Event event, Session session) {
+    public static EventEntity domainToEntity(Event event, EntityManager entityManager) {
         EventEntity e = new EventEntity();
 
         e.setId(event.getId());
         e.setDescription(event.getDescription());
-        e.setAuthor(session.getReference(UserEntity.class, event.getAuthorId()));
-        e.setCommunity(session.getReference(CommunityEntity.class, event.getCommunityId()));
+        e.setAuthor(entityManager.getReference(UserEntity.class, event.getAuthorId()));
+        e.setCommunity(entityManager.getReference(CommunityEntity.class, event.getCommunityId()));
         e.setTitle(event.getTitle());
         e.setCustomUrl(event.getCustomUrl());
         e.setCreationDate(event.getCreationDate());
@@ -40,7 +40,7 @@ public class EventMapper {
                     .map(att -> {
                         // Use getReference to avoid loading the full attachment
                         // and to tell Hibernate this record already exists.
-                        AttachmentEntity entity = session.getReference(AttachmentEntity.class, att.getId());
+                        AttachmentEntity entity = entityManager.getReference(AttachmentEntity.class, att.getId());
                         entity.setEvent(e); // Set the back-reference (owning side)
                         return entity;
                     })

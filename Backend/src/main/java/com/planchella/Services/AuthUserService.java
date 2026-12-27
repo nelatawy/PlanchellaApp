@@ -2,7 +2,8 @@ package com.planchella.Services;
 
 import com.planchella.domain.User;
 import com.planchella.enums.AuthProvider;
-import com.planchella.repositories.users.DBUserRepository;
+import com.planchella.mappers.UserMapper;
+import com.planchella.repositories.users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -34,7 +35,7 @@ public class AuthUserService {
     private AuthUserRepository authRepo;
 
     @Autowired
-    private DBUserRepository userRepo;
+    private UserRepository userRepo;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
 
@@ -68,7 +69,7 @@ public class AuthUserService {
         // Generate and set ID for the domain User entity
         userData.setId(IdGenerator.generateId());
 
-        Long id = userRepo.saveUser(userData);
+        Long id = userRepo.save(UserMapper.domainToEntity(userData)).getId();
         System.out.println("User saved with ID: " + id);
 
         // modify the data inside authData and return it
@@ -84,6 +85,7 @@ public class AuthUserService {
         return authData;
     }
 
+    @Transactional(readOnly = true)
     public Map<String, String> verify(AuthUserEntity user) {
         Authentication authentication = authManager
                 .authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
@@ -104,6 +106,7 @@ public class AuthUserService {
         }
     }
 
+    @Transactional
     public Map<String, String> verifyGoogleAuth(String token) throws Exception {
         System.out.println(CLIENT_ID);
         GoogleIdToken idToken = verifier.verify(token);
@@ -123,7 +126,9 @@ public class AuthUserService {
             throw new Exception("User not found with this Google token");
 
         if (authUserData.getProviderId().equals(googleId) && emailVerified) {
-            User userData = userRepo.getUser(authUserData.getUserId());
+            User userData = userRepo.findById(authUserData.getUserId())
+                    .map(UserMapper::entityToDomain)
+                    .orElse(null);
             userData.setEmail(email);
             userData.setName(name);
             userData.setPicUrl(picture);
@@ -139,6 +144,7 @@ public class AuthUserService {
         }
     }
 
+    @Transactional
     public String registerGoogleAuth(String token) throws Exception {
 
         GoogleIdToken idToken = verifier.verify(token);
@@ -168,7 +174,7 @@ public class AuthUserService {
         userData.setName(name);
         userData.setPicUrl(picture);
         userData.setId(IdGenerator.generateId()); // Generate ID for User
-        Long id = userRepo.saveUser(userData);
+        Long id = userRepo.save(UserMapper.domainToEntity(userData)).getId();
 
         AuthUserEntity authUserData = new AuthUserEntity();
         authUserData.setId(IdGenerator.generateId()); // Generate ID for AuthUserEntity

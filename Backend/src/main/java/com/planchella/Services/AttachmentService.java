@@ -7,6 +7,7 @@ import com.planchella.repositories.attachments.AttachmentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.InputStream;
 import java.util.*;
@@ -43,6 +44,7 @@ public class AttachmentService {
         }
     }
 
+    @Transactional
     public AttachmentMetadata saveAttachment(String id, MimeType mimeType, String fileName, InputStream inputStream) {
         if (!isValidAttachmentId(id))
             return null;
@@ -61,6 +63,7 @@ public class AttachmentService {
         return attachmentMetadata;
     }
 
+    @Transactional
     public AttachmentMetadata saveAttachment(MimeType mimeType, String fileName, InputStream inputStream) {
         AttachmentMetadata attachmentMetadata = new AttachmentMetadata();
         String id = this.generateAttachmentId(false);
@@ -82,6 +85,7 @@ public class AttachmentService {
         return attachmentRepository.getAttachmentStream(attachment_id);
     }
 
+    @Transactional(readOnly = true)
     public AttachmentMetadata getAttachmentMetadata(String attachment_id) {
         return AttachmentMapper.entityToDomain(attachmentRepository.getAttachmentMetadata(attachment_id));
     }
@@ -99,6 +103,7 @@ public class AttachmentService {
         return generatedIds.containsKey(id) && (new Date().before(generatedIds.get(id)));
     }
 
+    @Transactional(readOnly = true)
     public boolean isAcknowledged(String attachment_id) {
         return acknowledged.containsKey(attachment_id) || attachmentRepository.attachmentExists(attachment_id);
     }

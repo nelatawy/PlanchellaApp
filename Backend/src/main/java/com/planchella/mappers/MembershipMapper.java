@@ -4,15 +4,15 @@ import com.planchella.domain.Membership;
 import com.planchella.entities.CommunityEntity;
 import com.planchella.entities.MembershipEntity;
 import com.planchella.entities.UserEntity;
-import org.hibernate.Session;
+import jakarta.persistence.EntityManager;
 
 public class MembershipMapper {
 
-    public static MembershipEntity domainToEntity(Membership membership, Session session) {
+    public static MembershipEntity domainToEntity(Membership membership, EntityManager entityManager) {
         MembershipEntity e = new MembershipEntity();
         e.setId(membership.getId());
-        e.setCommunity(session.getReference(CommunityEntity.class, membership.getCommunityId()));
-        e.setUser(session.getReference(UserEntity.class, membership.getUserId()));
+        e.setCommunity(entityManager.getReference(CommunityEntity.class, membership.getCommunityId()));
+        e.setUser(entityManager.getReference(UserEntity.class, membership.getUserId()));
         e.setType(membership.getType());
         return e;
     }

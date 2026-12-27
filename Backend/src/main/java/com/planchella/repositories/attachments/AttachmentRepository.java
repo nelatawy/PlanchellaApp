@@ -1,19 +1,14 @@
 package com.planchella.repositories.attachments;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.planchella.domain.AttachmentMetadata;
 import com.planchella.encryption.EncryptedInputStream;
 import com.planchella.encryption.EncryptedOutputStream;
 import com.planchella.entities.AttachmentEntity;
 import com.planchella.enums.MimeType;
-import com.planchella.mappers.AttachmentMapper;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -27,13 +22,7 @@ public class AttachmentRepository {
     private String attachmentRoot;
 
     @Autowired
-    private ObjectMapper objectMapper;
-
-    SessionFactory sessionFactory;
-
-    public AttachmentRepository() {
-        this.sessionFactory = com.planchella.Configs.HibernateUtil.getSessionFactory();
-    }
+    private AttachmentMetadataRepository metadataRepository;
 
     public Long saveAttachment(String id, InputStream in) {
         long size = 0L;
@@ -111,22 +100,9 @@ public class AttachmentRepository {
      * 
      * @param data the attachment's metadata
      */
+    @Transactional
     public void saveAttachmentMetadata(AttachmentEntity data) {
-        try {
-            Session session = this.sessionFactory.openSession();
-            Transaction tx = session.beginTransaction();
-            if (session.get(AttachmentEntity.class, data.getId()) == null) {
-                session.persist(data);
-            } else {
-                session.merge(data);
-            }
-            tx.commit();
-            session.close();
-        } catch (Exception e) {
-            System.err.println("Error while trying to save the attachment metadata" + e.getMessage());
-            return;
-        }
-
+        metadataRepository.save(data);
     }
 
     /**
@@ -135,18 +111,9 @@ public class AttachmentRepository {
      * @param attachmentId the id of the required attachment
      * @return the attachment entity
      */
-
+    @Transactional(readOnly = true)
     public AttachmentEntity getAttachmentMetadata(String attachmentId) {
-        try {
-            Session session = sessionFactory.openSession();
-            AttachmentEntity attachmentEntity = session.get(AttachmentEntity.class,
-                    attachmentId);
-            session.close();
-            return attachmentEntity;
-        } catch (Exception e) {
-            System.err.println("Error while trying to find the attachment");
-            return null;
-        }
+        return metadataRepository.findById(attachmentId).orElse(null);
     }
 
     /**
@@ -155,19 +122,9 @@ public class AttachmentRepository {
      * @param attachmentId the id of the required attachment
      * @return a boolean indicating whether the attachment exists
      */
-
+    @Transactional(readOnly = true)
     public boolean attachmentExists(String attachmentId) {
-        try {
-            Session session = sessionFactory.openSession();
-            AttachmentEntity attachmentEntity = session.get(AttachmentEntity.class, attachmentId);
-            boolean exists = (attachmentEntity != null);
-            session.close();
-            return exists;
-        } catch (Exception e) {
-            System.err.println("Error while trying to find the attachment");
-            return false;
-        }
-
+        return metadataRepository.existsById(attachmentId);
     }
 
 }

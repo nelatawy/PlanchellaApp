@@ -4,8 +4,11 @@ import com.planchella.domain.Community;
 import com.planchella.domain.Membership;
 import com.planchella.domain.User;
 import com.planchella.enums.MembershipType;
-import com.planchella.repositories.memberships.IMembershipRepository;
+import com.planchella.mappers.MembershipMapper;
+import com.planchella.repositories.memberships.MembershipRepository;
 import com.planchella.utils.IdGenerator;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,21 +18,29 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional(readOnly = true)
 public class MembershipService {
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     @Autowired
-    private IMembershipRepository membershipRepository;
+    private MembershipRepository membershipRepository;
 
     // Service-layer caching - survives across object instances
     private final ConcurrentHashMap<Long, List<Membership>> userMembershipsCache = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Long, List<Membership>> communityMembershipsCache = new ConcurrentHashMap<>();
 
     public Membership getMembership(Long membershipId) {
-        return membershipRepository.getMembership(membershipId);
+        return membershipRepository.findById(membershipId)
+                .map(MembershipMapper::entityToDomain)
+                .orElse(null);
     }
 
     public Membership getMembership(Long userId, Long communityId) {
-        return membershipRepository.getMembership(userId, communityId);
+        return membershipRepository.findFirstByUserIdAndCommunityId(userId, communityId)
+                .map(MembershipMapper::entityToDomain)
+                .orElse(null);
     }
 
     /**
@@ -40,7 +51,9 @@ public class MembershipService {
             throw new IllegalArgumentException("User cannot be null");
         }
         return userMembershipsCache.computeIfAbsent(user.getId(),
-                userId -> membershipRepository.getMembershipsByUser(userId));
+                userId -> membershipRepository.findByUserId(userId).stream()
+                        .map(MembershipMapper::entityToDomain)
+                        .collect(Collectors.toList()));
     }
 
     /**
@@ -51,7 +64,9 @@ public class MembershipService {
             throw new IllegalArgumentException("Community cannot be null");
         }
         return communityMembershipsCache.computeIfAbsent(community.getId(),
-                communityId -> membershipRepository.getMembershipsByCommunity(communityId));
+                communityId -> membershipRepository.findByCommunityId(communityId).stream()
+                        .map(MembershipMapper::entityToDomain)
+                        .collect(Collectors.toList()));
     }
 
     /**
@@ -62,7 +77,7 @@ public class MembershipService {
             return 0L;
         }
         // This will use the cache if available
-        return (long) membershipRepository.getMembershipsByCommunity(communityId).size();
+        return (long) membershipRepository.findByCommunityId(communityId).size();
     }
 
     /**
@@ -105,14 +120,15 @@ public class MembershipService {
         saveMembership(membership);
     }
 
+    @Transactional
     public void removeMembership(Membership membership) {
-        membershipRepository.deleteMembership(membership);
+        membershipRepository.deleteById(membership.getId());
         invalidateUserCache(membership.getUserId());
         invalidateCommunityCache(membership.getCommunityId());
     }
 
     private void saveMembership(Membership membership) {
-        membershipRepository.saveMembership(membership);
+        membershipRepository.save(MembershipMapper.domainToEntity(membership, entityManager));
         invalidateUserCache(membership.getUserId());
         invalidateCommunityCache(membership.getCommunityId());
     }
