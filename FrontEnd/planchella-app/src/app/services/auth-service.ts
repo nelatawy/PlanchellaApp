@@ -11,7 +11,7 @@ class signInResponse {
   providedIn: "root"
 })
 export class AuthService {
-  private baseUrl = "http://localhost:8080/account";
+  private baseUrl = "http://localhost:8080/api/v1/account";
 
   private registerUrl = this.baseUrl + "/register";
   private loginUrl = this.baseUrl + "/login";
@@ -37,9 +37,13 @@ export class AuthService {
 
     try {
       const result = await firstValueFrom(
-        this.http.post(this.registerUrl, data)
+        this.http.post<signInResponse>(this.registerUrl, data)
       );
-      console.log("registration complete", result);
+      if (result && result.token) {
+        localStorage.setItem("authToken", result.token);
+        localStorage.setItem("userId", String(result.userId));
+        localStorage.setItem("isAuthenticated", String(true));
+      }
       return true;
     } catch (err) {
       console.error("error while trying to register", err);
@@ -93,10 +97,13 @@ export class AuthService {
 
     try {
       const result = await firstValueFrom(
-        this.http.post(this.googleRegisterUrl, response.credential, { responseType: 'text' })
+        this.http.post<signInResponse>(this.googleRegisterUrl, response.credential)
       );
-
-      console.log("registration complete", result);
+      if (result && result.token) {
+        localStorage.setItem("authToken", result.token);
+        localStorage.setItem("userId", String(result.userId));
+        localStorage.setItem("isAuthenticated", String(true));
+      }
       return true;
     } catch (err) {
       console.error("error while trying to register", err);

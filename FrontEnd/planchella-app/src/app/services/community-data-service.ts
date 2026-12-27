@@ -6,7 +6,7 @@ import { EventData } from '../models/event-data';
 
 @Injectable({ providedIn: "root" })
 export class CommunityDataService {
-  private apiUrl = 'http://localhost:8080/api/community';
+  private apiUrl = 'http://localhost:8080/api/v1/community';
   private cache: Map<string, CommunityData> = new Map();
 
   constructor(private http: HttpClient) { }
@@ -105,7 +105,7 @@ export class CommunityDataService {
   async joinCommunity(communityId: number, type: 'guest' | 'member' = 'member'): Promise<void> {
     try {
       await firstValueFrom(
-        this.http.post(`http://localhost:8080/api/memberships/join/${communityId}/${type}`, {}, {
+        this.http.post(`http://localhost:8080/api/v1/memberships/join/${communityId}/${type}`, {}, {
           headers: this.getHeaders()
         })
       );
@@ -119,7 +119,7 @@ export class CommunityDataService {
   async leaveCommunity(communityId: number): Promise<void> {
     try {
       await firstValueFrom(
-        this.http.post(`http://localhost:8080/api/memberships/leave/${communityId}`, {}, {
+        this.http.post(`http://localhost:8080/api/v1/memberships/leave/${communityId}`, {}, {
           headers: this.getHeaders()
         })
       );

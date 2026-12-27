@@ -73,9 +73,9 @@ export class EventCard implements OnInit, OnChanges {
       this.star = this.displayData.event.isStarred || false;
 
       // Set initial vote state based on event data
-      if (this.displayData.event.isUpvoted) {
+      if (this.displayData.event.voteType === 'UPVOTE') {
         this.userVoteState = 'upvote';
-      } else if (this.displayData.event.isDownVoted) {
+      } else if (this.displayData.event.voteType === 'DOWNVOTE') {
         this.userVoteState = 'downvote';
       } else {
         this.userVoteState = 'none';

@@ -10,7 +10,7 @@ import { Membership } from '../models/membership';
   providedIn: 'root',
 })
 export class UserDataService {
-  private baseUrl = 'http://localhost:8080/api/users';
+  private baseUrl = 'http://localhost:8080/api/v1/users';
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');

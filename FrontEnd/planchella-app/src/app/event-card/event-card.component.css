@@ -1,6 +1,7 @@
 :host {
   flex: 1;
   perspective: 1500px;
+  cursor: pointer;
 }
 
 .top-bar,

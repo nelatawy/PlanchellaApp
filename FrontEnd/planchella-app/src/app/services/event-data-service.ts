@@ -5,7 +5,7 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: "root" })
 export class EventDataService {
-  private apiUrl = 'http://localhost:8080/api/event';
+  private apiUrl = 'http://localhost:8080/api/v1/event';
 
   constructor(private http: HttpClient) { }
 

@@ -7,7 +7,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
    */
 
   // Don't add token to public auth endpoints (login, register, etc.) (they don't need the token)
-  const publicEndpoints = ['/account/login', '/account/register', '/account/auth/google'];
+  const publicEndpoints = ['/api/v1/account/login', '/api/v1/account/register', '/api/v1/account/auth/google'];
   
   const isPublicEndpoint = publicEndpoints.some(endpoint => req.url.includes(endpoint));
   

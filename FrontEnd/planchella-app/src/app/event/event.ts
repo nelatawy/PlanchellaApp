@@ -145,9 +145,9 @@ export class EventComponent implements OnInit, OnDestroy {
         this.displayData = { event, author };
 
         // Initialize vote and star state from event data
-        if (event.isUpvoted) {
+        if (event.voteType === 'UPVOTE') {
           this.userVoteState = 'upvote';
-        } else if (event.isDownVoted) {
+        } else if (event.voteType === 'DOWNVOTE') {
           this.userVoteState = 'downvote';
         } else {
           this.userVoteState = 'none';

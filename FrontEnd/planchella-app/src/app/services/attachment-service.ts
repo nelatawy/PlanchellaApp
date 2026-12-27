@@ -18,8 +18,8 @@ export interface UploadProgress {
   providedIn: 'root',
 })
 export class AttachmentService {
-  private attachment_id_url: string = 'http://localhost:8080/api/attachments/ids';
-  private attachment_access_url: string = 'http://localhost:8080/api/attachments';
+  private attachment_id_url: string = 'http://localhost:8080/api/v1/attachments/ids';
+  private attachment_access_url: string = 'http://localhost:8080/api/v1/attachments';
 
   private getHeaders(): HttpHeaders {
     const token = localStorage.getItem('authToken');
