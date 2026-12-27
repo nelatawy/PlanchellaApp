@@ -13,6 +13,7 @@ import com.planchella.user.repository.UserRepository;
 import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
 import com.planchella.shared.util.Requires;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @Transactional(readOnly = true)
 public class UserService {
@@ -168,7 +170,7 @@ public class UserService {
 
             googleIntegrations.sendEmail(user.getEmail(), "Planchella : " + event.getTitle(), bodyContent, icsString);
         } catch (Exception e) {
-            System.err.println(e.getMessage());
+            log.error("Failed to send event email to userId={}, eventId={}", userId, eventId, e);
         }
     }
 

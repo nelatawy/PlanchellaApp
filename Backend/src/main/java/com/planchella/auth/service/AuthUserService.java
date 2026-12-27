@@ -15,16 +15,19 @@ import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.client.json.gson.GsonFactory;
 import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken;
 import java.util.Collections;
-import java.util.Map;
 
+import com.planchella.auth.dto.AuthRequest;
+import com.planchella.auth.dto.TokenResponse;
 import com.planchella.auth.entity.AuthUserEntity;
 import com.planchella.auth.repository.AuthUserRepository;
 import com.planchella.shared.exception.ApiException;
 import com.planchella.shared.util.IdGenerator;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
+@Slf4j
 @Service
 public class AuthUserService {
 
@@ -57,64 +60,48 @@ public class AuthUserService {
     }
 
     @Transactional
-    public AuthUserEntity register(AuthUserEntity authData) {
-        System.out.println("Lord have mercy");
-        System.out.println("=== REGISTRATION START ===");
-        System.out.println("Username: " + authData.getUsername());
-        System.out.println("Email: " + authData.getEmail());
+    public TokenResponse register(AuthRequest request) {
+        log.debug("Registering user username={}, email={}", request.username(), request.email());
 
         UserEntity userData = new UserEntity();
-        userData.setName(authData.getUsername());
-
-        userData.setAccountUrl("http://localhost:4200/account/" + authData.getUsername()); // We should let the frontend
-                                                                                           // not accept any spaces in
-                                                                                           // the username
-        userData.setPicUrl("https://ui-avatars.com/api/?name=" + authData.getUsername());
-
-        userData.setEmail(authData.getEmail());
-
-        // Generate and set ID for the UserEntity
+        userData.setName(request.username());
+        userData.setAccountUrl("http://localhost:4200/account/" + request.username());
+        userData.setPicUrl("https://ui-avatars.com/api/?name=" + request.username());
+        userData.setEmail(request.email());
         userData.setId(IdGenerator.generateId());
 
         Long id = userRepo.save(userData).getId();
-        System.out.println("User saved with ID: " + id);
+        log.debug("User saved with ID: {}", id);
 
-        // modify the data inside authData and return it
-        authData.setId(IdGenerator.generateId()); // Generate ID for AuthUserEntity
-        authData.setPassword(encoder.encode(authData.getPassword()));
+        AuthUserEntity authData = new AuthUserEntity();
+        authData.setId(IdGenerator.generateId());
+        authData.setUsername(request.username());
+        authData.setEmail(request.email());
+        authData.setPassword(encoder.encode(request.password()));
         authData.setProvider(AuthProvider.LOCAL);
         authData.setProviderId(null);
         authData.setUserId(id);
 
         authRepo.save(authData);
-        System.out.println("AuthUser saved - username: " + authData.getUsername());
-        System.out.println("=== REGISTRATION END ===");
-        return authData;
+        log.debug("AuthUser saved username={}", authData.getUsername());
+        return new TokenResponse(jwtService.generateToken(String.valueOf(id)), String.valueOf(id));
     }
 
     @Transactional(readOnly = true)
-    public Map<String, String> verify(AuthUserEntity user) {
+    public TokenResponse verify(AuthRequest request) {
         Authentication authentication = authManager
-                .authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+                .authenticate(new UsernamePasswordAuthenticationToken(request.username(), request.password()));
 
-        if (authentication.isAuthenticated()) {
-            AuthUserEntity fullAuthUser = authRepo.findByUsername(user.getUsername());
-            Map<String, String> result = new java.util.HashMap<>();
-            // Use userId as the universal identifier for JWT sub claim
-            result.put("token", jwtService.generateToken(String.valueOf(fullAuthUser.getUserId())));
-
-            if (fullAuthUser != null) {
-                result.put("userId", String.valueOf(fullAuthUser.getUserId()));
-            }
-
-            return result;
-        } else {
-            return Collections.emptyMap();
+        if (!authentication.isAuthenticated()) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
+        AuthUserEntity fullAuthUser = authRepo.findByUsername(request.username());
+        String userId = String.valueOf(fullAuthUser.getUserId());
+        return new TokenResponse(jwtService.generateToken(userId), userId);
     }
 
     @Transactional
-    public Map<String, String> verifyGoogleAuth(String token) {
+    public TokenResponse verifyGoogleAuth(String token) {
         GoogleIdToken idToken;
         try {
             idToken = verifier.verify(token);
@@ -146,16 +133,14 @@ public class AuthUserService {
                 userData.setPicUrl(picture);
             }
 
-            Map<String, String> result = new java.util.HashMap<>();
-            result.put("token", jwtService.generateToken(String.valueOf(authUserData.getUserId())));
-            result.put("userId", String.valueOf(authUserData.getUserId()));
-            return result;
+            String userId = String.valueOf(authUserData.getUserId());
+            return new TokenResponse(jwtService.generateToken(userId), userId);
         }
         throw new ApiException(HttpStatus.UNAUTHORIZED, "Email is not verified or doesn't match");
     }
 
     @Transactional
-    public String registerGoogleAuth(String token) {
+    public TokenResponse registerGoogleAuth(String token) {
         GoogleIdToken idToken;
         try {
             idToken = verifier.verify(token);
@@ -202,8 +187,7 @@ public class AuthUserService {
 
         authRepo.save(authUserData);
 
-        // Generate token using userId as the subject
-        return jwtService.generateToken(String.valueOf(id));
-
+        String userId = String.valueOf(id);
+        return new TokenResponse(jwtService.generateToken(userId), userId);
     }
 }

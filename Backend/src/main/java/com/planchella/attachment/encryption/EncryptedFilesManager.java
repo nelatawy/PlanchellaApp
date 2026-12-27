@@ -3,6 +3,8 @@ package com.planchella.attachment.encryption;
 import io.github.cdimascio.dotenv.Dotenv;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import lombok.extern.slf4j.Slf4j;
+
 import javax.crypto.Cipher;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.GCMParameterSpec;
@@ -15,6 +17,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 public class EncryptedFilesManager {
 
     private final Cipher cipher;
@@ -25,14 +28,14 @@ public class EncryptedFilesManager {
     public EncryptedFilesManager (boolean enabled){
         this.enabled = enabled;
         this.objectMapper = new ObjectMapper();
-//        System.out.println("Starting encrypted file manager");
+        log.debug("Starting encrypted file manager");
         try {
             Dotenv dotenv = Dotenv.load();
             byte[] secretKey = Base64.getDecoder().decode(dotenv.get("ENCRYPTION_SECRET"));
             this.cipher = Cipher.getInstance("AES/GCM/NoPadding");
             this.secretKeySpec = new SecretKeySpec(secretKey, "AES");
         }catch (NoSuchAlgorithmException | NoSuchPaddingException e) {
-            System.err.println("Error starting file manager");
+            log.error("Error starting file manager", e);
             throw new RuntimeException(e);
         }
     }

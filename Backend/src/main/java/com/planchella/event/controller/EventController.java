@@ -5,11 +5,10 @@ import com.planchella.event.dto.EventDTO;
 import com.planchella.event.enums.VoteType;
 import com.planchella.event.service.EventService;
 import com.planchella.event.service.UserSpecificEventService;
+import com.planchella.shared.dto.MessageResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/event")
@@ -27,52 +26,52 @@ public class EventController {
     }
 
     @PatchMapping("/{event_id}")
-    public Map<String, String> updateEvent(@PathVariable Long event_id, @RequestBody EventDTO data,
+    public MessageResponse updateEvent(@PathVariable Long event_id, @RequestBody EventDTO data,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.updateEvent(event_id, principal.getUserId(), data);
-        return Map.of("message", "updated event successfully");
+        return new MessageResponse("updated event successfully");
     }
 
     @PutMapping
-    public Map<String, String> addEvent(@RequestBody EventDTO data,
+    public MessageResponse addEvent(@RequestBody EventDTO data,
             @AuthenticationPrincipal UserPrincipal principal) {
         data.authorId = principal.getUserId();
         eventService.addEvent(data);
-        return Map.of("message", "added event successfully");
+        return new MessageResponse("added event successfully");
     }
 
     @DeleteMapping("/{event_id}")
-    public Map<String, String> deleteEvent(@PathVariable Long event_id,
+    public MessageResponse deleteEvent(@PathVariable Long event_id,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.deleteEvent(event_id, principal.getUserId());
-        return Map.of("message", "deleted event successfully");
+        return new MessageResponse("deleted event successfully");
     }
 
     @PostMapping("/{event_id}/upvote")
-    public Map<String, String> upvoteEvent(@PathVariable Long event_id,
+    public MessageResponse upvoteEvent(@PathVariable Long event_id,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.voteEvent(principal.getUserId(), event_id, VoteType.UPVOTE);
-        return Map.of("message", "vote event successfully");
+        return new MessageResponse("vote event successfully");
     }
 
     @PostMapping("/{event_id}/downvote")
-    public Map<String, String> downvoteEvent(@PathVariable Long event_id,
+    public MessageResponse downvoteEvent(@PathVariable Long event_id,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.voteEvent(principal.getUserId(), event_id, VoteType.DOWNVOTE);
-        return Map.of("message", "vote event successfully");
+        return new MessageResponse("vote event successfully");
     }
 
     @PostMapping("/{event_id}/unvote")
-    public Map<String, String> unvoteEvent(@PathVariable Long event_id,
+    public MessageResponse unvoteEvent(@PathVariable Long event_id,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.removeVoteEvent(principal.getUserId(), event_id);
-        return Map.of("message", "vote event successfully");
+        return new MessageResponse("vote event successfully");
     }
 
     @PostMapping("/{event_id}/star")
-    public Map<String, String> starEvent(@PathVariable Long event_id,
+    public MessageResponse starEvent(@PathVariable Long event_id,
             @AuthenticationPrincipal UserPrincipal principal) {
         eventService.toggleStarEvent(event_id, principal.getUserId());
-        return Map.of("message", "star event successfully");
+        return new MessageResponse("star event successfully");
     }
 }

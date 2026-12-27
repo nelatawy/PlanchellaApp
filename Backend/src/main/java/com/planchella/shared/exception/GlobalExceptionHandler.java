@@ -1,5 +1,6 @@
 package com.planchella.shared.exception;
 
+import com.planchella.shared.dto.MessageResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,7 +9,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.io.IOException;
-import java.util.Map;
 import java.util.NoSuchElementException;
 
 @Slf4j
@@ -16,39 +16,39 @@ import java.util.NoSuchElementException;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
-    public ResponseEntity<Map<String, String>> handleApiException(ApiException ex) {
+    public ResponseEntity<MessageResponse> handleApiException(ApiException ex) {
         return ResponseEntity.status(ex.getStatus())
-                .body(Map.of("message", ex.getMessage()));
+                .body(new MessageResponse(ex.getMessage()));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalArgument(IllegalArgumentException ex) {
+    public ResponseEntity<MessageResponse> handleIllegalArgument(IllegalArgumentException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(Map.of("message", ex.getMessage()));
+                .body(new MessageResponse(ex.getMessage()));
     }
 
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<Map<String, String>> handleIllegalState(IllegalStateException ex) {
+    public ResponseEntity<MessageResponse> handleIllegalState(IllegalStateException ex) {
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                .body(Map.of("message", ex.getMessage()));
+                .body(new MessageResponse(ex.getMessage()));
     }
 
     @ExceptionHandler({NoSuchElementException.class, IOException.class})
-    public ResponseEntity<Map<String, String>> handleNotFound(Exception ex) {
+    public ResponseEntity<MessageResponse> handleNotFound(Exception ex) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(Map.of("message", ex.getMessage() != null ? ex.getMessage() : "Resource not found"));
+                .body(new MessageResponse(ex.getMessage() != null ? ex.getMessage() : "Resource not found"));
     }
 
     @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<Map<String, String>> handleAuth(AuthenticationException ex) {
+    public ResponseEntity<MessageResponse> handleAuth(AuthenticationException ex) {
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                .body(Map.of("message", ex.getMessage()));
+                .body(new MessageResponse(ex.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, String>> handleGeneric(Exception ex) {
+    public ResponseEntity<MessageResponse> handleGeneric(Exception ex) {
         log.error("Unhandled exception", ex);
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(Map.of("message", ex.getMessage() != null ? ex.getMessage() : "Internal server error"));
+                .body(new MessageResponse(ex.getMessage() != null ? ex.getMessage() : "Internal server error"));
     }
 }

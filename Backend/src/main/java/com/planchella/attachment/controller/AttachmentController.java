@@ -2,6 +2,7 @@ package com.planchella.attachment.controller;
 
 
 import com.planchella.attachment.dto.AttachmentDTO;
+import com.planchella.attachment.dto.AttachmentIdResponse;
 import com.planchella.attachment.enums.MimeType;
 import com.planchella.attachment.service.AttachmentService;
 import com.planchella.shared.exception.ApiException;
@@ -13,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/attachments")
@@ -24,8 +24,8 @@ public class AttachmentController {
     AttachmentService attachmentService;
 
     @GetMapping("/ids")
-    public Map<String, String> getValidAttachmentId() {
-        return Map.of("id", attachmentService.generateAttachmentId(true));
+    public AttachmentIdResponse getValidAttachmentId() {
+        return new AttachmentIdResponse(attachmentService.generateAttachmentId(true));
     }
 
     @GetMapping("/{attachment_id}")

@@ -33,7 +33,7 @@ public class AttachmentRepository {
                 size = in.transferTo(out);
             }
         } catch (Exception e) {
-            System.err.println("Error saving attachment to file" + e.getMessage());
+            log.error("Error saving attachment to file", e);
         }
         return size;
     }
@@ -52,7 +52,7 @@ public class AttachmentRepository {
                 return new FileInputStream(path.toFile());
             }
         } catch (Exception e) {
-            System.err.println("Error getting attachment stream" + e.getMessage());
+            log.error("Error getting attachment stream", e);
         }
         return null;
     }
