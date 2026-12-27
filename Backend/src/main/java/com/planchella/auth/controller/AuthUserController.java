@@ -2,9 +2,7 @@ package com.planchella.auth.controller;
 
 import com.planchella.auth.entity.AuthUserEntity;
 import com.planchella.auth.service.AuthUserService;
-import com.planchella.shared.exception.ApiException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -27,16 +25,12 @@ public class AuthUserController {
     }
 
     @PostMapping("/auth/google/register")
-    public String handleGoogleAuthRegister(@RequestBody String token) throws Exception {
+    public String handleGoogleAuthRegister(@RequestBody String token) {
         return service.registerGoogleAuth(token);
     }
 
     @PostMapping("/auth/google/login")
     public Map<String, String> handleGoogleAuthLogin(@RequestBody String token) {
-        try {
-            return service.verifyGoogleAuth(token);
-        } catch (Exception e) {
-            throw new ApiException(HttpStatus.UNAUTHORIZED, e.getMessage());
-        }
+        return service.verifyGoogleAuth(token);
     }
 }

@@ -59,13 +59,6 @@ public class CommunityController {
     @DeleteMapping("/{community_id}")
     public void deleteCommunity(@PathVariable Long community_id, @RequestHeader("Authorization") String authHeader) {
         Long userId = authHelper.extractUserId(authHeader);
-        System.out.println(userId);
         this.communityService.deleteCommunity(community_id, userId);
     }
-
-    // @GetMapping("/{community_id}/events")
-    // public List<EventDTO> getEvents(@PathVariable Long community_id,
-    // @RequestParam int count){
-    //
-    // }
 }

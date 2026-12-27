@@ -1,0 +1,19 @@
+# Credentials & secrets
+*.env
+.env*
+client_secret*.json
+tokens/
+StoredCredential
+
+# Build outputs & runtime data
+target/
+*.class
+Backend/data/
+
+# Logs
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store

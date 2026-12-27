@@ -58,44 +58,6 @@ public class AttachmentRepository {
     }
 
     /**
-     * Support for File-System based metadata storing
-     */
-
-    // public void saveAttachmentMetadata(AttachmentMetadata data){
-    // try {
-    // Path path = Path.of(attachmentRoot, data.getId() + ".json");
-    // String strData = objectMapper.writeValueAsString(data);
-    // Files.writeString(path, strData, StandardCharsets.UTF_8);
-    // }catch(Exception e){
-    // System.err.println("Error saving attachment metadata to file" +
-    // e.getMessage());
-    // }
-    //
-    // }
-    //
-    // public AttachmentMetadata getAttachmentMetadata(String attachmentId){
-    // Path dir = Path.of(attachmentRoot, attachmentId + ".json");
-    // try {
-    // return objectMapper.readValue(dir.toFile(), AttachmentMetadata.class);
-    // } catch (Exception e) {
-    // System.err.println("Error getting attachment metadata" + e.getMessage());
-    // }
-    // return null;
-    // }
-
-    //
-    // public boolean attachmentExists(String attachmentId) {
-    // try {
-    // Path path = Paths.get(attachmentRoot, attachmentId + ".json");
-    // return path.toFile().exists();
-    // } catch (Exception e) {
-    // System.err.println("Error getting attachment stream" + e.getMessage());
-    // return false;
-    // }
-    //
-    // }
-
-    /**
      * Support for DB-based metadata storing
      * 
      * @param data the attachment's metadata

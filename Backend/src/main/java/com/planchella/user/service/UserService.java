@@ -14,6 +14,7 @@ import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
 import com.planchella.shared.util.Requires;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -49,6 +50,9 @@ public class UserService {
 
     @Autowired
     private Requires requires;
+
+    @Value("${geoapify.api-key}")
+    private String geoapifyKey;
 
     public UserEntity getUser(Long userId) {
         return requires.requiresUser(userId);
@@ -105,7 +109,6 @@ public class UserService {
         String eventTimeHtml = Files
                 .readString(Path.of(ClassLoader.getSystemResource("static/email_time_snippet.html").getPath()));
 
-        String geoapifyKey = "ec4ccd53f12b439f8a36fb6fe8b739a5";
         String formattedCreationDate = com.planchella.shared.util.DateUtils.formatIsoDate(event.getCreationDate());
 
         String bodyContent = htmlBase

@@ -19,7 +19,11 @@ import java.util.Map;
 
 import com.planchella.auth.entity.AuthUserEntity;
 import com.planchella.auth.repository.AuthUserRepository;
+import com.planchella.shared.exception.ApiException;
 import com.planchella.shared.util.IdGenerator;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 
 @Service
 public class AuthUserService {
@@ -38,15 +42,19 @@ public class AuthUserService {
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
 
-    // @Value("${spring.security.oauth2.client.registration.google.client-id}")
+    @Value("${spring.security.oauth2.client.registration.google.client-id}")
+    private String clientId;
 
-    private String CLIENT_ID = "493505072228-l3nc8pvhbqjanr5gvmhepv4havsrr47u.apps.googleusercontent.com";
+    private GoogleIdTokenVerifier verifier;
 
-    private final GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(
-            new NetHttpTransport(),
-            GsonFactory.getDefaultInstance())
-            .setAudience(Collections.singletonList(CLIENT_ID))
-            .build();
+    @PostConstruct
+    void initVerifier() {
+        this.verifier = new GoogleIdTokenVerifier.Builder(
+                new NetHttpTransport(),
+                GsonFactory.getDefaultInstance())
+                .setAudience(Collections.singletonList(clientId))
+                .build();
+    }
 
     @Transactional
     public AuthUserEntity register(AuthUserEntity authData) {
@@ -106,64 +114,73 @@ public class AuthUserService {
     }
 
     @Transactional
-    public Map<String, String> verifyGoogleAuth(String token) throws Exception {
-        System.out.println(CLIENT_ID);
-        GoogleIdToken idToken = verifier.verify(token);
+    public Map<String, String> verifyGoogleAuth(String token) {
+        GoogleIdToken idToken;
+        try {
+            idToken = verifier.verify(token);
+        } catch (Exception e) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid Google token");
+        }
 
-        if (idToken == null)
-            throw new Exception("Null token provided for Google Auth");
+        if (idToken == null) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Null token provided for Google Auth");
+        }
 
         GoogleIdToken.Payload payload = idToken.getPayload();
-        String googleId = payload.getSubject(); // permanent Google user ID (use this!)
+        String googleId = payload.getSubject();
         String email = payload.getEmail();
         String name = (String) payload.get("name");
         String picture = (String) payload.get("picture");
         Boolean emailVerified = payload.getEmailVerified();
 
         AuthUserEntity authUserData = authRepo.findByProviderId(googleId);
-        if (authUserData == null)
-            throw new Exception("User not found with this Google token");
+        if (authUserData == null) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "User not found with this Google token");
+        }
 
-        if (authUserData.getProviderId().equals(googleId) && emailVerified) {
+        if (authUserData.getProviderId().equals(googleId) && Boolean.TRUE.equals(emailVerified)) {
             UserEntity userData = userRepo.findById(authUserData.getUserId()).orElse(null);
-            userData.setEmail(email);
-            userData.setName(name);
-            userData.setPicUrl(picture);
+            if (userData != null) {
+                userData.setEmail(email);
+                userData.setName(name);
+                userData.setPicUrl(picture);
+            }
 
             Map<String, String> result = new java.util.HashMap<>();
-            // Use userId instead of email for the sub claim
             result.put("token", jwtService.generateToken(String.valueOf(authUserData.getUserId())));
             result.put("userId", String.valueOf(authUserData.getUserId()));
             return result;
-            // accept
-        } else {
-            throw new Exception("Email doesn't match our stored in database");
         }
+        throw new ApiException(HttpStatus.UNAUTHORIZED, "Email is not verified or doesn't match");
     }
 
     @Transactional
-    public String registerGoogleAuth(String token) throws Exception {
+    public String registerGoogleAuth(String token) {
+        GoogleIdToken idToken;
+        try {
+            idToken = verifier.verify(token);
+        } catch (Exception e) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid Google token");
+        }
 
-        GoogleIdToken idToken = verifier.verify(token);
-
-        if (idToken == null)
-            throw new Exception("Null token provided for Google Auth");
+        if (idToken == null) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Null token provided for Google Auth");
+        }
 
         GoogleIdToken.Payload payload = idToken.getPayload();
-        String googleId = payload.getSubject(); // permanent Google user ID (use this!)
+        String googleId = payload.getSubject();
         String email = payload.getEmail();
         String name = (String) payload.get("name");
         String picture = (String) payload.get("picture");
         Boolean emailVerified = payload.getEmailVerified();
 
-        // check if user exists
         AuthUserEntity authUser = authRepo.findByProviderId(googleId);
         if (authUser != null) {
-            throw new Exception("user already exists, can't register");
+            throw new ApiException(HttpStatus.CONFLICT, "User already exists, can't register");
         }
 
-        if (!emailVerified) {
-            throw new Exception("Email is not verified");
+        if (!Boolean.TRUE.equals(emailVerified)) {
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Email is not verified");
         }
 
         UserEntity userData = new UserEntity();
