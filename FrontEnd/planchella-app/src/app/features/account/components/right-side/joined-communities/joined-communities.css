@@ -33,6 +33,7 @@
 }
 
 .retry-btn {
+  min-height: 44px;
   padding: var(--space-2) var(--space-4);
   background: var(--accent-primary);
   color: var(--accent-ink);
@@ -88,7 +89,10 @@
 }
 
 .explore-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: var(--space-3) var(--space-6);
   background: var(--accent-primary);
   color: var(--accent-ink);

@@ -1,22 +1,22 @@
 <div class="nav-bar">
-  <button type="button" class="nav-button" (click)="selectTab('posts')" [class.active]="selectedTab === 'posts'">
+  <button type="button" class="nav-button" aria-label="Events" (click)="selectTab('posts')" [class.active]="selectedTab === 'posts'">
     <lucide-icon [img]="CalendarDaysIcon" [size]="18"></lucide-icon>
     <span>Events</span>
   </button>
 
   @if (isOwnProfile) {
-  <button type="button" class="nav-button" (click)="selectTab('settings')" [class.active]="selectedTab === 'settings'">
+  <button type="button" class="nav-button" aria-label="Settings" (click)="selectTab('settings')" [class.active]="selectedTab === 'settings'">
     <lucide-icon [img]="SettingsIcon" [size]="18"></lucide-icon>
     <span>Settings</span>
   </button>
   }
 
-  <button type="button" class="nav-button" (click)="selectTab('starred')" [class.active]="selectedTab === 'starred'">
+  <button type="button" class="nav-button" aria-label="Starred Posts" (click)="selectTab('starred')" [class.active]="selectedTab === 'starred'">
     <lucide-icon [img]="StarIcon" [size]="18"></lucide-icon>
     <span>Starred Posts</span>
   </button>
 
-  <button type="button" class="nav-button" (click)="selectTab('communities')" [class.active]="selectedTab === 'communities'">
+  <button type="button" class="nav-button" aria-label="Joined Communities" (click)="selectTab('communities')" [class.active]="selectedTab === 'communities'">
     <lucide-icon [img]="UsersIcon" [size]="18"></lucide-icon>
     <span>Joined Communities</span>
   </button>
