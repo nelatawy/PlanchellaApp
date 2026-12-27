@@ -5,7 +5,7 @@ import com.planchella.attachment.encryption.EncryptedOutputStream;
 import com.planchella.attachment.entity.AttachmentEntity;
 import com.planchella.attachment.enums.MimeType;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,12 +17,11 @@ import java.nio.file.Paths;
 
 @Slf4j
 @Repository
+@RequiredArgsConstructor
 public class AttachmentRepository {
     @Value("${mail.attachment-root:data/attachment}")
     private String attachmentRoot;
-
-    @Autowired
-    private AttachmentMetadataRepository metadataRepository;
+    private final AttachmentMetadataRepository metadataRepository;
 
     public Long saveAttachment(String id, InputStream in) {
         long size = 0L;

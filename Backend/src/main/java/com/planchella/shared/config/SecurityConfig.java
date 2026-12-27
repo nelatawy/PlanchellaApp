@@ -1,6 +1,6 @@
 package com.planchella.shared.config;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,13 +21,10 @@ import com.planchella.auth.service.UserDetailsServices;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
-
-    @Autowired
-    private JWTFilter jwtFilter;
-
-    @Autowired
-    private UserDetailsServices userDetailsServices;
+    private final JWTFilter jwtFilter;
+    private final UserDetailsServices userDetailsServices;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {

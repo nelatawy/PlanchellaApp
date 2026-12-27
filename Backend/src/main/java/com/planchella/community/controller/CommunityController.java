@@ -8,7 +8,7 @@ import com.planchella.community.service.CommunityService;
 import com.planchella.event.dto.EventDTO;
 import com.planchella.event.entity.EventEntity;
 import com.planchella.event.service.UserSpecificEventService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,15 +17,11 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/community")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class CommunityController {
-    @Autowired
-    CommunityService communityService;
-
-    @Autowired
-    private UserSpecificEventService userSpecificEventService;
-
-    @Autowired
-    private CommunityMapper communityMapper;
+    private final CommunityService communityService;
+    private final UserSpecificEventService userSpecificEventService;
+    private final CommunityMapper communityMapper;
 
     @GetMapping("/{community_id}")
     public CommunityDTO getCommunity(@PathVariable Long community_id) {

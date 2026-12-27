@@ -26,7 +26,7 @@ import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.Requires;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,34 +37,19 @@ import java.util.*;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class EventService {
 
     @PersistenceContext
     private EntityManager entityManager;
-
-    @Autowired
-    private EventRepository eventRepo;
-
-    @Autowired
-    private StarRepository starRepo;
-
-    @Autowired
-    private VoteRepository voteRepo;
-
-    @Autowired
-    private UserRepository userRepo;
-
-    @Autowired
-    private EventMapper eventMapper;
-
-    @Autowired
-    private AttachmentService attachmentService;
-
-    @Autowired
-    private MembershipService membershipService;
-
-    @Autowired
-    private Requires requires;
+    private final EventRepository eventRepo;
+    private final StarRepository starRepo;
+    private final VoteRepository voteRepo;
+    private final UserRepository userRepo;
+    private final EventMapper eventMapper;
+    private final AttachmentService attachmentService;
+    private final MembershipService membershipService;
+    private final Requires requires;
 
     public EventEntity getEvent(Long eventId) {
         return requires.requiresEvent(eventId);

@@ -9,24 +9,17 @@ import com.planchella.membership.repository.MembershipRepository;
 import com.planchella.shared.exception.ApiException;
 import com.planchella.user.entity.UserEntity;
 import com.planchella.user.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 @Component
+@RequiredArgsConstructor
 public class Requires {
-
-    @Autowired
-    private UserRepository userRepository;
-
-    @Autowired
-    private EventRepository eventRepository;
-
-    @Autowired
-    private CommunityRepository communityRepository;
-
-    @Autowired
-    private MembershipRepository membershipRepository;
+    private final UserRepository userRepository;
+    private final EventRepository eventRepository;
+    private final CommunityRepository communityRepository;
+    private final MembershipRepository membershipRepository;
 
     public UserEntity requiresUser(Long userId) {
         if (userId == null) {

@@ -7,7 +7,7 @@ import com.planchella.community.repository.CommunityRepository;
 import com.planchella.event.repository.EventRepository;
 import com.planchella.user.repository.UserRepository;
 import com.planchella.shared.util.PaginationUtils;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,16 +16,11 @@ import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class SearchService {
-
-    @Autowired
-    EventRepository eventRepo;
-
-    @Autowired
-    CommunityRepository communityRepo;
-
-    @Autowired
-    UserRepository userRepo;
+    private final EventRepository eventRepo;
+    private final CommunityRepository communityRepo;
+    private final UserRepository userRepo;
 
     public List<EventEntity> searchEvents(String searchTerm, int count, int offset) {
         return eventRepo.findByTitleContainingIgnoreCaseAndExpirationTimeGreaterThanEqual(

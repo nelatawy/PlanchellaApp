@@ -15,7 +15,7 @@ import com.planchella.event.repository.EventRepository;
 import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
 import com.planchella.shared.util.Requires;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,25 +24,14 @@ import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class CommunityService {
-
-    @Autowired
-    private CommunityRepository communityRepo;
-
-    @Autowired
-    private EventRepository eventRepo;
-
-    @Autowired
-    private CommunityMapper communityMapper;
-
-    @Autowired
-    private UserService userService;
-
-    @Autowired
-    private MembershipService membershipService;
-
-    @Autowired
-    private Requires requires;
+    private final CommunityRepository communityRepo;
+    private final EventRepository eventRepo;
+    private final CommunityMapper communityMapper;
+    private final UserService userService;
+    private final MembershipService membershipService;
+    private final Requires requires;
 
     public CommunityEntity getCommunity(Long communityId) {
         CommunityEntity community = requires.requiresCommunity(communityId);

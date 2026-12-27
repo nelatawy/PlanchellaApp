@@ -40,12 +40,7 @@ class UserSpecificEventServiceTest {
     void setUp() {
         EventMapper eventMapper = Mappers.getMapper(EventMapper.class);
         ReflectionTestUtils.setField(eventMapper, "attachmentMapper", Mappers.getMapper(AttachmentMapper.class));
-
-        service = new UserSpecificEventService();
-        ReflectionTestUtils.setField(service, "starRepo", starRepo);
-        ReflectionTestUtils.setField(service, "voteRepo", voteRepo);
-        ReflectionTestUtils.setField(service, "userRepo", userRepo);
-        ReflectionTestUtils.setField(service, "eventMapper", eventMapper);
+        service = new UserSpecificEventService(starRepo, voteRepo, userRepo, eventMapper);
     }
 
     @Test

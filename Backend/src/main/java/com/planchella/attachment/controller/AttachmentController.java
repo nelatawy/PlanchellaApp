@@ -8,7 +8,7 @@ import com.planchella.attachment.service.AttachmentService;
 import com.planchella.shared.exception.ApiException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,10 +18,9 @@ import java.io.InputStream;
 @RestController
 @RequestMapping("/api/v1/attachments")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class AttachmentController {
-
-    @Autowired
-    AttachmentService attachmentService;
+    private final AttachmentService attachmentService;
 
     @GetMapping("/ids")
     public AttachmentIdResponse getValidAttachmentId() {

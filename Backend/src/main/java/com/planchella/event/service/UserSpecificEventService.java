@@ -8,7 +8,7 @@ import com.planchella.event.mapper.EventMapper;
 import com.planchella.event.repository.StarRepository;
 import com.planchella.event.repository.VoteRepository;
 import com.planchella.user.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,19 +20,12 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class UserSpecificEventService {
-
-    @Autowired
-    private StarRepository starRepo;
-
-    @Autowired
-    private VoteRepository voteRepo;
-
-    @Autowired
-    private UserRepository userRepo;
-
-    @Autowired
-    private EventMapper eventMapper;
+    private final StarRepository starRepo;
+    private final VoteRepository voteRepo;
+    private final UserRepository userRepo;
+    private final EventMapper eventMapper;
 
     public EventDTO enrichEventForUser(EventEntity event, Long userId) {
         if (event == null) {

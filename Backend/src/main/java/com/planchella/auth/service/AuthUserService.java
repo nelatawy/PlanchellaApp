@@ -3,7 +3,7 @@ package com.planchella.auth.service;
 import com.planchella.user.entity.UserEntity;
 import com.planchella.auth.enums.AuthProvider;
 import com.planchella.user.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -29,19 +29,12 @@ import org.springframework.http.HttpStatus;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class AuthUserService {
-
-    @Autowired
-    private JWTService jwtService;
-
-    @Autowired
-    AuthenticationManager authManager;
-
-    @Autowired
-    private AuthUserRepository authRepo;
-
-    @Autowired
-    private UserRepository userRepo;
+    private final JWTService jwtService;
+    private final AuthenticationManager authManager;
+    private final AuthUserRepository authRepo;
+    private final UserRepository userRepo;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
 

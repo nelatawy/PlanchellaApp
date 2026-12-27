@@ -6,19 +6,17 @@ import com.planchella.event.enums.VoteType;
 import com.planchella.event.service.EventService;
 import com.planchella.event.service.UserSpecificEventService;
 import com.planchella.shared.dto.MessageResponse;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/event")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class EventController {
-    @Autowired
-    private EventService eventService;
-
-    @Autowired
-    private UserSpecificEventService userSpecificEventService;
+    private final EventService eventService;
+    private final UserSpecificEventService userSpecificEventService;
 
     @GetMapping("/{event_id}")
     public EventDTO getEvent(@PathVariable Long event_id, @AuthenticationPrincipal UserPrincipal principal) {

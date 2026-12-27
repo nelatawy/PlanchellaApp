@@ -14,7 +14,7 @@ import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
 import com.planchella.shared.util.Requires;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -33,25 +33,14 @@ import java.util.stream.Collectors;
 @Slf4j
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class UserService {
-
-    @Autowired
-    private UserRepository userRepo;
-
-    @Autowired
-    private StarRepository starRepo;
-
-    @Autowired
-    private EventRepository eventRepo;
-
-    @Autowired
-    private UserMapper userMapper;
-
-    @Autowired
-    private GoogleIntegrations googleIntegrations;
-
-    @Autowired
-    private Requires requires;
+    private final UserRepository userRepo;
+    private final StarRepository starRepo;
+    private final EventRepository eventRepo;
+    private final UserMapper userMapper;
+    private final GoogleIntegrations googleIntegrations;
+    private final Requires requires;
 
     @Value("${geoapify.api-key}")
     private String geoapifyKey;

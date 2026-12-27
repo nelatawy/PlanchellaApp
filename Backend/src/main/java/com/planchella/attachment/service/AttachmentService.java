@@ -5,7 +5,7 @@ import com.planchella.attachment.entity.AttachmentEntity;
 import com.planchella.attachment.enums.MimeType;
 import com.planchella.attachment.mapper.AttachmentMapper;
 import com.planchella.attachment.repository.AttachmentRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,19 +15,13 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
+@RequiredArgsConstructor
 public class AttachmentService {
 
-    @Autowired
-    AttachmentRepository attachmentRepository;
-    @Autowired
-    AttachmentMapper attachmentMapper;
-    Map<String, Date> generatedIds;
-    Map<String, Date> acknowledged;
-
-    public AttachmentService() {
-        this.generatedIds = new ConcurrentHashMap<>();
-        this.acknowledged = new ConcurrentHashMap<>();
-    }
+    private final AttachmentRepository attachmentRepository;
+    private final AttachmentMapper attachmentMapper;
+    private final Map<String, Date> generatedIds = new ConcurrentHashMap<>();
+    private final Map<String, Date> acknowledged = new ConcurrentHashMap<>();
 
     @Scheduled(cron = "0 */10 * * * *")
     private void cleanupIdTracker() {

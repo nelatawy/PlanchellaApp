@@ -8,23 +8,18 @@ import com.planchella.membership.enums.MembershipType;
 import com.planchella.membership.service.MembershipService;
 import com.planchella.user.entity.UserEntity;
 import com.planchella.user.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/memberships")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class MembershipController {
-
-    @Autowired
-    MembershipService membershipService;
-
-    @Autowired
-    UserService userService;
-
-    @Autowired
-    CommunityService communityService;
+    private final MembershipService membershipService;
+    private final UserService userService;
+    private final CommunityService communityService;
 
     @PostMapping("/join/{community_id}/guest")
     public void joinCommunityAsGuest(@PathVariable Long community_id,

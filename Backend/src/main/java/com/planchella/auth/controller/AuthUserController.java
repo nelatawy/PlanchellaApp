@@ -3,15 +3,15 @@ package com.planchella.auth.controller;
 import com.planchella.auth.dto.AuthRequest;
 import com.planchella.auth.dto.TokenResponse;
 import com.planchella.auth.service.AuthUserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/account")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class AuthUserController {
-    @Autowired
-    private AuthUserService service;
+    private final AuthUserService service;
 
     @PostMapping("/register")
     public TokenResponse register(@RequestBody AuthRequest user) {

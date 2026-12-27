@@ -8,7 +8,7 @@ import com.planchella.membership.enums.MembershipType;
 import com.planchella.membership.mapper.MembershipMapper;
 import com.planchella.membership.repository.MembershipRepository;
 import com.planchella.shared.util.IdGenerator;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,13 +18,10 @@ import java.util.stream.Collectors;
 
 @Service
 @Transactional(readOnly = true)
+@RequiredArgsConstructor
 public class MembershipService {
-
-    @Autowired
-    private MembershipRepository membershipRepository;
-
-    @Autowired
-    private MembershipMapper membershipMapper;
+    private final MembershipRepository membershipRepository;
+    private final MembershipMapper membershipMapper;
 
     // Service-layer caching - survives across object instances
     private final ConcurrentHashMap<Long, List<MembershipDTO>> userMembershipsCache = new ConcurrentHashMap<>();

@@ -10,7 +10,7 @@ import com.planchella.user.dto.UserDTO;
 import com.planchella.user.entity.UserEntity;
 import com.planchella.user.mapper.UserMapper;
 import com.planchella.user.service.UserService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,19 +19,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/users")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class UserController {
-
-    @Autowired
-    UserService userService;
-
-    @Autowired
-    MembershipService membershipService;
-
-    @Autowired
-    private UserSpecificEventService userSpecificEventService;
-
-    @Autowired
-    private UserMapper userMapper;
+    private final UserService userService;
+    private final MembershipService membershipService;
+    private final UserSpecificEventService userSpecificEventService;
+    private final UserMapper userMapper;
 
     @GetMapping("/me")
     public UserDTO getCurrentUser(@AuthenticationPrincipal UserPrincipal principal) {

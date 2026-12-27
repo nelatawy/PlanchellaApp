@@ -3,7 +3,7 @@ package com.planchella.auth.security;
 import java.io.IOException;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
@@ -19,10 +19,9 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class JWTFilter extends OncePerRequestFilter {
-
-    @Autowired
-    JWTService jwtService;
+    private final JWTService jwtService;
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)

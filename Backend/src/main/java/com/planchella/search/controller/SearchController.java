@@ -7,7 +7,7 @@ import com.planchella.search.service.SearchService;
 import com.planchella.community.mapper.CommunityMapper;
 import com.planchella.event.mapper.EventMapper;
 import com.planchella.user.mapper.UserMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,19 +15,12 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/search")
 @CrossOrigin(origins = "http://localhost:4200/")
+@RequiredArgsConstructor
 public class SearchController {
-
-    @Autowired
-    private SearchService searchService;
-
-    @Autowired
-    private EventMapper eventMapper;
-
-    @Autowired
-    private CommunityMapper communityMapper;
-
-    @Autowired
-    private UserMapper userMapper;
+    private final SearchService searchService;
+    private final EventMapper eventMapper;
+    private final CommunityMapper communityMapper;
+    private final UserMapper userMapper;
 
     @GetMapping("/events")
     public List<EventDTO> searchEvents(@RequestParam String keywords, @RequestParam int count,

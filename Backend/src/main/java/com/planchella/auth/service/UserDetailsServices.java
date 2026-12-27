@@ -3,17 +3,16 @@ package com.planchella.auth.service;
 import com.planchella.auth.entity.AuthUserEntity;
 import com.planchella.auth.security.UserPrincipal;
 import com.planchella.auth.repository.AuthUserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UserDetailsServices implements UserDetailsService {
-
-    @Autowired
-    private AuthUserRepository userRepo;
+    private final AuthUserRepository userRepo;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
