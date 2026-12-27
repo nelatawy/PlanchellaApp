@@ -5,6 +5,7 @@ import com.planchella.attachment.dto.AttachmentDTO;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.planchella.event.enums.EventSize;
 import com.planchella.event.enums.EventType;
+import com.planchella.event.enums.VoteType;
 
 import java.util.List;
 
@@ -35,8 +36,7 @@ public class EventDTO {
     public String location;
 
     public boolean isStarred;
-    public boolean isUpvoted;
-    public boolean isDownVoted;
+    public VoteType voteType = VoteType.NONE;
 
     // list of attachment
     public List<AttachmentDTO> attachments;
@@ -46,7 +46,7 @@ public class EventDTO {
             Long downvoteCount,
             boolean hasTime, String eventStartDate, String eventEndDate,
             boolean hasLocation, Double latitude, Double longitude, String location,
-            boolean isStarred, boolean isUpvoted, boolean isDownVoted,
+            boolean isStarred, VoteType voteType,
             List<AttachmentDTO> attachments) {
         this.id = id;
         this.eventType = eventType;
@@ -71,8 +71,7 @@ public class EventDTO {
         this.location = location;
 
         this.isStarred = isStarred;
-        this.isUpvoted = isUpvoted;
-        this.isDownVoted = isDownVoted;
+        this.voteType = voteType != null ? voteType : VoteType.NONE;
 
         this.attachments = attachments;
     }

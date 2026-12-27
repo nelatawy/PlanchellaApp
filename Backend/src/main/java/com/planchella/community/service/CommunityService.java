@@ -14,6 +14,7 @@ import com.planchella.community.repository.CommunityRepository;
 import com.planchella.event.repository.EventRepository;
 import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
+import com.planchella.shared.util.Requires;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,11 +41,12 @@ public class CommunityService {
     @Autowired
     private MembershipService membershipService;
 
+    @Autowired
+    private Requires requires;
+
     public CommunityEntity getCommunity(Long communityId) {
-        CommunityEntity community = communityRepo.findById(communityId).orElse(null);
-        if (community != null) {
-            community.setMemberCount(membershipService.getMemberCount(communityId));
-        }
+        CommunityEntity community = requires.requiresCommunity(communityId);
+        community.setMemberCount(membershipService.getMemberCount(communityId));
         return community;
     }
 
@@ -54,20 +56,14 @@ public class CommunityService {
         if (membership == null || membership.getType() != MembershipType.CREATOR) {
             throw new IllegalArgumentException("Users can't edit communities that they haven't created");
         }
-        CommunityEntity community = communityRepo.findById(communityId).orElse(null);
-        if (community != null) {
-            communityMapper.updateEntity(newCommunityData, community);
-            communityRepo.save(community);
-        }
+        CommunityEntity community = requires.requiresCommunity(communityId);
+        communityMapper.updateEntity(newCommunityData, community);
+        communityRepo.save(community);
     }
 
     @Transactional
     public void addCommunity(CommunityDTO communityDto, Long userId) {
-        // Validate user exists before creating community
-        UserEntity user = userService.getUser(userId);
-        if (user == null) {
-            throw new IllegalArgumentException("User with ID " + userId + " does not exist. Cannot create community.");
-        }
+        UserEntity user = requires.requiresUser(userId);
 
         CommunityEntity community = communityMapper.toEntity(communityDto);
         community.setId(IdGenerator.generateId());

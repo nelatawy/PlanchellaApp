@@ -17,8 +17,7 @@ public interface EventMapper {
     @Mapping(target = "communityId", source = "community.id")
     @Mapping(target = "expirationDate", source = "expirationTime")
     @Mapping(target = "isStarred", ignore = true)
-    @Mapping(target = "isUpvoted", ignore = true)
-    @Mapping(target = "isDownVoted", ignore = true)
+    @Mapping(target = "voteType", ignore = true)
     EventDTO toDto(EventEntity entity);
 
     @Mapping(target = "author", ignore = true)

@@ -12,6 +12,7 @@ import com.planchella.event.repository.StarRepository;
 import com.planchella.user.repository.UserRepository;
 import com.planchella.shared.util.IdGenerator;
 import com.planchella.shared.util.PaginationUtils;
+import com.planchella.shared.util.Requires;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,8 +47,11 @@ public class UserService {
     @Autowired
     private GoogleIntegrations googleIntegrations;
 
+    @Autowired
+    private Requires requires;
+
     public UserEntity getUser(Long userId) {
-        return userRepo.findById(userId).orElse(null);
+        return requires.requiresUser(userId);
     }
 
     public List<UserEntity> getUsers(Long communityId, int count, int offset) {
@@ -72,11 +76,9 @@ public class UserService {
 
     @Transactional
     public void updateUser(Long userId, UserDTO newUserData) {
-        UserEntity user = getUser(userId);
-        if (user != null) {
-            userMapper.updateEntity(newUserData, user);
-            userRepo.save(user);
-        }
+        UserEntity user = requires.requiresUser(userId);
+        userMapper.updateEntity(newUserData, user);
+        userRepo.save(user);
     }
 
     @Transactional
@@ -92,8 +94,8 @@ public class UserService {
     }
 
     public void sendEventMailToUser(Long userId, Long eventId) throws IOException {
-        UserEntity user = getUser(userId);
-        EventEntity event = eventRepo.findById(eventId).orElse(null);
+        UserEntity user = requires.requiresUser(userId);
+        EventEntity event = requires.requiresEvent(eventId);
         String htmlBase = Files
                 .readString(Path.of(ClassLoader.getSystemResource("static/email_template.html").getPath()));
         String eventButtonHtml = Files

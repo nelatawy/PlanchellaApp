@@ -21,10 +21,13 @@ import com.planchella.event.repository.EventRepository;
 import com.planchella.event.repository.StarRepository;
 import com.planchella.event.repository.VoteRepository;
 import com.planchella.user.repository.UserRepository;
+import com.planchella.shared.exception.ApiException;
 import com.planchella.shared.util.IdGenerator;
+import com.planchella.shared.util.Requires;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -61,18 +64,18 @@ public class EventService {
     private MembershipService membershipService;
 
     @Autowired
-    private CommunityService communityService;
+    private Requires requires;
 
     public EventEntity getEvent(Long eventId) {
-        return eventRepo.findById(eventId).orElse(null);
+        return requires.requiresEvent(eventId);
     }
 
     @Transactional
     public void updateEvent(Long eventId, Long userId, EventDTO newEventData) {
-        EventEntity event = getEvent(eventId);
-        if (!userRepo.existsById(userId) || event == null || event.getAuthor() == null
-                || !Objects.equals(event.getAuthor().getId(), userId)) {
-            throw new IllegalArgumentException("Event doesn't exist or the user doesn't have the authority to edit it");
+        requires.requiresUserExists(userId);
+        EventEntity event = requires.requiresEvent(eventId);
+        if (event.getAuthor() == null || !Objects.equals(event.getAuthor().getId(), userId)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "User doesn't have the authority to edit this event");
         }
 
         if (event.getAttachments() != null) {
@@ -87,15 +90,15 @@ public class EventService {
 
     @Transactional
     public void addEvent(EventDTO eventDto) {
-        UserEntity author = userRepo.findById(eventDto.authorId).orElse(null);
-        CommunityEntity community = communityService.getCommunity(eventDto.communityId);
+        UserEntity author = requires.requiresUser(eventDto.authorId);
+        CommunityEntity community = requires.requiresCommunity(eventDto.communityId);
 
         // Verify the author can post in the community
         if (!membershipService.canUserPostIn(author, community)) {
             throw new IllegalStateException("Author does not have permission to post in this community");
         }
 
-        MembershipEntity membership = membershipService.getMembership(author.getId(), community.getId());
+        MembershipEntity membership = requires.requiresMembership(author.getId(), community.getId());
         List<AttachmentDTO> attachmentDtos = eventDto.attachments != null ? eventDto.attachments : Collections.emptyList();
         for (AttachmentDTO attachment : attachmentDtos) {
             if (!attachmentService.isAcknowledged(attachment.getId()))
@@ -135,21 +138,18 @@ public class EventService {
 
     @Transactional
     public void deleteEvent(Long eventId, Long userId) {
-        EventEntity event = getEvent(eventId);
-        if (!userRepo.existsById(userId) || event == null || event.getAuthor() == null
-                || !Objects.equals(event.getAuthor().getId(), userId)) {
-            throw new IllegalArgumentException(
-                    "Event doesn't exist or the user doesn't have the authority to delete it");
+        requires.requiresUserExists(userId);
+        EventEntity event = requires.requiresEvent(eventId);
+        if (event.getAuthor() == null || !Objects.equals(event.getAuthor().getId(), userId)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "User doesn't have the authority to delete this event");
         }
         eventRepo.deleteById(eventId);
     }
 
     @Transactional
     public void toggleStarEvent(Long eventId, Long userId) {
-        EventEntity event = getEvent(eventId);
-        if (!userRepo.existsById(userId) || event == null) {
-            throw new IllegalArgumentException("Event or User doesn't exist");
-        }
+        requires.requiresUserExists(userId);
+        requires.requiresEvent(eventId);
 
         Optional<StarEntity> existingStar = starRepo.findByUserIdAndEventId(userId, eventId);
         if (existingStar.isPresent()) {
@@ -164,10 +164,11 @@ public class EventService {
 
     @Transactional
     public void voteEvent(Long userId, Long eventId, VoteType voteType) {
-        EventEntity event = getEvent(eventId);
-        if (!userRepo.existsById(userId) || event == null) {
-            throw new IllegalArgumentException("Event or User doesn't exist");
+        if (voteType == null || voteType == VoteType.NONE) {
+            throw new IllegalArgumentException("VoteType must be UPVOTE or DOWNVOTE");
         }
+        requires.requiresUserExists(userId);
+        EventEntity event = requires.requiresEvent(eventId);
 
         Optional<VoteEntity> existingVote = voteRepo.findByUserIdAndEventId(userId, eventId);
         if (existingVote.isPresent()) {
@@ -201,10 +202,8 @@ public class EventService {
 
     @Transactional
     public void removeVoteEvent(Long userId, Long eventId) {
-        EventEntity event = getEvent(eventId);
-        if (!userRepo.existsById(userId) || event == null) {
-            throw new IllegalArgumentException("Event or User doesn't exist");
-        }
+        requires.requiresUserExists(userId);
+        EventEntity event = requires.requiresEvent(eventId);
 
         Optional<VoteEntity> existingVote = voteRepo.findByUserIdAndEventId(userId, eventId);
         if (existingVote.isPresent()) {

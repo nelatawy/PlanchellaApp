@@ -6,9 +6,7 @@ import com.planchella.event.entity.EventEntity;
 import com.planchella.event.enums.VoteType;
 import com.planchella.event.service.EventService;
 import com.planchella.event.service.UserSpecificEventService;
-import com.planchella.shared.exception.ApiException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -29,11 +27,7 @@ public class EventController {
     @GetMapping("/{event_id}")
     public EventDTO getEvent(@PathVariable Long event_id, @RequestHeader("Authorization") String authHeader) {
         Long userId = authHelper.extractUserId(authHeader);
-        EventEntity event = eventService.getEvent(event_id);
-        if (event == null) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "Event not found");
-        }
-        return userSpecificEventService.enrichEventForUser(event, userId);
+        return userSpecificEventService.enrichEventForUser(eventService.getEvent(event_id), userId);
     }
 
     @PatchMapping("/{event_id}")

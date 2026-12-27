@@ -13,7 +13,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,19 +35,36 @@ public class UserSpecificEventService {
     private EventMapper eventMapper;
 
     public EventDTO enrichEventForUser(EventEntity event, Long userId) {
-        EventDTO eventDTO = eventMapper.toDto(event);
-        if (userId != null) {
-            eventDTO.isStarred = isStarred(userId, event.getId());
-            eventDTO.isUpvoted = isVoted(userId, event.getId(), VoteType.UPVOTE);
-            eventDTO.isDownVoted = isVoted(userId, event.getId(), VoteType.DOWNVOTE);
+        if (event == null) {
+            return null;
         }
-        return eventDTO;
+        return enrichEventsForUser(List.of(event), userId).getFirst();
     }
 
     public List<EventDTO> enrichEventsForUser(List<EventEntity> events, Long userId) {
-        return events.stream()
-                .map(event -> enrichEventForUser(event, userId))
-                .collect(Collectors.toList());
+        if (events == null || events.isEmpty()) {
+            return List.of();
+        }
+        if (userId == null || !userRepo.existsById(userId)) {
+            return events.stream().map(eventMapper::toDto).toList();
+        }
+
+        List<Long> eventIds = events.stream().map(EventEntity::getId).toList();
+        Set<Long> starredEventIds = starRepo.findByUserIdAndEventIdIn(userId, eventIds).stream()
+                .map(star -> star.getEvent().getId())
+                .collect(Collectors.toSet());
+        Map<Long, VoteType> votesByEventId = voteRepo.findByUserIdAndEventIdIn(userId, eventIds).stream()
+                .collect(Collectors.toMap(
+                        vote -> vote.getEvent().getId(),
+                        VoteEntity::getVoteType,
+                        (existing, replacement) -> replacement));
+
+        return events.stream().map(event -> {
+            EventDTO dto = eventMapper.toDto(event);
+            dto.isStarred = starredEventIds.contains(event.getId());
+            dto.voteType = votesByEventId.getOrDefault(event.getId(), VoteType.NONE);
+            return dto;
+        }).toList();
     }
 
     public boolean isVoted(Long userId, Long eventId, VoteType voteType) {
