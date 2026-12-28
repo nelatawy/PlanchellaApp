@@ -1,0 +1,80 @@
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
+
+  <h1 class="auth-title">Create Account</h1>
+
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="registerForm" class="auth-form">
+    <app-form-input
+      label="Username"
+      inputId="name"
+      name="name"
+      placeholder="Choose a username"
+      autocomplete="username"
+      [icon]="UserIcon"
+      [required]="true"
+      [(ngModel)]="name">
+    </app-form-input>
+
+    <app-form-input
+      label="Email"
+      inputId="email"
+      name="email"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      [icon]="MailIcon"
+      [required]="true"
+      [(ngModel)]="email">
+    </app-form-input>
+
+    <app-password-input
+      label="Password"
+      inputId="password"
+      name="password"
+      placeholder="Create a password"
+      autocomplete="new-password"
+      [required]="true"
+      [(ngModel)]="password">
+    </app-password-input>
+
+    <app-password-input
+      label="Confirm Password"
+      inputId="confirmPassword"
+      name="confirmPassword"
+      placeholder="Confirm your password"
+      autocomplete="new-password"
+      [required]="true"
+      [(ngModel)]="confirmPassword">
+    </app-password-input>
+
+    @if (this.confirmPassword && passwordsDontMatch()) {
+    <div class="auth-error" role="alert">
+      <lucide-icon [img]="AlertCircleIcon" [size]="16"></lucide-icon>
+      <span>Passwords don't match</span>
+    </div>
+    }
+
+    <button
+      type="button"
+      [disabled]="isDataInvalid(f)"
+      class="auth-submit"
+      id="RegisterButton"
+      (click)="register()">
+      <lucide-icon [img]="UserPlusIcon" [size]="16"></lucide-icon>
+      <span>Register</span>
+    </button>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <div class="auth-oauth">
+      <div id="googleBtn" class="thirdPartyButton"></div>
+    </div>
+
+    <div class="auth-links auth-links--center">
+      <a routerLink="/signin">Already have an account?</a>
+    </div>
+  </form>
+</div>

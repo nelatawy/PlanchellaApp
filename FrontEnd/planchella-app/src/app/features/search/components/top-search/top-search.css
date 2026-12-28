@@ -1,0 +1,106 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.top-search {
+  position: relative;
+  width: 100%;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 60;
+  width: min(340px, 88vw);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--surface-shadow);
+  animation: top-search-in 140ms var(--ease-snappy);
+}
+
+@keyframes top-search-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-main), sans-serif;
+  font-size: var(--text-body-size);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+}
+
+.search-result:hover {
+  background: var(--bg-elevated);
+}
+
+.search-result:active {
+  transform: scale(var(--press-scale));
+}
+
+.search-result lucide-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--accent-primary);
+}
+
+.search-result-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-result-kind {
+  flex-shrink: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-label-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.search-status {
+  margin: 0;
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-label-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-results {
+    animation: none;
+  }
+
+  .search-result {
+    transition: none;
+  }
+}

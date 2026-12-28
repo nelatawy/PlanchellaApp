@@ -1,0 +1,214 @@
+<div class="event-container">
+  <div class="event-header">
+    <div class="event-meta-top">
+      <div class="author-info">
+        <app-profile-pic [pic_href]="displayData?.author?.picUrl || ''" [userId]="displayData?.author?.id"></app-profile-pic>
+        <a [routerLink]="['/account-page', displayData?.author?.id]" class="author-link-text">
+          <span class="author-name">{{ displayData?.author?.name }}</span>
+        </a>
+      </div>
+      <div class="meta-right">
+        <span class="event-type-badge">{{ displayData?.event?.eventType }}</span>
+        <span class="creation-date">{{ displayData?.event?.creationDate | date:'mediumDate' }}</span>
+        @if (displayData?.event?.hasTime) {
+        <span class="remaining-time-badge">{{ getRemainingTime() }}</span>
+        }
+      </div>
+    </div>
+
+    <div class="title-row">
+      <h1 class="event-title">{{ displayData?.event?.title }}</h1>
+      @if (displayData?.event?.customUrl) {
+      <a [href]="displayData?.event?.customUrl" target="_blank" class="external-link-btn" title="Open external link">
+        <lucide-icon [img]="ExternalLinkIcon" [size]="15"></lucide-icon>
+        <span>Visit Link</span>
+      </a>
+      }
+    </div>
+
+    @if (displayData?.event?.hasTime) {
+    <div class="event-dates">
+      <lucide-icon [img]="CalendarIcon" [size]="15"></lucide-icon>
+      <span class="date-value">{{ displayData?.event?.eventStartDate | date:'short' }}</span>
+      <span class="date-sep">—</span>
+      <span class="date-value">{{ displayData?.event?.eventEndDate | date:'short' }}</span>
+    </div>
+    }
+
+    @if (displayData?.event?.description) {
+    <div class="about-section">
+      <h3 class="section-heading">
+        <lucide-icon [img]="InfoIcon" [size]="16"></lucide-icon>
+        <span>About</span>
+      </h3>
+      <p class="event-description">{{ displayData?.event?.description }}</p>
+    </div>
+    }
+
+    @if (displayData?.event?.hasLocation) {
+    <div class="event-location-section">
+      <h3 class="section-heading">
+        <lucide-icon [img]="MapPinIcon" [size]="16"></lucide-icon>
+        <span>Event Location</span>
+      </h3>
+      @if (displayData?.event?.latitude && displayData?.event?.longitude) {
+      <div class="event-map-container">
+        <app-map
+          [readOnly]="true"
+          [center]="[displayData!.event!.latitude!, displayData!.event!.longitude!]"
+          [markerTitle]="displayData!.event!.title">
+        </app-map>
+      </div>
+      }
+    </div>
+    }
+
+    <div class="header-actions">
+      <button type="button" class="email-share-btn" (click)="sendEventMail()">
+        <lucide-icon [img]="MailIcon" [size]="15"></lucide-icon>
+        <span>Send to Email</span>
+      </button>
+    </div>
+  </div>
+
+  @if (displayData?.event?.attachments?.length) {
+  <div class="attachments-section">
+    <h3 class="section-heading">
+      <lucide-icon [img]="PaperclipIcon" [size]="16"></lucide-icon>
+      <span>Attachments ({{ displayData?.event?.attachments?.length }})</span>
+    </h3>
+
+    <div class="attachments-grid">
+      @for (att of getVisibleAttachments(); track att.id) {
+      <div class="attachment-card" [class.last-visible]="$index === maxVisibleAttachments - 1 && hasMoreAttachments()">
+        @if ($index === maxVisibleAttachments - 1 && hasMoreAttachments()) {
+        <div class="show-more-overlay" (click)="openModal()">
+          <div class="show-more-content">
+            <span class="plus-icon">+{{ getRemainingCount() }}</span>
+            <span class="show-more-text">View all</span>
+          </div>
+        </div>
+        }
+        <ng-container *ngTemplateOutlet="attachmentCardContent; context: { att: att }"></ng-container>
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+  <div class="vote-controls">
+    <button type="button" class="vote-btn upvote" [class.active]="userVoteState === 'upvote'" (click)="upvote()">
+      <lucide-icon [img]="ArrowUpIcon" [size]="16"></lucide-icon>
+      <span class="count">{{ displayData?.event?.upvoteCount }}</span>
+    </button>
+    <button type="button" class="vote-btn downvote" [class.active]="userVoteState === 'downvote'" (click)="downvote()">
+      <lucide-icon [img]="ArrowDownIcon" [size]="16"></lucide-icon>
+      <span class="count">{{ displayData?.event?.downvoteCount }}</span>
+    </button>
+
+    <button type="button" class="vote-btn star-btn" [class.starred]="isStarred" (click)="toggleStar()" title="Star this event">
+      <lucide-icon [img]="StarIcon" [size]="16"></lucide-icon>
+      <span class="label">{{ isStarred ? 'Starred' : 'Star' }}</span>
+    </button>
+  </div>
+
+  @if (isModalOpen) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="section-heading">
+          <lucide-icon [img]="PaperclipIcon" [size]="16"></lucide-icon>
+          <span>All Attachments ({{ displayData?.event?.attachments?.length }})</span>
+        </h3>
+        <button type="button" class="modal-close" (click)="closeModal()" aria-label="Close">
+          <lucide-icon [img]="CloseIcon" [size]="18"></lucide-icon>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <div class="attachments-grid">
+          @for (att of displayData?.event?.attachments; track att.id) {
+          <div class="attachment-card">
+            <ng-container *ngTemplateOutlet="attachmentCardContent; context: { att: att }"></ng-container>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
+
+<ng-template #attachmentCardContent let-att="att">
+  <div class="attachment-header">
+    <div class="file-info">
+      <lucide-icon [img]="FileTextIcon" [size]="16" class="file-icon"></lucide-icon>
+      <div class="file-details">
+        <span class="file-name" [title]="att.fileName">{{ att.fileName }}</span>
+        <span class="file-meta">{{ formatFileSize(att.size) }}</span>
+      </div>
+    </div>
+
+    <div class="attachment-actions">
+      @if (!getAttachmentUrl(att.id)) {
+      <button type="button" class="att-btn att-btn--primary" (click)="loadAttachment(att.id)" [disabled]="isLoading(att.id)">
+        @if (isLoading(att.id)) {
+        <span>Loading...</span>
+        } @else {
+        <lucide-icon [img]="EyeIcon" [size]="14"></lucide-icon>
+        <span>View</span>
+        }
+      </button>
+      }
+
+      @if (getAttachmentUrl(att.id)) {
+      <a class="att-btn att-btn--secondary" [href]="getAttachmentUrl(att.id)" [download]="att.fileName">
+        <lucide-icon [img]="DownloadIcon" [size]="14"></lucide-icon>
+        <span>Download</span>
+      </a>
+      }
+    </div>
+  </div>
+
+  @if (isLoading(att.id)) {
+  <div class="attachment-state">
+    <div class="spinner-small"></div>
+    <span>Loading attachment...</span>
+  </div>
+  }
+
+  @if (hasError(att.id)) {
+  <div class="attachment-state attachment-state--error">
+    <lucide-icon [img]="AlertTriangleIcon" [size]="28" class="state-icon"></lucide-icon>
+    <p class="state-text">{{ getError(att.id) }}</p>
+    <button type="button" class="att-btn att-btn--primary" (click)="loadAttachment(att.id)">Retry</button>
+  </div>
+  }
+
+  @if (getAttachmentUrl(att.id) && !isLoading(att.id) && !hasError(att.id)) {
+  <div class="attachment-preview">
+    @if (isImage(att.mimeType)) {
+    <img [src]="getAttachmentUrl(att.id)" [alt]="att.fileName" class="preview-image" />
+    }
+    @if (isPdf(att.mimeType)) {
+    <iframe [src]="getAttachmentUrl(att.id)" class="pdf-viewer" title="PDF Viewer"></iframe>
+    }
+    @if (isVideo(att.mimeType)) {
+    <video [src]="getAttachmentUrl(att.id)" controls class="video-player"></video>
+    }
+    @if (isAudio(att.mimeType)) {
+    <audio [src]="getAttachmentUrl(att.id)" controls class="audio-player"></audio>
+    }
+    @if (!isImage(att.mimeType) && !isPdf(att.mimeType) && !isVideo(att.mimeType) && !isAudio(att.mimeType)) {
+    <div class="attachment-state">
+      <lucide-icon [img]="FileTextIcon" [size]="28" class="state-icon"></lucide-icon>
+      <p class="state-text">Preview not available for this file type.</p>
+      <a class="att-btn att-btn--primary" [href]="getAttachmentUrl(att.id)" [download]="att.fileName">
+        <lucide-icon [img]="DownloadIcon" [size]="14"></lucide-icon>
+        <span>Download</span>
+      </a>
+    </div>
+    }
+  </div>
+  }
+</ng-template>

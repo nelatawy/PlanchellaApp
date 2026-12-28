@@ -1,0 +1,34 @@
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
+
+  <h1 class="auth-title">Verification Code</h1>
+  <p class="auth-subtitle">We sent a verification code to your email.</p>
+
+  <form #f="ngForm" (ngSubmit)="onSubmit(f)" id="formVer" class="auth-form">
+    <app-form-input
+      label="Code"
+      inputId="verificationCode"
+      name="verificationCode"
+      placeholder="Enter verification code"
+      autocomplete="one-time-code"
+      [icon]="KeyRoundIcon"
+      [required]="true"
+      [(ngModel)]="code">
+    </app-form-input>
+
+    <button type="submit" [disabled]="isCodeNotValid(f)" class="auth-submit">
+      <lucide-icon [img]="ShieldCheckIcon" [size]="16"></lucide-icon>
+      <span>Verify</span>
+    </button>
+
+    <div class="auth-links auth-links--center">
+      <a routerLink="/signin">
+        <lucide-icon [img]="ArrowLeftIcon" [size]="15"></lucide-icon>
+        <span>Back to Sign In</span>
+      </a>
+    </div>
+  </form>
+</div>

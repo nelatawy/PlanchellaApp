@@ -1,0 +1,64 @@
+.account-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-main), sans-serif;
+  font-size: var(--text-label-size);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    border-color 140ms var(--ease-snappy),
+    background-color 140ms var(--ease-snappy),
+    color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+}
+
+.account-btn:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+  color: var(--accent-primary);
+}
+
+.account-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.account-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-elevated);
+  color: var(--accent-primary);
+}
+
+.account-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  object-fit: cover;
+  display: block;
+}
+
+.account-label {
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .account-btn {
+    padding: 0 var(--space-2);
+  }
+
+  .account-label {
+    display: none;
+  }
+}

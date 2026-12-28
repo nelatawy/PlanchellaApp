@@ -1,0 +1,33 @@
+<header class="top-bar">
+  <div class="top-bar-left">
+    @if (isMainPage) {
+    <button
+      type="button"
+      class="topbar-nav-btn"
+      (click)="toggleSidebar()"
+      [attr.aria-expanded]="isSidebarOpen()"
+      aria-label="Toggle communities sidebar">
+      <lucide-icon [img]="UsersIcon" [size]="18"></lucide-icon>
+      <span class="toggle-label">Communities</span>
+    </button>
+    } @else {
+    <button
+      type="button"
+      class="topbar-nav-btn"
+      (click)="goBack()"
+      aria-label="Go back">
+      <lucide-icon [img]="ArrowLeftIcon" [size]="18"></lucide-icon>
+      <span class="toggle-label">Back</span>
+    </button>
+    }
+  </div>
+
+  <a class="top-bar-brand" routerLink="/main" aria-label="Planchella home">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </a>
+
+  <div class="top-bar-right">
+    <app-profile-pic class="profile" hover_text="My Account"></app-profile-pic>
+  </div>
+</header>

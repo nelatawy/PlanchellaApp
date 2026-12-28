@@ -1,0 +1,38 @@
+<div class="top-section">
+  @if (user?.picUrl) {
+    <img class="pfp" [src]="user!.picUrl" alt="Profile Picture">
+  } @else {
+    <span class="pfp pfp--placeholder" aria-hidden="true">
+      <lucide-icon [img]="UserIcon" [size]="40"></lucide-icon>
+    </span>
+  }
+
+  <div class="user-info">
+    <h2>{{ user!.name }}</h2>
+    <h3>{{ user!.bio }}</h3>
+
+    @if (user?.education) {
+    <div class="icon-text">
+      <lucide-icon [img]="GraduationCapIcon" [size]="16" class="row-icon"></lucide-icon>
+      <span>{{ user!.education }}</span>
+    </div>
+    }
+
+    @if (user?.address) {
+    <div class="icon-text">
+      <lucide-icon [img]="MapPinIcon" [size]="16" class="row-icon"></lucide-icon>
+      <span>{{ user!.address }}</span>
+    </div>
+    }
+
+    <div class="icon-text">
+      <lucide-icon [img]="MailIcon" [size]="16" class="row-icon"></lucide-icon>
+      <span>{{ user!.email }}</span>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="logout-button" (click)="logout()">
+  <lucide-icon [img]="LogOutIcon" [size]="18"></lucide-icon>
+  <span>Logout</span>
+</button>

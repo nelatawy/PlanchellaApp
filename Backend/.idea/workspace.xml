@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cb617cee-55b1-4383-8683-df2e1630516a" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/planchella/Services/GoogleIntegrations.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/static/email_template.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/planchella/Services/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/planchella/Services/UserService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/planchella/routes/UserRoutes.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/planchella/routes/UserRoutes.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/hibernate.cfg.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Configs/BeanConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Configs/BeanConfig.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Configs/HibernateUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Configs/HibernateUtil.class" afterDir="false" />
@@ -24,6 +17,7 @@
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/PlanchellaApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/PlanchellaApplication.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/AttachmentService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/AttachmentService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/AuthUserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/AuthUserService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/CommunityService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/CommunityService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/EventService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/EventService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/JWTService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/JWTService.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/Services/MembershipService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/Services/MembershipService.class" afterDir="false" />
@@ -84,11 +78,15 @@
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/AuthUserRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/AuthUserRoutes.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/CommunityRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/CommunityRoutes.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/EventRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/EventRoutes.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/MembershipRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/MembershipRoutes.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/SearchRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/SearchRoutes.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/routes/UserRoutes.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/routes/UserRoutes.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/utils/IdGenerator.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/utils/IdGenerator.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/com/planchella/utils/UserAuthenticationHelper.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/planchella/utils/UserAuthenticationHelper.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/classes/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/hibernate.cfg.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/email_location_snippet.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/static/email_location_snippet.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/static/email_template.html" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/static/email_template.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../FrontEnd/planchella-app/src/app/event-card/event-card.component.css" beforeDir="false" afterPath="$PROJECT_DIR$/../FrontEnd/planchella-app/src/app/event-card/event-card.component.css" afterDir="false" />
     </list>
     <list id="450383f9-995f-4420-bba2-b13459a5b348" name="Changes by Moham" comment="" />
     <option name="SHOW_DIALOG" value="false" />
@@ -144,7 +142,7 @@
     "Spring Boot.PlanchellaApplication.executor": "Run",
     "git-widget-placeholder": "dev",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/home/nelatawy/Planchella/Backend",
+    "last_opened_file_path": "/home/nelatawy/Projects/producer-consumer-app/backend",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "editor.preferences.inline.completion",
     "vue.rearranger.settings.migration": "true"
@@ -206,6 +204,10 @@
       <workItem from="1766228237811" duration="18287000" />
       <workItem from="1766273384616" duration="6198000" />
       <workItem from="1766310556883" duration="31390000" />
+      <workItem from="1766444827413" duration="8595000" />
+      <workItem from="1766455307900" duration="575000" />
+      <workItem from="1766471470841" duration="690000" />
+      <workItem from="1766783098643" duration="97000" />
     </task>
     <servers />
   </component>

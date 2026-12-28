@@ -1,0 +1,35 @@
+<div class="auth-card">
+  <div class="brand-lockup">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-wordmark">PLANCHELLA</span>
+  </div>
+
+  <h1 class="auth-title">Reset Password</h1>
+  <p class="auth-subtitle">Enter your account email and we will send a verification code.</p>
+
+  <form id="registerForm" class="auth-form" #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <app-form-input
+      label="Email"
+      inputId="email"
+      name="email"
+      type="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      [icon]="MailIcon"
+      [required]="true"
+      [(ngModel)]="email">
+    </app-form-input>
+
+    <button type="submit" [disabled]="isEmailNotValid(f)" class="auth-submit">
+      <span>Send Code</span>
+      <lucide-icon [img]="ArrowRightIcon" [size]="16"></lucide-icon>
+    </button>
+
+    <div class="auth-links auth-links--center">
+      <a routerLink="/signin">
+        <lucide-icon [img]="ArrowLeftIcon" [size]="15"></lucide-icon>
+        <span>Back to Sign In</span>
+      </a>
+    </div>
+  </form>
+</div>

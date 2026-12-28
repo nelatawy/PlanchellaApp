@@ -27,7 +27,7 @@
             "styles": [
               "node_modules/leaflet/dist/leaflet.css",
               "src/styles.css",
-              "src/app/auth/auth-main.css"
+              "src/app/features/auth/pages/auth-main.css"
             ]
           },
           "configurations": {

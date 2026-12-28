@@ -1,60 +1,57 @@
 package com.planchella.mappers;
 
-import com.planchella.domain.AttachmentMetadata;
-import com.planchella.domain.Event;
-import com.planchella.entities.AttachmentEntity;
-import com.planchella.entities.CommunityEntity;
-import com.planchella.entities.EventEntity;
-import com.planchella.entities.UserEntity;
-import com.planchella.enums.EventSize;
-import com.planchella.enums.EventType;
-import org.hibernate.Session;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import com.planchella.attachment.mapper.AttachmentMapper;
+import com.planchella.event.mapper.EventMapper;
 
-import java.util.ArrayList;
+import com.planchella.event.dto.EventDTO;
+import com.planchella.attachment.entity.AttachmentEntity;
+import com.planchella.community.entity.CommunityEntity;
+import com.planchella.event.entity.EventEntity;
+import com.planchella.user.entity.UserEntity;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mapstruct.factory.Mappers;
+import org.springframework.test.util.ReflectionTestUtils;
+
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class EventMapperTest {
 
+    private final EventMapper eventMapper = Mappers.getMapper(EventMapper.class);
+
+    @BeforeEach
+    void setUp() {
+        ReflectionTestUtils.setField(eventMapper, "attachmentMapper", Mappers.getMapper(AttachmentMapper.class));
+    }
+
     @Test
-    public void testDomainToEntitySetsBackReference() {
-        // Arrange
-        Session session = Mockito.mock(Session.class);
+    public void testEntityToDtoMapsIdsAndAttachments() {
         UserEntity author = new UserEntity();
         author.setId(1L);
         CommunityEntity community = new CommunityEntity();
         community.setId(2L);
 
-        when(session.getReference(eq(UserEntity.class), any())).thenReturn(author);
-        when(session.getReference(eq(CommunityEntity.class), any())).thenReturn(community);
-        when(session.getReference(eq(AttachmentEntity.class), eq("att1"))).thenReturn(new AttachmentEntity());
-        when(session.getReference(eq(AttachmentEntity.class), eq("att2"))).thenReturn(new AttachmentEntity());
+        EventEntity entity = new EventEntity();
+        entity.setId(10L);
+        entity.setAuthor(author);
+        entity.setCommunity(community);
+        entity.setTitle("Test Event");
+        entity.setExpirationTime("2026-12-31T00:00:00Z");
+        entity.setAttachments(List.of(
+                new AttachmentEntity("att1", "file1.png", null, 100),
+                new AttachmentEntity("att2", "file2.png", null, 200)));
 
-        List<AttachmentMetadata> attachments = new ArrayList<>();
-        attachments.add(new AttachmentMetadata("att1", "file1.png", null, 100));
-        attachments.add(new AttachmentMetadata("att2", "file2.png", null, 200));
+        EventDTO dto = eventMapper.toDto(entity);
 
-        Event domainEvent = new Event(
-
-        );
-
-        // Act
-        EventEntity entity = EventMapper.domainToEntity(domainEvent, session);
-
-        // Assert
-        assertNotNull(entity);
-        assertEquals(10L, entity.getId());
-        assertEquals(2, entity.getAttachments().size());
-
-        for (AttachmentEntity attachmentEntity : entity.getAttachments()) {
-            assertEquals(entity, attachmentEntity.getEvent(),
-                    "Back-reference 'event' should be set to the parent EventEntity");
-        }
+        assertNotNull(dto);
+        assertEquals(10L, dto.id);
+        assertEquals(1L, dto.authorId);
+        assertEquals(2L, dto.communityId);
+        assertEquals("2026-12-31T00:00:00Z", dto.expirationDate);
+        assertEquals(2, dto.attachments.size());
+        assertEquals("att1", dto.attachments.get(0).getId());
     }
 }

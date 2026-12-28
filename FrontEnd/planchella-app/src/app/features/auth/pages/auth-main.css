@@ -1,0 +1,42 @@
+/* Auth Main Styles - Imports all modular auth styles */
+
+@import '../../../shared/styles/form-inputs.css';
+@import '../../../shared/styles/buttons.css';
+@import '../../../shared/styles/containers.css';
+@import '../../../shared/styles/decorative.css';
+
+/* Responsive Design - Media Queries */
+@media (max-width: 800px) {
+    .commonContainer {
+        width: 90vw;
+        min-width: 300px;
+        padding: 1.5rem;
+    }
+
+    .commonContainer h2 {
+        font-size: 2rem;
+    }
+
+    .inputField {
+        font-size: 1rem;
+        padding: 0.75rem;
+        min-width: 250px;
+    }
+
+    .commonButtonTheme {
+        font-size: 1.1rem;
+        padding: 0.875rem;
+        min-width: 250px;
+    }
+
+    .thirdPartyContainer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .thirdParty {
+        width: 100%;
+        min-width: 250px;
+        font-size: 0.95rem;
+    }
+}

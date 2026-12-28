@@ -1,0 +1,37 @@
+@if (cardData && cardData.communityData) {
+<div
+  class="card"
+  appTilt
+  [class.card--selected]="isSelected"
+  (click)="emit_selection()">
+  <div class="content">
+    <div class="main-info">
+      <div class="title-line">
+        <h3 class="name">{{ cardData.communityData.name }}</h3>
+        @if (isSelected) {
+        <span class="selected-badge">
+          <lucide-icon [img]="CheckIcon" [size]="12"></lucide-icon>
+          <span>Active</span>
+        </span>
+        }
+      </div>
+      @if (cardData.communityData.memberCount !== undefined) {
+      <span class="member-count">
+        <lucide-icon [img]="UsersIcon" [size]="13"></lucide-icon>
+        <span>{{ cardData.communityData.memberCount }} members</span>
+      </span>
+      }
+    </div>
+
+    @if (showMembershipActions) {
+    <div class="actions">
+      @if (!isMember) {
+      <button type="button" class="membership-btn join-btn" (click)="onJoin($event)">Join</button>
+      } @else {
+      <button type="button" class="membership-btn leave-btn" (click)="onLeave($event)">Leave</button>
+      }
+    </div>
+    }
+  </div>
+</div>
+}

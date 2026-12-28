@@ -1,0 +1,98 @@
+.top-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 56px;
+  padding: 0 var(--space-4);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.topbar-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    border-color 140ms var(--ease-snappy),
+    color 140ms var(--ease-snappy),
+    background-color 140ms var(--ease-snappy),
+    transform 100ms var(--ease-snappy);
+}
+
+.topbar-nav-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--bg-elevated);
+}
+
+.topbar-nav-btn:active {
+  transform: scale(var(--press-scale));
+}
+
+.toggle-label {
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--text-label-size);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .topbar-nav-btn {
+    padding: 0 var(--space-2);
+  }
+
+  .toggle-label {
+    display: none;
+  }
+}
+
+.top-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  text-decoration: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: opacity 140ms var(--ease-snappy);
+}
+
+.top-bar-brand:hover {
+  opacity: 0.88;
+}
+
+.top-bar-brand .brand-wordmark {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar-nav-btn {
+    transition: none;
+  }
+}

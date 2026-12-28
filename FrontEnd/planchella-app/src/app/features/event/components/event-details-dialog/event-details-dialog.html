@@ -1,0 +1,7 @@
+<div class="overlay" [class.visible]="isOpen" (click)="onBackdropClick()">
+  <div class="event-details-container" (click)="$event.stopPropagation()">
+    @if (isOpen) {
+    <app-event [eventId]="eventId"></app-event>
+    }
+  </div>
+</div>

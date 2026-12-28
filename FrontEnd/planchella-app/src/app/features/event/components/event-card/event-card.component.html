@@ -1,0 +1,65 @@
+@if (displayData) {
+<article #card class="card" appTilt (click)="navigateToDetails()">
+  <div class="event-bar" [class]="displayData.event.eventType">
+    <span>{{ displayData.event.eventType }}</span>
+    <span class="remaining-time">{{ getExpirationTime() }}</span>
+  </div>
+
+  <div class="card-top">
+    <div class="title-group">
+      <h3 class="card-title">{{ displayData.event.title }}</h3>
+      <div class="meta-info">
+        <span class="creation-date">{{ getFormattedDate() }}</span>
+        @if (displayData.event.hasLocation) {
+        <lucide-icon [img]="MapPinIcon" [size]="14" class="location-icon" title="This event has a location"></lucide-icon>
+        }
+      </div>
+    </div>
+    <app-profile-pic [hover_text]="displayData.author.name" [pic_href]="displayData.author.picUrl"
+      [userId]="displayData.author.id" (click)="$event.stopPropagation()"></app-profile-pic>
+  </div>
+
+  <div class="content">
+    @if (displayData.event.eventSize !== EventSize.SMALL && cardImageUrl) {
+    <div class="image-container">
+      <img [src]="cardImageUrl" alt="event-preview">
+    </div>
+    }
+    @if (displayData.event.eventSize == EventSize.SMALL) {
+    <p class="description">{{ displayData.event.description | slice : 0 : 80 }}</p>
+    }
+    @if (displayData.event.eventSize == EventSize.MID) {
+    <p class="description">{{ displayData.event.description | slice : 0 : 120 }}</p>
+    }
+    @if (displayData.event.eventSize == EventSize.LARGE) {
+    <p class="description">{{ displayData.event.description | slice : 0 : 200 }}</p>
+    }
+  </div>
+
+  <div class="bottom-bar">
+    <div class="action-group">
+      <button type="button" class="action-btn upvote-btn" [class.active]="userVoteState === 'upvote'"
+        (click)="upvote(); $event.stopPropagation()">
+        <lucide-icon [img]="ArrowUpIcon" [size]="15"></lucide-icon>
+        <span class="count">{{ upVote }}</span>
+      </button>
+      <button type="button" class="action-btn downvote-btn" [class.active]="userVoteState === 'downvote'"
+        (click)="downvote(); $event.stopPropagation()">
+        <lucide-icon [img]="ArrowDownIcon" [size]="15"></lucide-icon>
+        <span class="count">{{ downVote }}</span>
+      </button>
+      <button type="button" class="action-btn star-btn" [class.active]="star"
+        (click)="toggleStar(); $event.stopPropagation()" aria-label="Star event">
+        <lucide-icon [img]="StarIcon" [size]="15"></lucide-icon>
+      </button>
+    </div>
+
+    @if (displayData.event.customUrl) {
+    <a [href]="displayData.event.customUrl" target="_blank" class="external-link" (click)="$event.stopPropagation()"
+      title="Open external link" aria-label="Open external link">
+      <lucide-icon [img]="ExternalLinkIcon" [size]="15"></lucide-icon>
+    </a>
+    }
+  </div>
+</article>
+}
